@@ -14,7 +14,7 @@ Paper account · simulated orders
 | Recorded exit fees | $0.0000 |
 | Calibration markets | 0 |
 | Calibration logit offset | +0.0000 |
-| Brier (markets) | 0.1139 (30) |
+| Brier (markets) | 0.1296 (38) |
 | ΔBrier vs market | +0.0000 |
 
 [Order ledger](../../data/ledgers/market_implied-orders.csv) · [Trade ledger](../../data/ledgers/market_implied-trades.csv) · [Overview](../../REPORT.md)
@@ -30,4 +30,4 @@ Paper account · simulated orders
 
 The shared research candidate is evaluated separately; it is not deployed to this account. [Latest experiments](../research/latest.md) · [Research plan](../RESEARCH.md)
 
-Limit fills are estimates based on later observed book crossings; queue priority is unknown.
+Historical fills use later displayed prices with modeled fees/slippage; prior live-book crossing fills did not establish queue priority.

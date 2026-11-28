@@ -36,4 +36,4 @@ pie title Settled simulated trades
 
 The shared research candidate is evaluated separately; it is not deployed to this account. [Latest experiments](../research/latest.md) · [Research plan](../RESEARCH.md)
 
-Limit fills are estimates based on later observed book crossings; queue priority is unknown.
+Historical fills use later displayed prices with modeled fees/slippage; prior live-book crossing fills did not establish queue priority.

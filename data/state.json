@@ -1,7 +1,7 @@
 {
   "accounts": {
     "book_imbalance": {
-      "cash": 62.29826304,
+      "cash": 84.06416304,
       "last_decision": {
         "cpc-btc-updown-15m-2026-11-14-1545z": 29911196,
         "cpc-btc-updown-15m-2026-11-17-0100z": 29914625,
@@ -24,6 +24,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -33,11 +37,12 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "learning": {
-        "logit_offset": -0.1413648371645881,
-        "markets": 28
+        "logit_offset": -0.15,
+        "markets": 31
       },
       "orders": [
         {
@@ -1237,6 +1242,7 @@
           "type": "limit"
         },
         {
+          "cancelled_at": 1795896000,
           "cost": 1.659895,
           "edge": 0.05598,
           "placed_at": 1794992885,
@@ -1245,7 +1251,7 @@
           "shares": 5.3545,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
+          "status": "expired",
           "type": "limit"
         },
         {
@@ -1392,6 +1398,7 @@
           "type": "ioc_sell"
         },
         {
+          "cancelled_at": 1795896000,
           "cost": 1.457892,
           "edge": 0.047964,
           "placed_at": 1794993485,
@@ -1400,7 +1407,7 @@
           "shares": 2.6998,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0915z",
-          "status": "open",
+          "status": "expired",
           "type": "limit"
         },
         {
@@ -1417,6 +1424,7 @@
           "type": "ioc_sell"
         },
         {
+          "cancelled_at": 1795896000,
           "cost": 2.241472,
           "edge": 0.051761,
           "placed_at": 1794993605,
@@ -1425,7 +1433,7 @@
           "shares": 3.5023,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0915z",
-          "status": "open",
+          "status": "expired",
           "type": "limit"
         }
       ],
@@ -2199,13 +2207,17 @@
           "cost": 1.72204,
           "edge": 0.070292,
           "filled_at": 1794992735,
+          "payout": 0.0,
           "placed_at": 1794992705,
+          "pnl": -1.72204,
           "price": 0.2,
+          "settled_at": 1795901826,
           "shares": 8.6102,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "close_reason": "ioc_sell",
@@ -2229,13 +2241,17 @@
           "cost": 1.17098,
           "edge": 0.045787,
           "filled_at": 1794992855,
+          "payout": 0.0,
           "placed_at": 1794992825,
+          "pnl": -1.17098,
           "price": 0.2,
+          "settled_at": 1795901826,
           "shares": 5.8549,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "close_reason": "ioc_sell",
@@ -2259,114 +2275,150 @@
           "cost": 1.462087,
           "edge": 0.063601,
           "filled_at": 1794992975,
+          "payout": 0.0,
           "placed_at": 1794992765,
+          "pnl": -1.462087,
           "price": 0.11,
+          "settled_at": 1795901826,
           "shares": 13.2917,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 2.029598,
           "edge": 0.062913,
           "filled_at": 1794992975,
+          "payout": 5.4854,
           "placed_at": 1794992945,
+          "pnl": 3.455802,
           "price": 0.37,
+          "settled_at": 1795901826,
           "shares": 5.4854,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.014264,
           "edge": 0.071357,
           "filled_at": 1794993095,
+          "payout": 0.0,
           "placed_at": 1794993065,
+          "pnl": -2.014264,
           "price": 0.28,
+          "settled_at": 1795901826,
           "shares": 7.1938,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 1.76365,
           "edge": 0.078098,
           "filled_at": 1794993155,
+          "payout": 0.0,
           "placed_at": 1794993125,
+          "pnl": -1.76365,
           "price": 0.1,
+          "settled_at": 1795901826,
           "shares": 17.6365,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 2.274216,
           "edge": 0.064901,
           "filled_at": 1794993155,
+          "payout": 5.4148,
           "placed_at": 1794993125,
+          "pnl": 3.140584,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 5.4148,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.047661,
           "edge": 0.093698,
           "filled_at": 1794993216,
+          "payout": 0.0,
           "placed_at": 1794993185,
+          "pnl": -2.047661,
           "price": 0.07,
+          "settled_at": 1795901826,
           "shares": 29.2523,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 2.54444,
           "edge": 0.075116,
           "filled_at": 1794993216,
+          "payout": 6.3611,
           "placed_at": 1794993065,
+          "pnl": 3.81666,
           "price": 0.4,
+          "settled_at": 1795901826,
           "shares": 6.3611,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 0.864864,
           "edge": 0.065706,
           "filled_at": 1794993216,
+          "payout": 2.0592,
           "placed_at": 1794993185,
+          "pnl": 1.194336,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 2.0592,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.149338,
           "edge": 0.049464,
           "filled_at": 1794993306,
+          "payout": 2.4454,
           "placed_at": 1794993245,
+          "pnl": 1.296062,
           "price": 0.47,
+          "settled_at": 1795901826,
           "shares": 2.4454,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         }
       ]
     },
     "brti_distance": {
-      "cash": 37.79872702,
+      "cash": 50.70230565,
       "last_decision": {
         "cpc-btc-updown-15m-2026-11-14-1545z": 29911196,
         "cpc-btc-updown-15m-2026-11-17-0100z": 29914625,
@@ -2389,6 +2441,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -2398,11 +2454,12 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "learning": {
-        "logit_offset": -0.11906687199217837,
-        "markets": 28
+        "logit_offset": -0.1473092553509683,
+        "markets": 36
       },
       "orders": [
         {
@@ -3769,9 +3826,417 @@
           "status": "filled",
           "trade_placed_at": 1794993306,
           "type": "ioc_sell"
+        },
+        {
+          "cancelled_at": 1795896060,
+          "cost": 1.22922579,
+          "edge": 0.050846,
+          "placed_at": 1795896000,
+          "price": 0.455,
+          "reserved": 1.22922579,
+          "shares": 2.603,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 2.07334724,
+          "edge": 0.227078,
+          "fee": 0.0791506,
+          "fill_price": 0.415,
+          "filled_at": 1795896120,
+          "placed_at": 1795896060,
+          "price": 0.425,
+          "reserved": 2.07334724,
+          "shares": 4.691,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "fee": 0.07856375,
+          "filled_at": 1795896120,
+          "placed_at": 1795896120,
+          "price": 0.405,
+          "reserved": 0,
+          "shares": 4.691,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896060,
+          "type": "historical_sell"
+        },
+        {
+          "cancelled_at": 1795896180,
+          "cost": 2.0119406,
+          "edge": 0.164774,
+          "placed_at": 1795896120,
+          "price": 0.585,
+          "reserved": 2.0119406,
+          "shares": 3.3428,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 2.01192484,
+          "edge": 0.100916,
+          "fee": 0.05213715,
+          "fill_price": 0.585,
+          "filled_at": 1795896240,
+          "placed_at": 1795896180,
+          "price": 0.635,
+          "reserved": 2.01192484,
+          "shares": 3.09,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 0.15215346,
+          "edge": 0.324352,
+          "fee": 0.00433925,
+          "fill_price": 0.555,
+          "filled_at": 1795896300,
+          "placed_at": 1795896240,
+          "price": 0.585,
+          "reserved": 0.15215346,
+          "shares": 0.2528,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "fee": 0.05364043,
+          "filled_at": 1795896480,
+          "placed_at": 1795896480,
+          "price": 0.485,
+          "reserved": 0,
+          "shares": 3.09,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896180,
+          "type": "historical_sell"
+        },
+        {
+          "fee": 0.00438845,
+          "filled_at": 1795896480,
+          "placed_at": 1795896480,
+          "price": 0.485,
+          "reserved": 0,
+          "shares": 0.2528,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896240,
+          "type": "historical_sell"
+        },
+        {
+          "cancelled_at": 1795896600,
+          "cost": 1.87957421,
+          "edge": 0.196199,
+          "placed_at": 1795896540,
+          "price": 0.475,
+          "reserved": 1.87957421,
+          "shares": 3.8177,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 1.87959893,
+          "edge": 0.125673,
+          "fee": 0.05565116,
+          "fill_price": 0.545,
+          "filled_at": 1795896660,
+          "placed_at": 1795896600,
+          "price": 0.565,
+          "reserved": 1.87959893,
+          "shares": 3.2291,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795896720,
+          "cost": 0.06409471,
+          "edge": 0.056607,
+          "placed_at": 1795896660,
+          "price": 0.545,
+          "reserved": 0.06409471,
+          "shares": 0.114,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "fee": 0.04573168,
+          "filled_at": 1795896720,
+          "placed_at": 1795896720,
+          "price": 0.715,
+          "reserved": 0,
+          "shares": 3.2291,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896600,
+          "type": "historical_sell"
+        },
+        {
+          "cost": 2.01384831,
+          "edge": 0.125417,
+          "fee": 0.0610019,
+          "fill_price": 0.525,
+          "filled_at": 1795896840,
+          "placed_at": 1795896780,
+          "price": 0.555,
+          "reserved": 2.01384831,
+          "shares": 3.5197,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 0.10499539,
+          "edge": 0.261198,
+          "fee": 0.00335539,
+          "fill_price": 0.525,
+          "filled_at": 1795896900,
+          "placed_at": 1795896840,
+          "price": 0.525,
+          "reserved": 0.10499539,
+          "shares": 0.1936,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "fee": 0.06114867,
+          "filled_at": 1795897680,
+          "placed_at": 1795897680,
+          "price": 0.505,
+          "reserved": 0,
+          "shares": 3.5197,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896780,
+          "type": "historical_sell"
+        },
+        {
+          "fee": 0.00336346,
+          "filled_at": 1795897680,
+          "placed_at": 1795897680,
+          "price": 0.505,
+          "reserved": 0,
+          "shares": 0.1936,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896840,
+          "type": "historical_sell"
+        },
+        {
+          "cancelled_at": 1795897800,
+          "cost": 1.95291758,
+          "edge": 0.055443,
+          "placed_at": 1795897740,
+          "price": 0.625,
+          "reserved": 1.95291758,
+          "shares": 3.0453,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795897860,
+          "cost": 1.95290414,
+          "edge": 0.158708,
+          "placed_at": 1795897800,
+          "price": 0.745,
+          "reserved": 1.95290414,
+          "shares": 2.5757,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 1.95293408,
+          "edge": 0.324597,
+          "fee": 0.05018621,
+          "fill_price": 0.575,
+          "filled_at": 1795898040,
+          "placed_at": 1795897980,
+          "price": 0.645,
+          "reserved": 1.95293408,
+          "shares": 2.9549,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898100,
+          "cost": 0.20364252,
+          "edge": 0.379709,
+          "placed_at": 1795898040,
+          "price": 0.575,
+          "reserved": 0.20364252,
+          "shares": 0.344,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898160,
+          "cost": 0.20364452,
+          "edge": 0.192146,
+          "placed_at": 1795898100,
+          "price": 0.615,
+          "reserved": 0.20364452,
+          "shares": 0.3225,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898220,
+          "cost": 0.20362887,
+          "edge": 0.13826,
+          "placed_at": 1795898160,
+          "price": 0.725,
+          "reserved": 0.20362887,
+          "shares": 0.2756,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898820,
+          "cost": 0.20363535,
+          "edge": 0.146872,
+          "placed_at": 1795898760,
+          "price": 0.755,
+          "reserved": 0.20363535,
+          "shares": 0.2652,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2045z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898880,
+          "cost": 0.20366481,
+          "edge": 0.153716,
+          "placed_at": 1795898820,
+          "price": 0.825,
+          "reserved": 0.20366481,
+          "shares": 0.2439,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2045z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898940,
+          "cost": 0.2036181,
+          "edge": 0.134647,
+          "placed_at": 1795898880,
+          "price": 0.845,
+          "reserved": 0.2036181,
+          "shares": 0.2384,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2045z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795899000,
+          "cost": 0.20362373,
+          "edge": 0.049526,
+          "placed_at": 1795898940,
+          "price": 0.935,
+          "reserved": 0.20362373,
+          "shares": 0.2168,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2045z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 0.20362219,
+          "edge": 0.257911,
+          "fee": 0.00487273,
+          "fill_price": 0.575,
+          "filled_at": 1795899060,
+          "placed_at": 1795899000,
+          "price": 0.695,
+          "reserved": 0.20362219,
+          "shares": 0.2869,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795899180,
+          "cost": 0.03382525,
+          "edge": 0.247935,
+          "placed_at": 1795899120,
+          "price": 0.585,
+          "reserved": 0.03382525,
+          "shares": 0.0562,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795899240,
+          "cost": 0.03383963,
+          "edge": 0.086026,
+          "placed_at": 1795899180,
+          "price": 0.725,
+          "reserved": 0.03383963,
+          "shares": 0.0458,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 0.03382247,
+          "edge": 0.111955,
+          "fee": 0.00044854,
+          "fill_price": 0.795,
+          "filled_at": 1795899300,
+          "placed_at": 1795899240,
+          "price": 0.845,
+          "reserved": 0.03382247,
+          "shares": 0.0396,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
         }
       ],
-      "signals": 70,
+      "signals": 94,
       "trades": [
         {
           "cost": 4.9999635,
@@ -4661,25 +5126,33 @@
           "cost": 4.058202,
           "edge": 0.11875,
           "filled_at": 1794992795,
+          "payout": 4.6646,
           "placed_at": 1794992765,
+          "pnl": 0.606398,
           "price": 0.87,
+          "settled_at": 1795901826,
           "shares": 4.6646,
           "side": "Up",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 5.7018,
           "edge": 0.209171,
           "filled_at": 1794993065,
+          "payout": 7.31,
           "placed_at": 1794992705,
+          "pnl": 1.6082,
           "price": 0.78,
+          "settled_at": 1795901826,
           "shares": 7.31,
           "side": "Up",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "close_reason": "ioc_sell",
@@ -4721,18 +5194,196 @@
           "cost": 3.477506,
           "edge": 0.216794,
           "filled_at": 1794993485,
+          "payout": 0.0,
           "placed_at": 1794993366,
+          "pnl": -3.477506,
           "price": 0.58,
+          "settled_at": 1795901826,
           "shares": 5.9957,
           "side": "Up",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 2.0259156,
+          "edge": 0.227078,
+          "exit_price": 0.405,
+          "fee": 0.0791506,
+          "fill_price": 0.415,
+          "filled_at": 1795896120,
+          "payout": 1.82129125,
+          "placed_at": 1795896060,
+          "pnl": -0.20462435,
+          "price": 0.415,
+          "settled_at": 1795896120,
+          "shares": 4.691,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 1.85978715,
+          "edge": 0.100916,
+          "exit_price": 0.485,
+          "fee": 0.05213715,
+          "fill_price": 0.585,
+          "filled_at": 1795896240,
+          "payout": 1.44500957,
+          "placed_at": 1795896180,
+          "pnl": -0.41477758,
+          "price": 0.585,
+          "settled_at": 1795896480,
+          "shares": 3.09,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 0.14464325,
+          "edge": 0.324352,
+          "exit_price": 0.485,
+          "fee": 0.00433925,
+          "fill_price": 0.555,
+          "filled_at": 1795896300,
+          "payout": 0.11821955,
+          "placed_at": 1795896240,
+          "pnl": -0.0264237,
+          "price": 0.555,
+          "settled_at": 1795896480,
+          "shares": 0.2528,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 1.81551066,
+          "edge": 0.125673,
+          "exit_price": 0.715,
+          "fee": 0.05565116,
+          "fill_price": 0.545,
+          "filled_at": 1795896660,
+          "payout": 2.26307482,
+          "placed_at": 1795896600,
+          "pnl": 0.44756416,
+          "price": 0.545,
+          "settled_at": 1795896720,
+          "shares": 3.2291,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": true
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 1.9088444,
+          "edge": 0.125417,
+          "exit_price": 0.505,
+          "fee": 0.0610019,
+          "fill_price": 0.525,
+          "filled_at": 1795896840,
+          "payout": 1.71629983,
+          "placed_at": 1795896780,
+          "pnl": -0.19254457,
+          "price": 0.525,
+          "settled_at": 1795897680,
+          "shares": 3.5197,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 0.10499539,
+          "edge": 0.261198,
+          "exit_price": 0.505,
+          "fee": 0.00335539,
+          "fill_price": 0.525,
+          "filled_at": 1795896900,
+          "payout": 0.09440454,
+          "placed_at": 1795896840,
+          "pnl": -0.01059085,
+          "price": 0.525,
+          "settled_at": 1795897680,
+          "shares": 0.1936,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "cost": 1.74925371,
+          "edge": 0.324597,
+          "fee": 0.05018621,
+          "fill_price": 0.575,
+          "filled_at": 1795898040,
+          "payout": 2.9549,
+          "placed_at": 1795897980,
+          "pnl": 1.20564629,
+          "price": 0.575,
+          "settled_at": 1795901826,
+          "shares": 2.9549,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": true
+        },
+        {
+          "cost": 0.16984023,
+          "edge": 0.257911,
+          "fee": 0.00487273,
+          "fill_price": 0.575,
+          "filled_at": 1795899060,
+          "payout": 0.2869,
+          "placed_at": 1795899000,
+          "pnl": 0.11705977,
+          "price": 0.575,
+          "settled_at": 1795901826,
+          "shares": 0.2869,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": true
+        },
+        {
+          "cost": 0.03193054,
+          "edge": 0.111955,
+          "fee": 0.00044854,
+          "fill_price": 0.795,
+          "filled_at": 1795899300,
+          "payout": 0.0396,
+          "placed_at": 1795899240,
+          "pnl": 0.00766946,
+          "price": 0.795,
+          "settled_at": 1795901826,
+          "shares": 0.0396,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": true
         }
       ]
     },
     "brti_distance_limit": {
-      "cash": 37.7987362,
+      "cash": 50.70231483,
       "last_decision": {
         "cpc-btc-updown-15m-2026-11-14-1545z": 29911196,
         "cpc-btc-updown-15m-2026-11-17-0100z": 29914625,
@@ -4755,6 +5406,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -4764,11 +5419,12 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "learning": {
-        "logit_offset": -0.11906687199217837,
-        "markets": 28
+        "logit_offset": -0.1473092553509683,
+        "markets": 36
       },
       "orders": [
         {
@@ -6148,9 +6804,417 @@
           "status": "filled",
           "trade_placed_at": 1794993306,
           "type": "ioc_sell"
+        },
+        {
+          "cancelled_at": 1795896060,
+          "cost": 1.22922579,
+          "edge": 0.050846,
+          "placed_at": 1795896000,
+          "price": 0.455,
+          "reserved": 1.22922579,
+          "shares": 2.603,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 2.07334724,
+          "edge": 0.227078,
+          "fee": 0.0791506,
+          "fill_price": 0.415,
+          "filled_at": 1795896120,
+          "placed_at": 1795896060,
+          "price": 0.425,
+          "reserved": 2.07334724,
+          "shares": 4.691,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "fee": 0.07856375,
+          "filled_at": 1795896120,
+          "placed_at": 1795896120,
+          "price": 0.405,
+          "reserved": 0,
+          "shares": 4.691,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896060,
+          "type": "historical_sell"
+        },
+        {
+          "cancelled_at": 1795896180,
+          "cost": 2.0119406,
+          "edge": 0.164774,
+          "placed_at": 1795896120,
+          "price": 0.585,
+          "reserved": 2.0119406,
+          "shares": 3.3428,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 2.01192484,
+          "edge": 0.100916,
+          "fee": 0.05213715,
+          "fill_price": 0.585,
+          "filled_at": 1795896240,
+          "placed_at": 1795896180,
+          "price": 0.635,
+          "reserved": 2.01192484,
+          "shares": 3.09,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 0.15215346,
+          "edge": 0.324352,
+          "fee": 0.00433925,
+          "fill_price": 0.555,
+          "filled_at": 1795896300,
+          "placed_at": 1795896240,
+          "price": 0.585,
+          "reserved": 0.15215346,
+          "shares": 0.2528,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "fee": 0.05364043,
+          "filled_at": 1795896480,
+          "placed_at": 1795896480,
+          "price": 0.485,
+          "reserved": 0,
+          "shares": 3.09,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896180,
+          "type": "historical_sell"
+        },
+        {
+          "fee": 0.00438845,
+          "filled_at": 1795896480,
+          "placed_at": 1795896480,
+          "price": 0.485,
+          "reserved": 0,
+          "shares": 0.2528,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896240,
+          "type": "historical_sell"
+        },
+        {
+          "cancelled_at": 1795896600,
+          "cost": 1.87957421,
+          "edge": 0.196199,
+          "placed_at": 1795896540,
+          "price": 0.475,
+          "reserved": 1.87957421,
+          "shares": 3.8177,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 1.87959893,
+          "edge": 0.125673,
+          "fee": 0.05565116,
+          "fill_price": 0.545,
+          "filled_at": 1795896660,
+          "placed_at": 1795896600,
+          "price": 0.565,
+          "reserved": 1.87959893,
+          "shares": 3.2291,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795896720,
+          "cost": 0.06409471,
+          "edge": 0.056607,
+          "placed_at": 1795896660,
+          "price": 0.545,
+          "reserved": 0.06409471,
+          "shares": 0.114,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "fee": 0.04573168,
+          "filled_at": 1795896720,
+          "placed_at": 1795896720,
+          "price": 0.715,
+          "reserved": 0,
+          "shares": 3.2291,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896600,
+          "type": "historical_sell"
+        },
+        {
+          "cost": 2.01384831,
+          "edge": 0.125417,
+          "fee": 0.0610019,
+          "fill_price": 0.525,
+          "filled_at": 1795896840,
+          "placed_at": 1795896780,
+          "price": 0.555,
+          "reserved": 2.01384831,
+          "shares": 3.5197,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 0.10499539,
+          "edge": 0.261198,
+          "fee": 0.00335539,
+          "fill_price": 0.525,
+          "filled_at": 1795896900,
+          "placed_at": 1795896840,
+          "price": 0.525,
+          "reserved": 0.10499539,
+          "shares": 0.1936,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "fee": 0.06114867,
+          "filled_at": 1795897680,
+          "placed_at": 1795897680,
+          "price": 0.505,
+          "reserved": 0,
+          "shares": 3.5197,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896780,
+          "type": "historical_sell"
+        },
+        {
+          "fee": 0.00336346,
+          "filled_at": 1795897680,
+          "placed_at": 1795897680,
+          "price": 0.505,
+          "reserved": 0,
+          "shares": 0.1936,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "trade_placed_at": 1795896840,
+          "type": "historical_sell"
+        },
+        {
+          "cancelled_at": 1795897800,
+          "cost": 1.95291758,
+          "edge": 0.055443,
+          "placed_at": 1795897740,
+          "price": 0.625,
+          "reserved": 1.95291758,
+          "shares": 3.0453,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795897860,
+          "cost": 1.95290414,
+          "edge": 0.158708,
+          "placed_at": 1795897800,
+          "price": 0.745,
+          "reserved": 1.95290414,
+          "shares": 2.5757,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 1.95293408,
+          "edge": 0.324597,
+          "fee": 0.05018621,
+          "fill_price": 0.575,
+          "filled_at": 1795898040,
+          "placed_at": 1795897980,
+          "price": 0.645,
+          "reserved": 1.95293408,
+          "shares": 2.9549,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898100,
+          "cost": 0.20364252,
+          "edge": 0.379709,
+          "placed_at": 1795898040,
+          "price": 0.575,
+          "reserved": 0.20364252,
+          "shares": 0.344,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898160,
+          "cost": 0.20364452,
+          "edge": 0.192146,
+          "placed_at": 1795898100,
+          "price": 0.615,
+          "reserved": 0.20364452,
+          "shares": 0.3225,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898220,
+          "cost": 0.20362887,
+          "edge": 0.13826,
+          "placed_at": 1795898160,
+          "price": 0.725,
+          "reserved": 0.20362887,
+          "shares": 0.2756,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898820,
+          "cost": 0.20363535,
+          "edge": 0.146872,
+          "placed_at": 1795898760,
+          "price": 0.755,
+          "reserved": 0.20363535,
+          "shares": 0.2652,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2045z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898880,
+          "cost": 0.20366481,
+          "edge": 0.153716,
+          "placed_at": 1795898820,
+          "price": 0.825,
+          "reserved": 0.20366481,
+          "shares": 0.2439,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2045z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795898940,
+          "cost": 0.2036181,
+          "edge": 0.134647,
+          "placed_at": 1795898880,
+          "price": 0.845,
+          "reserved": 0.2036181,
+          "shares": 0.2384,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2045z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795899000,
+          "cost": 0.20362373,
+          "edge": 0.049526,
+          "placed_at": 1795898940,
+          "price": 0.935,
+          "reserved": 0.20362373,
+          "shares": 0.2168,
+          "side": "Up",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2045z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 0.20362219,
+          "edge": 0.257911,
+          "fee": 0.00487273,
+          "fill_price": 0.575,
+          "filled_at": 1795899060,
+          "placed_at": 1795899000,
+          "price": 0.695,
+          "reserved": 0.20362219,
+          "shares": 0.2869,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795899180,
+          "cost": 0.03382525,
+          "edge": 0.247935,
+          "placed_at": 1795899120,
+          "price": 0.585,
+          "reserved": 0.03382525,
+          "shares": 0.0562,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cancelled_at": 1795899240,
+          "cost": 0.03383963,
+          "edge": 0.086026,
+          "placed_at": 1795899180,
+          "price": 0.725,
+          "reserved": 0.03383963,
+          "shares": 0.0458,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "cancelled",
+          "type": "historical_buy"
+        },
+        {
+          "cost": 0.03382247,
+          "edge": 0.111955,
+          "fee": 0.00044854,
+          "fill_price": 0.795,
+          "filled_at": 1795899300,
+          "placed_at": 1795899240,
+          "price": 0.845,
+          "reserved": 0.03382247,
+          "shares": 0.0396,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "filled",
+          "type": "historical_buy"
         }
       ],
-      "signals": 70,
+      "signals": 94,
       "trades": [
         {
           "cost": 4.99995432,
@@ -7040,25 +8104,33 @@
           "cost": 4.058202,
           "edge": 0.11875,
           "filled_at": 1794992795,
+          "payout": 4.6646,
           "placed_at": 1794992765,
+          "pnl": 0.606398,
           "price": 0.87,
+          "settled_at": 1795901826,
           "shares": 4.6646,
           "side": "Up",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 5.7018,
           "edge": 0.209171,
           "filled_at": 1794993065,
+          "payout": 7.31,
           "placed_at": 1794992705,
+          "pnl": 1.6082,
           "price": 0.78,
+          "settled_at": 1795901826,
           "shares": 7.31,
           "side": "Up",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "close_reason": "ioc_sell",
@@ -7100,18 +8172,196 @@
           "cost": 3.477506,
           "edge": 0.216794,
           "filled_at": 1794993485,
+          "payout": 0.0,
           "placed_at": 1794993366,
+          "pnl": -3.477506,
           "price": 0.58,
+          "settled_at": 1795901826,
           "shares": 5.9957,
           "side": "Up",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 2.0259156,
+          "edge": 0.227078,
+          "exit_price": 0.405,
+          "fee": 0.0791506,
+          "fill_price": 0.415,
+          "filled_at": 1795896120,
+          "payout": 1.82129125,
+          "placed_at": 1795896060,
+          "pnl": -0.20462435,
+          "price": 0.415,
+          "settled_at": 1795896120,
+          "shares": 4.691,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 1.85978715,
+          "edge": 0.100916,
+          "exit_price": 0.485,
+          "fee": 0.05213715,
+          "fill_price": 0.585,
+          "filled_at": 1795896240,
+          "payout": 1.44500957,
+          "placed_at": 1795896180,
+          "pnl": -0.41477758,
+          "price": 0.585,
+          "settled_at": 1795896480,
+          "shares": 3.09,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 0.14464325,
+          "edge": 0.324352,
+          "exit_price": 0.485,
+          "fee": 0.00433925,
+          "fill_price": 0.555,
+          "filled_at": 1795896300,
+          "payout": 0.11821955,
+          "placed_at": 1795896240,
+          "pnl": -0.0264237,
+          "price": 0.555,
+          "settled_at": 1795896480,
+          "shares": 0.2528,
+          "side": "Up",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 1.81551066,
+          "edge": 0.125673,
+          "exit_price": 0.715,
+          "fee": 0.05565116,
+          "fill_price": 0.545,
+          "filled_at": 1795896660,
+          "payout": 2.26307482,
+          "placed_at": 1795896600,
+          "pnl": 0.44756416,
+          "price": 0.545,
+          "settled_at": 1795896720,
+          "shares": 3.2291,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": true
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 1.9088444,
+          "edge": 0.125417,
+          "exit_price": 0.505,
+          "fee": 0.0610019,
+          "fill_price": 0.525,
+          "filled_at": 1795896840,
+          "payout": 1.71629983,
+          "placed_at": 1795896780,
+          "pnl": -0.19254457,
+          "price": 0.525,
+          "settled_at": 1795897680,
+          "shares": 3.5197,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "close_reason": "historical_sell",
+          "cost": 0.10499539,
+          "edge": 0.261198,
+          "exit_price": 0.505,
+          "fee": 0.00335539,
+          "fill_price": 0.525,
+          "filled_at": 1795896900,
+          "payout": 0.09440454,
+          "placed_at": 1795896840,
+          "pnl": -0.01059085,
+          "price": 0.525,
+          "settled_at": 1795897680,
+          "shares": 0.1936,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": false
+        },
+        {
+          "cost": 1.74925371,
+          "edge": 0.324597,
+          "fee": 0.05018621,
+          "fill_price": 0.575,
+          "filled_at": 1795898040,
+          "payout": 2.9549,
+          "placed_at": 1795897980,
+          "pnl": 1.20564629,
+          "price": 0.575,
+          "settled_at": 1795901826,
+          "shares": 2.9549,
+          "side": "Down",
+          "slug": "cpc-btc-updown-15m-2026-11-28-2030z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": true
+        },
+        {
+          "cost": 0.16984023,
+          "edge": 0.257911,
+          "fee": 0.00487273,
+          "fill_price": 0.575,
+          "filled_at": 1795899060,
+          "payout": 0.2869,
+          "placed_at": 1795899000,
+          "pnl": 0.11705977,
+          "price": 0.575,
+          "settled_at": 1795901826,
+          "shares": 0.2869,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": true
+        },
+        {
+          "cost": 0.03193054,
+          "edge": 0.111955,
+          "fee": 0.00044854,
+          "fill_price": 0.795,
+          "filled_at": 1795899300,
+          "payout": 0.0396,
+          "placed_at": 1795899240,
+          "pnl": 0.00766946,
+          "price": 0.795,
+          "settled_at": 1795901826,
+          "shares": 0.0396,
+          "side": "Down",
+          "slug": "cpc-btc-updown-1h-2026-11-28-2000z",
+          "status": "settled",
+          "type": "historical_price_proxy",
+          "won": true
         }
       ]
     },
     "btc_momentum": {
-      "cash": 83.83448177,
+      "cash": 113.41638177,
       "last_decision": {
         "cpc-btc-updown-15m-2026-11-14-1545z": 29911196,
         "cpc-btc-updown-15m-2026-11-17-0100z": 29914625,
@@ -7134,6 +8384,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -7143,11 +8397,12 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "learning": {
-        "logit_offset": -0.13421551083452268,
-        "markets": 28
+        "logit_offset": -0.14381120386376955,
+        "markets": 36
       },
       "orders": [
         {
@@ -7687,78 +8942,102 @@
           "cost": 2.064216,
           "edge": 0.048822,
           "filled_at": 1794993155,
+          "payout": 4.9148,
           "placed_at": 1794993125,
+          "pnl": 2.850584,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 4.9148,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.97684,
           "edge": 0.048368,
           "filled_at": 1794993216,
+          "payout": 4.9421,
           "placed_at": 1794993065,
+          "pnl": 2.96526,
           "price": 0.4,
+          "settled_at": 1795901826,
           "shares": 4.9421,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.974966,
           "edge": 0.046711,
           "filled_at": 1794993216,
+          "payout": 4.7023,
           "placed_at": 1794993185,
+          "pnl": 2.727334,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 4.7023,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.143952,
           "edge": 0.047204,
           "filled_at": 1794993306,
+          "payout": 4.5616,
           "placed_at": 1794993245,
+          "pnl": 2.417648,
           "price": 0.47,
+          "settled_at": 1795901826,
           "shares": 4.5616,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.296644,
           "edge": 0.055336,
           "filled_at": 1794993365,
+          "payout": 5.4682,
           "placed_at": 1794993305,
+          "pnl": 3.171556,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 5.4682,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0915z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.99716,
           "edge": 0.04978,
           "filled_at": 1794993395,
+          "payout": 4.9929,
           "placed_at": 1794993365,
+          "pnl": 2.99574,
           "price": 0.4,
+          "settled_at": 1795901826,
           "shares": 4.9929,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0915z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         }
       ]
     },
     "btc_reversion": {
-      "cash": 97.49038987,
+      "cash": 117.30908987,
       "last_decision": {
         "cpc-btc-updown-15m-2026-11-14-1545z": 29911196,
         "cpc-btc-updown-15m-2026-11-17-0100z": 29914625,
@@ -7781,6 +9060,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -7790,11 +9073,12 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "learning": {
-        "logit_offset": -0.14442373342913298,
-        "markets": 28
+        "logit_offset": -0.14362101188522125,
+        "markets": 36
       },
       "orders": [
         {
@@ -8214,6 +9498,7 @@
           "type": "limit"
         },
         {
+          "cancelled_at": 1795896000,
           "cost": 1.920481,
           "edge": 0.049623,
           "placed_at": 1794992885,
@@ -8222,7 +9507,7 @@
           "shares": 6.1951,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
+          "status": "expired",
           "type": "limit"
         },
         {
@@ -8565,49 +9850,65 @@
           "cost": 1.48868,
           "edge": 0.050016,
           "filled_at": 1794992735,
+          "payout": 0.0,
           "placed_at": 1794992705,
+          "pnl": -1.48868,
           "price": 0.2,
+          "settled_at": 1795901826,
           "shares": 7.4434,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 2.13801,
           "edge": 0.058363,
           "filled_at": 1794992735,
+          "payout": 6.1086,
           "placed_at": 1794992706,
+          "pnl": 3.97059,
           "price": 0.35,
+          "settled_at": 1795901826,
           "shares": 6.1086,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.29425,
           "edge": 0.053267,
           "filled_at": 1794992855,
+          "payout": 6.0375,
           "placed_at": 1794992825,
+          "pnl": 3.74325,
           "price": 0.38,
+          "settled_at": 1795901826,
           "shares": 6.0375,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.608684,
           "edge": 0.064475,
           "filled_at": 1794992885,
+          "payout": 7.6726,
           "placed_at": 1794992766,
+          "pnl": 5.063916,
           "price": 0.34,
+          "settled_at": 1795901826,
           "shares": 7.6726,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         }
       ]
     },
@@ -8635,6 +9936,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -8644,7 +9949,8 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "orders": [],
       "signals": 1,
@@ -8668,7 +9974,7 @@
       ]
     },
     "cross_asset_momentum": {
-      "cash": 79.56447896,
+      "cash": 120.07707896,
       "last_decision": {
         "cpc-btc-updown-15m-2026-11-14-1545z": 29911196,
         "cpc-btc-updown-15m-2026-11-17-0100z": 29914625,
@@ -8691,6 +9997,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -8700,11 +10010,12 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "learning": {
-        "logit_offset": -0.13333305012435737,
-        "markets": 28
+        "logit_offset": -0.14375838218880285,
+        "markets": 36
       },
       "orders": [
         {
@@ -9296,97 +10607,129 @@
           "cost": 2.299542,
           "edge": 0.054859,
           "filled_at": 1794993155,
+          "payout": 5.4751,
           "placed_at": 1794993125,
+          "pnl": 3.175558,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 5.4751,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.20292,
           "edge": 0.054366,
           "filled_at": 1794993216,
+          "payout": 5.5073,
           "placed_at": 1794993065,
+          "pnl": 3.30438,
           "price": 0.4,
+          "settled_at": 1795901826,
           "shares": 5.5073,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.024484,
           "edge": 0.048297,
           "filled_at": 1794993216,
+          "payout": 4.8202,
           "placed_at": 1794993185,
+          "pnl": 2.795716,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 4.8202,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.222395,
           "edge": 0.048795,
           "filled_at": 1794993306,
+          "payout": 4.7285,
           "placed_at": 1794993245,
+          "pnl": 2.506105,
           "price": 0.47,
+          "settled_at": 1795901826,
           "shares": 4.7285,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.281902,
           "edge": 0.054827,
           "filled_at": 1794993365,
+          "payout": 5.4331,
           "placed_at": 1794993305,
+          "pnl": 3.151198,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 5.4331,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0915z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.011632,
           "edge": 0.048334,
           "filled_at": 1794993366,
+          "payout": 4.7896,
           "placed_at": 1794993306,
+          "pnl": 2.777968,
           "price": 0.42,
+          "settled_at": 1795901826,
           "shares": 4.7896,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.98248,
           "edge": 0.049275,
           "filled_at": 1794993395,
+          "payout": 4.9562,
           "placed_at": 1794993365,
+          "pnl": 2.97372,
           "price": 0.4,
+          "settled_at": 1795901826,
           "shares": 4.9562,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0915z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.969066,
           "edge": 0.048126,
           "filled_at": 1794993395,
+          "payout": 4.8026,
           "placed_at": 1794993366,
+          "pnl": 2.833534,
           "price": 0.41,
+          "settled_at": 1795901826,
           "shares": 4.8026,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         }
       ]
     },
@@ -9414,6 +10757,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -9423,7 +10770,8 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "orders": [],
       "signals": 1,
@@ -9470,6 +10818,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -9479,7 +10831,8 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "orders": [
         {
@@ -9524,7 +10877,7 @@
       "trades": []
     },
     "research_linear": {
-      "cash": 67.04273047,
+      "cash": 106.14523047,
       "last_decision": {
         "cpc-btc-updown-15m-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-15m-2026-11-17-0745z": 29915036,
@@ -9546,6 +10899,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
         "cpc-btc-updown-1h-2026-11-17-0800z": 29915085,
@@ -9554,11 +10911,12 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "learning": {
         "logit_offset": -0.15,
-        "markets": 24
+        "markets": 27
       },
       "orders": [
         {
@@ -10303,6 +11661,7 @@
           "type": "limit"
         },
         {
+          "cancelled_at": 1795896000,
           "cost": 2.133358,
           "edge": 0.06241,
           "placed_at": 1794992885,
@@ -10311,7 +11670,7 @@
           "shares": 6.8818,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
+          "status": "expired",
           "type": "limit"
         },
         {
@@ -11056,169 +12415,225 @@
           "cost": 1.65657,
           "edge": 0.054204,
           "filled_at": 1794992495,
+          "payout": 0.0,
           "placed_at": 1794992465,
+          "pnl": -1.65657,
           "price": 0.3,
+          "settled_at": 1795901826,
           "shares": 5.5219,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 1.491932,
           "edge": 0.051606,
           "filled_at": 1794992585,
+          "payout": 0.0,
           "placed_at": 1794992525,
+          "pnl": -1.491932,
           "price": 0.26,
+          "settled_at": 1795901826,
           "shares": 5.7382,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 1.593788,
           "edge": 0.053639,
           "filled_at": 1794992675,
+          "payout": 0.0,
           "placed_at": 1794992645,
+          "pnl": -1.593788,
           "price": 0.28,
+          "settled_at": 1795901826,
           "shares": 5.6921,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 1.33696,
           "edge": 0.049995,
           "filled_at": 1794992735,
+          "payout": 0.0,
           "placed_at": 1794992705,
+          "pnl": -1.33696,
           "price": 0.2,
+          "settled_at": 1795901826,
           "shares": 6.6848,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 2.060065,
           "edge": 0.062591,
           "filled_at": 1794992735,
+          "payout": 5.8859,
           "placed_at": 1794992706,
+          "pnl": 3.825835,
           "price": 0.35,
+          "settled_at": 1795901826,
           "shares": 5.8859,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.36994,
           "edge": 0.046465,
           "filled_at": 1794992855,
+          "payout": 0.0,
           "placed_at": 1794992825,
+          "pnl": -1.36994,
           "price": 0.2,
+          "settled_at": 1795901826,
           "shares": 6.8497,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 2.550864,
           "edge": 0.067053,
           "filled_at": 1794992855,
+          "payout": 6.7128,
           "placed_at": 1794992825,
+          "pnl": 4.161936,
           "price": 0.38,
+          "settled_at": 1795901826,
           "shares": 6.7128,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.29381,
           "edge": 0.064186,
           "filled_at": 1794992885,
+          "payout": 6.7465,
           "placed_at": 1794992766,
+          "pnl": 4.45269,
           "price": 0.34,
+          "settled_at": 1795901826,
           "shares": 6.7465,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 2.449992,
           "edge": 0.06544,
           "filled_at": 1794992975,
+          "payout": 6.6216,
           "placed_at": 1794992945,
+          "pnl": 4.171608,
           "price": 0.37,
+          "settled_at": 1795901826,
           "shares": 6.6216,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.4535,
           "edge": 0.049916,
           "filled_at": 1794993035,
+          "payout": 0.0,
           "placed_at": 1794993005,
+          "pnl": -1.4535,
           "price": 0.19,
+          "settled_at": 1795901826,
           "shares": 7.65,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 2.681646,
           "edge": 0.067081,
           "filled_at": 1794993035,
+          "payout": 6.5406,
           "placed_at": 1794993006,
+          "pnl": 3.858954,
           "price": 0.41,
+          "settled_at": 1795901826,
           "shares": 6.5406,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.814428,
           "edge": 0.055388,
           "filled_at": 1794993095,
+          "payout": 0.0,
           "placed_at": 1794993065,
+          "pnl": -1.814428,
           "price": 0.28,
+          "settled_at": 1795901826,
           "shares": 6.4801,
           "side": "Down",
           "slug": "cpc-btc-updown-15m-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": false
         },
         {
           "cost": 0.96172,
           "edge": 0.067112,
           "filled_at": 1794993216,
+          "payout": 2.4043,
           "placed_at": 1794993065,
+          "pnl": 1.44258,
           "price": 0.4,
+          "settled_at": 1795901826,
           "shares": 2.4043,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         },
         {
           "cost": 1.969676,
           "edge": 0.068732,
           "filled_at": 1794993306,
+          "payout": 4.1908,
           "placed_at": 1794993245,
+          "pnl": 2.221124,
           "price": 0.47,
+          "settled_at": 1795901826,
           "shares": 4.1908,
           "side": "Down",
           "slug": "cpc-btc-updown-1h-2026-11-18-0900z",
-          "status": "open",
-          "type": "limit_cross"
+          "status": "settled",
+          "type": "limit_cross",
+          "won": true
         }
       ]
     },
@@ -11246,6 +12661,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -11255,7 +12674,8 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "orders": [
         {
@@ -11316,6 +12736,10 @@
         "cpc-btc-updown-15m-2026-11-18-0845z": 29916537,
         "cpc-btc-updown-15m-2026-11-18-0900z": 29916554,
         "cpc-btc-updown-15m-2026-11-18-0915z": 29916560,
+        "cpc-btc-updown-15m-2026-11-28-2000z": 29931613,
+        "cpc-btc-updown-15m-2026-11-28-2015z": 29931628,
+        "cpc-btc-updown-15m-2026-11-28-2030z": 29931642,
+        "cpc-btc-updown-15m-2026-11-28-2045z": 29931656,
         "cpc-btc-updown-1h-2026-11-14-1500z": 29911196,
         "cpc-btc-updown-1h-2026-11-17-0100z": 29914625,
         "cpc-btc-updown-1h-2026-11-17-0700z": 29915034,
@@ -11325,7 +12749,8 @@
         "cpc-btc-updown-1h-2026-11-18-0000z": 29916055,
         "cpc-btc-updown-1h-2026-11-18-0100z": 29916106,
         "cpc-btc-updown-1h-2026-11-18-0800z": 29916534,
-        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560
+        "cpc-btc-updown-1h-2026-11-18-0900z": 29916560,
+        "cpc-btc-updown-1h-2026-11-28-2000z": 29931658
       },
       "orders": [
         {
@@ -11366,44 +12791,44 @@
   "cash_per_strategy": 100.0,
   "forecast_metrics": {
     "book_imbalance": {
-      "brier_sum": 3.394611390236391,
-      "forecasts": 772,
-      "logloss_sum": 11.037789243707124,
-      "market_brier_sum": 3.4155025981556033,
-      "market_logloss_sum": 10.876714615474512,
-      "markets": 30
+      "brier_sum": 4.02292442888572,
+      "forecasts": 844,
+      "logloss_sum": 12.834962526066368,
+      "market_brier_sum": 4.112459159739181,
+      "market_logloss_sum": 12.802762809146921,
+      "markets": 33
     },
     "brti_distance": {
-      "brier_sum": 3.378196125515747,
-      "forecasts": 772,
-      "logloss_sum": 11.115607029678216,
-      "market_brier_sum": 3.4155025981556033,
-      "market_logloss_sum": 10.876714615474512,
-      "markets": 30
+      "brier_sum": 5.575766418582176,
+      "forecasts": 955,
+      "logloss_sum": 18.07254031077629,
+      "market_brier_sum": 4.92453772862792,
+      "market_logloss_sum": 15.204053604276297,
+      "markets": 38
     },
     "brti_distance_limit": {
-      "brier_sum": 3.378196125515747,
-      "forecasts": 772,
-      "logloss_sum": 11.115607029678216,
-      "market_brier_sum": 3.4155025981556033,
-      "market_logloss_sum": 10.876714615474512,
-      "markets": 30
+      "brier_sum": 5.575766418582176,
+      "forecasts": 955,
+      "logloss_sum": 18.07254031077629,
+      "market_brier_sum": 4.92453772862792,
+      "market_logloss_sum": 15.204053604276297,
+      "markets": 38
     },
     "btc_momentum": {
-      "brier_sum": 3.3349296284739074,
-      "forecasts": 772,
-      "logloss_sum": 10.641780584006664,
-      "market_brier_sum": 3.4155025981556033,
-      "market_logloss_sum": 10.876714615474512,
-      "markets": 30
+      "brier_sum": 4.690015427358123,
+      "forecasts": 955,
+      "logloss_sum": 14.638669890697349,
+      "market_brier_sum": 4.92453772862792,
+      "market_logloss_sum": 15.204053604276297,
+      "markets": 38
     },
     "btc_reversion": {
-      "brier_sum": 3.4116498708614067,
-      "forecasts": 772,
-      "logloss_sum": 10.90893944053865,
-      "market_brier_sum": 3.4155025981556033,
-      "market_logloss_sum": 10.876714615474512,
-      "markets": 30
+      "brier_sum": 4.7746039923790216,
+      "forecasts": 955,
+      "logloss_sum": 14.927946995207186,
+      "market_brier_sum": 4.92453772862792,
+      "market_logloss_sum": 15.204053604276297,
+      "markets": 38
     },
     "conv_gru": {
       "brier_sum": 0.21629225154901408,
@@ -11414,12 +12839,12 @@
       "markets": 1
     },
     "cross_asset_momentum": {
-      "brier_sum": 3.3329671573073956,
-      "forecasts": 772,
-      "logloss_sum": 10.643449282694776,
-      "market_brier_sum": 3.4155025981556033,
-      "market_logloss_sum": 10.876714615474512,
-      "markets": 30
+      "brier_sum": 4.691986614112161,
+      "forecasts": 955,
+      "logloss_sum": 14.650432482404263,
+      "market_brier_sum": 4.92453772862792,
+      "market_logloss_sum": 15.204053604276297,
+      "markets": 38
     },
     "depthwise_tcn": {
       "brier_sum": 0.24396253509224347,
@@ -11438,20 +12863,20 @@
       "markets": 1
     },
     "market_implied": {
-      "brier_sum": 3.4155025981556033,
-      "forecasts": 772,
-      "logloss_sum": 10.876714615474512,
-      "market_brier_sum": 3.4155025981556033,
-      "market_logloss_sum": 10.876714615474512,
-      "markets": 30
+      "brier_sum": 4.92453772862792,
+      "forecasts": 955,
+      "logloss_sum": 15.204053604276297,
+      "market_brier_sum": 4.92453772862792,
+      "market_logloss_sum": 15.204053604276297,
+      "markets": 38
     },
     "research_linear": {
-      "brier_sum": 2.757528321322986,
-      "forecasts": 730,
-      "logloss_sum": 8.70390438286072,
-      "market_brier_sum": 2.8022837291079847,
-      "market_logloss_sum": 8.808350505738709,
-      "markets": 24
+      "brier_sum": 3.349609319852599,
+      "forecasts": 802,
+      "logloss_sum": 10.418844324538888,
+      "market_brier_sum": 3.4992402906915623,
+      "market_logloss_sum": 10.734398699411118,
+      "markets": 27
     },
     "skip_gru_2": {
       "brier_sum": 0.25595815952488044,
@@ -11470,7 +12895,16 @@
       "markets": 1
     }
   },
-  "last_run": 1794993606,
+  "last_batch": {
+    "end": 1795899600,
+    "markets": 5,
+    "missing_markets": 0,
+    "observations": 111,
+    "source": "historical_price_proxy",
+    "start": 1795896000
+  },
+  "last_processed_hour_end": 1795899600,
+  "last_run": 1795899480,
   "markets": {
     "cpc-btc-updown-15m-2026-11-14-0730z": {
       "checked_at": 1794666596,
@@ -11587,620 +13021,73 @@
     "cpc-btc-updown-15m-2026-11-18-0130z": {
       "checked_at": 1794990020,
       "ends": 1794966300,
+      "forecasts": [],
       "outcome": "Down",
       "resolved_at": 1794990020
     },
     "cpc-btc-updown-15m-2026-11-18-0145z": {
       "checked_at": 1794990020,
       "ends": 1794967200,
+      "forecasts": [],
       "outcome": "Down",
       "resolved_at": 1794990020
     },
     "cpc-btc-updown-15m-2026-11-18-0815z": {
       "checked_at": 1794990935,
       "ends": 1794990600,
+      "forecasts": [],
       "outcome": "Up",
       "resolved_at": 1794990935
     },
     "cpc-btc-updown-15m-2026-11-18-0830z": {
       "checked_at": 1794991835,
       "ends": 1794991500,
+      "forecasts": [],
       "outcome": "Down",
       "resolved_at": 1794991835
     },
     "cpc-btc-updown-15m-2026-11-18-0845z": {
       "checked_at": 1794992735,
       "ends": 1794992400,
+      "forecasts": [],
       "outcome": "Down",
       "resolved_at": 1794992735
     },
     "cpc-btc-updown-15m-2026-11-18-0900z": {
-      "checked_at": 1794993575,
+      "checked_at": 1795901826,
       "ends": 1794993300,
-      "forecasts": [
-        {
-          "at": 1794992405,
-          "market": 0.525,
-          "probabilities": {
-            "book_imbalance": 0.4992793642352127,
-            "brti_distance": 0.2885861186152235,
-            "brti_distance_limit": 0.2885861186152235,
-            "btc_momentum": 0.47087833100062587,
-            "btc_reversion": 0.5266103656012388,
-            "cross_asset_momentum": 0.4693420206059394,
-            "market_implied": 0.525,
-            "research_linear": 0.46917557422905254
-          }
-        },
-        {
-          "at": 1794992435,
-          "market": 0.605,
-          "probabilities": {
-            "book_imbalance": 0.5786412392133072,
-            "brti_distance": 0.5987619622038658,
-            "brti_distance_limit": 0.5987619622038658,
-            "btc_momentum": 0.588392722604812,
-            "btc_reversion": 0.5708002755993944,
-            "cross_asset_momentum": 0.5899556950114447,
-            "market_implied": 0.605,
-            "research_linear": 0.5503969825208515
-          }
-        },
-        {
-          "at": 1794992465,
-          "market": 0.695,
-          "probabilities": {
-            "book_imbalance": 0.6627754469290291,
-            "brti_distance": 0.6008320328814999,
-            "brti_distance_limit": 0.6008320328814999,
-            "btc_momentum": 0.6801763411185268,
-            "btc_reversion": 0.6642684272476796,
-            "cross_asset_momentum": 0.681579400046685,
-            "market_implied": 0.695,
-            "research_linear": 0.6457964089793119
-          }
-        },
-        {
-          "at": 1794992495,
-          "market": 0.735,
-          "probabilities": {
-            "book_imbalance": 0.6993141131221502,
-            "brti_distance": 0.949648727415445,
-            "brti_distance_limit": 0.949648727415445,
-            "btc_momentum": 0.7201330671539729,
-            "btc_reversion": 0.7054610526518985,
-            "cross_asset_momentum": 0.7214410040700872,
-            "market_implied": 0.735,
-            "research_linear": 0.6883941183920836
-          }
-        },
-        {
-          "at": 1794992525,
-          "market": 0.735,
-          "probabilities": {
-            "book_imbalance": 0.6913192798474663,
-            "brti_distance": 0.9529349062724646,
-            "brti_distance_limit": 0.9529349062724646,
-            "btc_momentum": 0.7201330671539729,
-            "btc_reversion": 0.7054610526518985,
-            "cross_asset_momentum": 0.7214410040700872,
-            "market_implied": 0.735,
-            "research_linear": 0.6883941183920836
-          }
-        },
-        {
-          "at": 1794992555,
-          "market": 0.675,
-          "probabilities": {
-            "book_imbalance": 0.6619649064734434,
-            "brti_distance": 0.9891710875041742,
-            "brti_distance_limit": 0.9891710875041742,
-            "btc_momentum": 0.6789830750015488,
-            "btc_reversion": 0.620331002918797,
-            "cross_asset_momentum": 0.6853410452854319,
-            "market_implied": 0.675,
-            "research_linear": 0.6230119907417723
-          }
-        },
-        {
-          "at": 1794992585,
-          "market": 0.815,
-          "probabilities": {
-            "book_imbalance": 0.802397848667688,
-            "brti_distance": 0.9891710875041742,
-            "brti_distance_limit": 0.9891710875041742,
-            "btc_momentum": 0.8177306004206497,
-            "btc_reversion": 0.7760680811910144,
-            "cross_asset_momentum": 0.8220607359466069,
-            "market_implied": 0.815,
-            "research_linear": 0.7783957488613137
-          }
-        },
-        {
-          "at": 1794992615,
-          "market": 0.795,
-          "probabilities": {
-            "book_imbalance": 0.7443378935195668,
-            "brti_distance": 0.9891710875041742,
-            "brti_distance_limit": 0.9891710875041742,
-            "btc_momentum": 0.7979526171574098,
-            "btc_reversion": 0.753134100006591,
-            "cross_asset_momentum": 0.8026392121379086,
-            "market_implied": 0.795,
-            "research_linear": 0.7555610620272022
-          }
-        },
-        {
-          "at": 1794992645,
-          "market": 0.715,
-          "probabilities": {
-            "book_imbalance": 0.67155829725417,
-            "brti_distance": 0.9891710875041742,
-            "brti_distance_limit": 0.9891710875041742,
-            "btc_momentum": 0.7186971490259422,
-            "btc_reversion": 0.6637072832569864,
-            "cross_asset_momentum": 0.7245876041895147,
-            "market_implied": 0.715,
-            "research_linear": 0.6663609855560273
-          }
-        },
-        {
-          "at": 1794992675,
-          "market": 0.785,
-          "probabilities": {
-            "book_imbalance": 0.7477353339912437,
-            "brti_distance": 0.9891710875041742,
-            "brti_distance_limit": 0.9891710875041742,
-            "btc_momentum": 0.7857882591461584,
-            "btc_reversion": 0.7443400445975814,
-            "cross_asset_momentum": 0.787504112642605,
-            "market_implied": 0.785,
-            "research_linear": 0.7443453653603089
-          }
-        },
-        {
-          "at": 1794992705,
-          "market": 0.79,
-          "probabilities": {
-            "book_imbalance": 0.7297077887120892,
-            "brti_distance": 0.9891710875041742,
-            "brti_distance_limit": 0.9891710875041742,
-            "btc_momentum": 0.7907748134414383,
-            "btc_reversion": 0.7499844660026665,
-            "cross_asset_momentum": 0.7924612737127837,
-            "market_implied": 0.79,
-            "research_linear": 0.7500049436255821
-          }
-        },
-        {
-          "at": 1794992735,
-          "market": 0.835,
-          "probabilities": {
-            "book_imbalance": 0.8171045210105086,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8316105297689701,
-            "btc_reversion": 0.7969352615830797,
-            "cross_asset_momentum": 0.8330472308160372,
-            "market_implied": 0.835,
-            "research_linear": 0.8000676448947511
-          }
-        },
-        {
-          "at": 1794992765,
-          "market": 0.88,
-          "probabilities": {
-            "book_imbalance": 0.8263990378785898,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8773992034410464,
-            "btc_reversion": 0.8504573369980353,
-            "cross_asset_momentum": 0.8785023114888392,
-            "market_implied": 0.88,
-            "research_linear": 0.8530429861070609
-          }
-        },
-        {
-          "at": 1794992795,
-          "market": 0.785,
-          "probabilities": {
-            "book_imbalance": 0.7368404192887775,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.77140325350036,
-            "btc_reversion": 0.7493597235935792,
-            "cross_asset_momentum": 0.7711687812806092,
-            "market_implied": 0.785,
-            "research_linear": 0.7421365209661489
-          }
-        },
-        {
-          "at": 1794992825,
-          "market": 0.795,
-          "probabilities": {
-            "book_imbalance": 0.7542132100678619,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.7818599236637647,
-            "btc_reversion": 0.7605116825418072,
-            "cross_asset_momentum": 0.7816331407475525,
-            "market_implied": 0.795,
-            "research_linear": 0.7535345978607845
-          }
-        },
-        {
-          "at": 1794992855,
-          "market": 0.865,
-          "probabilities": {
-            "book_imbalance": 0.8175640745297303,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8555314209926026,
-            "btc_reversion": 0.839916836330824,
-            "cross_asset_momentum": 0.8553670603491358,
-            "market_implied": 0.865,
-            "research_linear": 0.8349386909809727
-          }
-        },
-        {
-          "at": 1794992885,
-          "market": 0.865,
-          "probabilities": {
-            "book_imbalance": 0.8475682132573584,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8555314209926026,
-            "btc_reversion": 0.839916836330824,
-            "cross_asset_momentum": 0.8553670603491358,
-            "market_implied": 0.865,
-            "research_linear": 0.8349386909809727
-          }
-        },
-        {
-          "at": 1794992915,
-          "market": 0.875,
-          "probabilities": {
-            "book_imbalance": 0.8180169758103067,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8616849330916685,
-            "btc_reversion": 0.8561685992817207,
-            "cross_asset_momentum": 0.8599260870644755,
-            "market_implied": 0.875,
-            "research_linear": 0.8473904404576929
-          }
-        },
-        {
-          "at": 1794992945,
-          "market": 0.835,
-          "probabilities": {
-            "book_imbalance": 0.8608469328840992,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8183088585445928,
-            "btc_reversion": 0.8114411393813041,
-            "cross_asset_momentum": 0.8161161398115002,
-            "market_implied": 0.835,
-            "research_linear": 0.8004281883368928
-          }
-        },
-        {
-          "at": 1794992975,
-          "market": 0.895,
-          "probabilities": {
-            "book_imbalance": 0.8591859077566755,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8835317721862981,
-            "btc_reversion": 0.8787641530762172,
-            "cross_asset_momentum": 0.8820126961566723,
-            "market_implied": 0.895,
-            "research_linear": 0.871217597267177
-          }
-        },
-        {
-          "at": 1794993005,
-          "market": 0.8,
-          "probabilities": {
-            "book_imbalance": 0.7980429960256239,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.7806981911804188,
-            "btc_reversion": 0.7728035377912977,
-            "cross_asset_momentum": 0.7781746146487655,
-            "market_implied": 0.8,
-            "research_linear": 0.7600842097832059
-          }
-        },
-        {
-          "at": 1794993035,
-          "market": 0.855,
-          "probabilities": {
-            "book_imbalance": 0.8760835896649631,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8315933880075668,
-            "btc_reversion": 0.8419932133401323,
-            "cross_asset_momentum": 0.8281734809974702,
-            "market_implied": 0.855,
-            "research_linear": 0.8235831287187603
-          }
-        },
-        {
-          "at": 1794993065,
-          "market": 0.715,
-          "probabilities": {
-            "book_imbalance": 0.6486429214540735,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.6775177981919732,
-            "btc_reversion": 0.6939304985667238,
-            "cross_asset_momentum": 0.6722023533269048,
-            "market_implied": 0.715,
-            "research_linear": 0.6646122575325617
-          }
-        },
-        {
-          "at": 1794993095,
-          "market": 0.765,
-          "probabilities": {
-            "book_imbalance": 0.7561076199026036,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.7316253931171125,
-            "btc_reversion": 0.746315404856459,
-            "cross_asset_momentum": 0.7268422275856371,
-            "market_implied": 0.765,
-            "research_linear": 0.720133080133362
-          }
-        },
-        {
-          "at": 1794993125,
-          "market": 0.895,
-          "probabilities": {
-            "book_imbalance": 0.8219016925389427,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.8771224076085702,
-            "btc_reversion": 0.885099101177576,
-            "cross_asset_momentum": 0.874487531776518,
-            "market_implied": 0.895,
-            "research_linear": 0.871054240592009
-          }
-        },
-        {
-          "at": 1794993155,
-          "market": 0.915,
-          "probabilities": {
-            "book_imbalance": 0.8333414786241131,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.9009071769998204,
-            "btc_reversion": 0.9060695249628883,
-            "cross_asset_momentum": 0.9003370478201793,
-            "market_implied": 0.915,
-            "research_linear": 0.8949887029323619
-          }
-        },
-        {
-          "at": 1794993185,
-          "market": 0.925,
-          "probabilities": {
-            "book_imbalance": 0.8363023852854913,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.9124064367184809,
-            "btc_reversion": 0.9170248933383579,
-            "cross_asset_momentum": 0.9118959981871485,
-            "market_implied": 0.925,
-            "research_linear": 0.9071351208398307
-          }
-        },
-        {
-          "at": 1794993216,
-          "market": 0.975,
-          "probabilities": {
-            "book_imbalance": 0.9003357741638539,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.9705347055364774,
-            "btc_reversion": 0.9721817366135799,
-            "cross_asset_momentum": 0.9703519939724858,
-            "market_implied": 0.975,
-            "research_linear": 0.9687362324645734
-          }
-        },
-        {
-          "at": 1794993245,
-          "market": 0.8200000000000001,
-          "probabilities": {
-            "book_imbalance": 0.7458036320719346,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.7937074922871,
-            "btc_reversion": 0.80323478510025,
-            "cross_asset_momentum": 0.7926625369341739,
-            "market_implied": 0.8200000000000001,
-            "research_linear": 0.7825313769440851
-          }
-        },
-        {
-          "at": 1794993275,
-          "market": 0.95,
-          "probabilities": {
-            "book_imbalance": 0.8666424211464732,
-            "brti_distance": 0.8732951844114365,
-            "brti_distance_limit": 0.8732951844114365,
-            "btc_momentum": 0.9405496343651983,
-            "btc_reversion": 0.9452626257888782,
-            "cross_asset_momentum": 0.9406636327897016,
-            "market_implied": 0.95,
-            "research_linear": 0.9378503748462328
-          }
-        }
-      ],
-      "outcome": null
+      "outcome": "Up",
+      "resolved_at": 1795901826
     },
     "cpc-btc-updown-15m-2026-11-18-0915z": {
-      "checked_at": 0,
+      "checked_at": 1795901826,
       "ends": 1794994200,
-      "forecasts": [
-        {
-          "at": 1794993305,
-          "market": 0.5700000000000001,
-          "probabilities": {
-            "book_imbalance": 0.4863771767441018,
-            "brti_distance": 0.4943552549288846,
-            "brti_distance_limit": 0.4943552549288846,
-            "btc_momentum": 0.524663672310094,
-            "btc_reversion": 0.5464477554386048,
-            "cross_asset_momentum": 0.525172549506156,
-            "market_implied": 0.5700000000000001,
-            "research_linear": 0.5110525540252064
-          }
-        },
-        {
-          "at": 1794993335,
-          "market": 0.525,
-          "probabilities": {
-            "book_imbalance": 0.473703947045934,
-            "brti_distance": 0.7743899282042094,
-            "brti_distance_limit": 0.7743899282042094,
-            "btc_momentum": 0.47925370011516816,
-            "btc_reversion": 0.5011401342927674,
-            "cross_asset_momentum": 0.47976298747601387,
-            "market_implied": 0.525,
-            "research_linear": 0.46554356124553004
-          }
-        },
-        {
-          "at": 1794993365,
-          "market": 0.595,
-          "probabilities": {
-            "book_imbalance": 0.58228811490529,
-            "brti_distance": 0.7788226356805208,
-            "brti_distance_limit": 0.7788226356805208,
-            "btc_momentum": 0.5502196000111194,
-            "btc_reversion": 0.5717883750310867,
-            "cross_asset_momentum": 0.5507245459983153,
-            "market_implied": 0.595,
-            "research_linear": 0.536763586531508
-          }
-        },
-        {
-          "at": 1794993395,
-          "market": 0.675,
-          "probabilities": {
-            "book_imbalance": 0.6454551055705711,
-            "brti_distance": 0.9318829202281755,
-            "brti_distance_limit": 0.9318829202281755,
-            "btc_momentum": 0.6420239478037927,
-            "btc_reversion": 0.6454220554653314,
-            "cross_asset_momentum": 0.6444819941447696,
-            "market_implied": 0.675,
-            "research_linear": 0.6211209971464955
-          }
-        },
-        {
-          "at": 1794993425,
-          "market": 0.755,
-          "probabilities": {
-            "book_imbalance": 0.715659484680964,
-            "brti_distance": 0.9357611298431463,
-            "brti_distance_limit": 0.9357611298431463,
-            "btc_momentum": 0.7268564544863312,
-            "btc_reversion": 0.72978820588427,
-            "cross_asset_momentum": 0.7289778937603731,
-            "market_implied": 0.755,
-            "research_linear": 0.7088806790328044
-          }
-        },
-        {
-          "at": 1794993455,
-          "market": 0.705,
-          "probabilities": {
-            "book_imbalance": 0.6631901473552659,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.6735959571684385,
-            "btc_reversion": 0.6768452155707592,
-            "cross_asset_momentum": 0.6759466357151803,
-            "market_implied": 0.705,
-            "research_linear": 0.6536281168469186
-          }
-        },
-        {
-          "at": 1794993485,
-          "market": 0.455,
-          "probabilities": {
-            "book_imbalance": 0.4120363481290869,
-            "brti_distance": 0.9887497729429136,
-            "brti_distance_limit": 0.9887497729429136,
-            "btc_momentum": 0.418918076900859,
-            "btc_reversion": 0.4225291258406323,
-            "cross_asset_momentum": 0.4215277665091056,
-            "market_implied": 0.455,
-            "research_linear": 0.39662558769776096
-          }
-        },
-        {
-          "at": 1794993515,
-          "market": 0.405,
-          "probabilities": {
-            "book_imbalance": 0.3825293263935027,
-            "brti_distance": 0.8391195117584698,
-            "brti_distance_limit": 0.8391195117584698,
-            "btc_momentum": 0.3720615414857007,
-            "btc_reversion": 0.3717760556417277,
-            "cross_asset_momentum": 0.3751366706417525,
-            "market_implied": 0.405,
-            "research_linear": 0.3487294781257977
-          }
-        },
-        {
-          "at": 1794993545,
-          "market": 0.335,
-          "probabilities": {
-            "book_imbalance": 0.306979584040252,
-            "brti_distance": 0.8449813712038131,
-            "brti_distance_limit": 0.8449813712038131,
-            "btc_momentum": 0.3048378649275323,
-            "btc_reversion": 0.3045789410744691,
-            "cross_asset_momentum": 0.3076295791459737,
-            "market_implied": 0.335,
-            "research_linear": 0.28364970355899227
-          }
-        },
-        {
-          "at": 1794993575,
-          "market": 0.42,
-          "probabilities": {
-            "book_imbalance": 0.3801066070591848,
-            "brti_distance": 0.018738737344239486,
-            "brti_distance_limit": 0.018738737344239486,
-            "btc_momentum": 0.3866343242952242,
-            "btc_reversion": 0.3863445363442144,
-            "cross_asset_momentum": 0.38975513968235276,
-            "market_implied": 0.42,
-            "research_linear": 0.362955484182356
-          }
-        },
-        {
-          "at": 1794993605,
-          "market": 0.355,
-          "probabilities": {
-            "book_imbalance": 0.3082385047485153,
-            "brti_distance": 0.0165705997203034,
-            "brti_distance_limit": 0.0165705997203034,
-            "btc_momentum": 0.3239142537188577,
-            "btc_reversion": 0.3236466704198999,
-            "cross_asset_momentum": 0.3267985418893755,
-            "market_implied": 0.355,
-            "research_linear": 0.30202688583722975
-          }
-        }
-      ],
-      "outcome": null
+      "outcome": "Down",
+      "resolved_at": 1795901826
+    },
+    "cpc-btc-updown-15m-2026-11-28-2000z": {
+      "checked_at": 1795901826,
+      "ends": 1795896900,
+      "outcome": "Down",
+      "resolved_at": 1795901826
+    },
+    "cpc-btc-updown-15m-2026-11-28-2015z": {
+      "checked_at": 1795901826,
+      "ends": 1795897800,
+      "outcome": "Down",
+      "resolved_at": 1795901826
+    },
+    "cpc-btc-updown-15m-2026-11-28-2030z": {
+      "checked_at": 1795901826,
+      "ends": 1795898700,
+      "outcome": "Down",
+      "resolved_at": 1795901826
+    },
+    "cpc-btc-updown-15m-2026-11-28-2045z": {
+      "checked_at": 1795901826,
+      "ends": 1795899600,
+      "outcome": "Up",
+      "resolved_at": 1795901826
     },
     "cpc-btc-updown-1h-2026-11-14-1400z": {
       "checked_at": 1794671525,
@@ -12261,455 +13148,28 @@
     "cpc-btc-updown-1h-2026-11-18-0100z": {
       "checked_at": 1794990020,
       "ends": 1794967200,
+      "forecasts": [],
       "outcome": "Down",
       "resolved_at": 1794990020
     },
     "cpc-btc-updown-1h-2026-11-18-0800z": {
       "checked_at": 1794992495,
       "ends": 1794992400,
+      "forecasts": [],
       "outcome": "Down",
       "resolved_at": 1794992495
     },
     "cpc-btc-updown-1h-2026-11-18-0900z": {
-      "checked_at": 0,
+      "checked_at": 1795901826,
       "ends": 1794996000,
-      "forecasts": [
-        {
-          "at": 1794992706,
-          "market": 0.645,
-          "probabilities": {
-            "book_imbalance": 0.5997011942228444,
-            "brti_distance": 0.9567772093077963,
-            "brti_distance_limit": 0.9567772093077963,
-            "btc_momentum": 0.6460701213604183,
-            "btc_reversion": 0.5916369440855445,
-            "cross_asset_momentum": 0.6484043708028794,
-            "market_implied": 0.645,
-            "research_linear": 0.5874090611842867
-          }
-        },
-        {
-          "at": 1794992735,
-          "market": 0.655,
-          "probabilities": {
-            "book_imbalance": 0.6073568175781406,
-            "brti_distance": 0.9637567219231434,
-            "brti_distance_limit": 0.9637567219231434,
-            "btc_momentum": 0.6494651880168699,
-            "btc_reversion": 0.59552493720631,
-            "cross_asset_momentum": 0.651805268928932,
-            "market_implied": 0.655,
-            "research_linear": 0.5958141271030646
-          }
-        },
-        {
-          "at": 1794992766,
-          "market": 0.655,
-          "probabilities": {
-            "book_imbalance": 0.6377427737654713,
-            "brti_distance": 0.96446513143516,
-            "brti_distance_limit": 0.96446513143516,
-            "btc_momentum": 0.6494651880168699,
-            "btc_reversion": 0.59552493720631,
-            "cross_asset_momentum": 0.651805268928932,
-            "market_implied": 0.655,
-            "research_linear": 0.5958141271030646
-          }
-        },
-        {
-          "at": 1794992795,
-          "market": 0.61,
-          "probabilities": {
-            "book_imbalance": 0.5649286977181911,
-            "brti_distance": 0.9829425005935366,
-            "brti_distance_limit": 0.9829425005935366,
-            "btc_momentum": 0.5911008924500676,
-            "btc_reversion": 0.5615529254356952,
-            "cross_asset_momentum": 0.5907795903560815,
-            "market_implied": 0.61,
-            "research_linear": 0.5477198969008502
-          }
-        },
-        {
-          "at": 1794992825,
-          "market": 0.615,
-          "probabilities": {
-            "book_imbalance": 0.5593876668742707,
-            "brti_distance": 0.9833757295706421,
-            "brti_distance_limit": 0.9833757295706421,
-            "btc_momentum": 0.5961827896908688,
-            "btc_reversion": 0.5667328790079369,
-            "cross_asset_momentum": 0.5958627506418688,
-            "market_implied": 0.615,
-            "research_linear": 0.5529473303203646
-          }
-        },
-        {
-          "at": 1794992855,
-          "market": 0.635,
-          "probabilities": {
-            "book_imbalance": 0.5827007239685832,
-            "brti_distance": 0.896474118639476,
-            "brti_distance_limit": 0.896474118639476,
-            "btc_momentum": 0.6165508302923567,
-            "btc_reversion": 0.5875587201019,
-            "cross_asset_momentum": 0.616236542755007,
-            "market_implied": 0.635,
-            "research_linear": 0.5739943973174553
-          }
-        },
-        {
-          "at": 1794992885,
-          "market": 0.685,
-          "probabilities": {
-            "book_imbalance": 0.6340202541262462,
-            "brti_distance": 0.8976325503211219,
-            "brti_distance_limit": 0.8976325503211219,
-            "btc_momentum": 0.6677557904818879,
-            "btc_reversion": 0.6403770219846481,
-            "cross_asset_momentum": 0.667460835919295,
-            "market_implied": 0.685,
-            "research_linear": 0.6275901705889237
-          }
-        },
-        {
-          "at": 1794992915,
-          "market": 0.655,
-          "probabilities": {
-            "book_imbalance": 0.6256028191871279,
-            "brti_distance": 0.9729691912371934,
-            "brti_distance_limit": 0.9729691912371934,
-            "btc_momentum": 0.6282078660368795,
-            "btc_reversion": 0.617513176587174,
-            "cross_asset_momentum": 0.6247729224960423,
-            "market_implied": 0.655,
-            "research_linear": 0.5963571769860985
-          }
-        },
-        {
-          "at": 1794992945,
-          "market": 0.625,
-          "probabilities": {
-            "book_imbalance": 0.5670873588642521,
-            "brti_distance": 0.9735769142307866,
-            "brti_distance_limit": 0.9735769142307866,
-            "btc_momentum": 0.5973104302787222,
-            "btc_reversion": 0.5863122433705019,
-            "cross_asset_momentum": 0.5937746178621048,
-            "market_implied": 0.625,
-            "research_linear": 0.5645600772264817
-          }
-        },
-        {
-          "at": 1794992975,
-          "market": 0.665,
-          "probabilities": {
-            "book_imbalance": 0.6287863264563094,
-            "brti_distance": 0.8819375240797583,
-            "brti_distance_limit": 0.8819375240797583,
-            "btc_momentum": 0.6385559129157158,
-            "btc_reversion": 0.6279826143255133,
-            "cross_asset_momentum": 0.635161050411051,
-            "market_implied": 0.665,
-            "research_linear": 0.6070660983957857
-          }
-        },
-        {
-          "at": 1794993006,
-          "market": 0.585,
-          "probabilities": {
-            "book_imbalance": 0.5600687194279578,
-            "brti_distance": 0.8832273495074768,
-            "brti_distance_limit": 0.8832273495074768,
-            "btc_momentum": 0.5564529405552218,
-            "btc_reversion": 0.5451885377314389,
-            "cross_asset_momentum": 0.5528269545685246,
-            "market_implied": 0.585,
-            "research_linear": 0.522919478677543
-          }
-        },
-        {
-          "at": 1794993035,
-          "market": 0.625,
-          "probabilities": {
-            "book_imbalance": 0.5832676801096018,
-            "brti_distance": 0.8466302426012823,
-            "brti_distance_limit": 0.8466302426012823,
-            "btc_momentum": 0.5825913155656872,
-            "btc_reversion": 0.600990011850091,
-            "cross_asset_momentum": 0.576688804099226,
-            "market_implied": 0.625,
-            "research_linear": 0.5642023118831456
-          }
-        },
-        {
-          "at": 1794993065,
-          "market": 0.595,
-          "probabilities": {
-            "book_imbalance": 0.5248843769420888,
-            "brti_distance": 0.8479586531477336,
-            "brti_distance_limit": 0.8479586531477336,
-            "btc_momentum": 0.5516324993193539,
-            "btc_reversion": 0.5703895254257595,
-            "cross_asset_momentum": 0.5456336341883733,
-            "market_implied": 0.595,
-            "research_linear": 0.5328875609868013
-          }
-        },
-        {
-          "at": 1794993095,
-          "market": 0.555,
-          "probabilities": {
-            "book_imbalance": 0.4802986438355763,
-            "brti_distance": 0.8606726706604504,
-            "brti_distance_limit": 0.8606726706604504,
-            "btc_momentum": 0.5108703732096366,
-            "btc_reversion": 0.5298793744689855,
-            "cross_asset_momentum": 0.5048157006447653,
-            "market_implied": 0.555,
-            "research_linear": 0.4918793574944538
-          }
-        },
-        {
-          "at": 1794993125,
-          "market": 0.575,
-          "probabilities": {
-            "book_imbalance": 0.5150988074486844,
-            "brti_distance": 0.8620144816771284,
-            "brti_distance_limit": 0.8620144816771284,
-            "btc_momentum": 0.531178341062943,
-            "btc_reversion": 0.5500931617723768,
-            "cross_asset_momentum": 0.5251413886243151,
-            "market_implied": 0.575,
-            "research_linear": 0.5122782635635378
-          }
-        },
-        {
-          "at": 1794993155,
-          "market": 0.585,
-          "probabilities": {
-            "book_imbalance": 0.5568888589399863,
-            "brti_distance": 0.8222149906238785,
-            "brti_distance_limit": 0.8222149906238785,
-            "btc_momentum": 0.5434912479544619,
-            "btc_reversion": 0.5581412185950544,
-            "cross_asset_momentum": 0.541910354851908,
-            "market_implied": 0.585,
-            "research_linear": 0.5221538917297147
-          }
-        },
-        {
-          "at": 1794993185,
-          "market": 0.575,
-          "probabilities": {
-            "book_imbalance": 0.5142938863055373,
-            "brti_distance": 0.823602761927245,
-            "brti_distance_limit": 0.823602761927245,
-            "btc_momentum": 0.5332890018892108,
-            "btc_reversion": 0.5479940840453057,
-            "cross_asset_momentum": 0.5317032206591022,
-            "market_implied": 0.575,
-            "research_linear": 0.5118751502798985
-          }
-        },
-        {
-          "at": 1794993216,
-          "market": 0.615,
-          "probabilities": {
-            "book_imbalance": 0.582935753398114,
-            "brti_distance": 0.8137874346338373,
-            "brti_distance_limit": 0.8137874346338373,
-            "btc_momentum": 0.5743083863303609,
-            "btc_reversion": 0.5887177830635693,
-            "cross_asset_momentum": 0.5727503184284394,
-            "market_implied": 0.615,
-            "research_linear": 0.5533114055898329
-          }
-        },
-        {
-          "at": 1794993245,
-          "market": 0.525,
-          "probabilities": {
-            "book_imbalance": 0.4805360249523062,
-            "brti_distance": 0.8151535974539852,
-            "brti_distance_limit": 0.8151535974539852,
-            "btc_momentum": 0.48279576018204673,
-            "btc_reversion": 0.49759297106820716,
-            "cross_asset_momentum": 0.4812053159709429,
-            "market_implied": 0.525,
-            "research_linear": 0.46126832228428605
-          }
-        },
-        {
-          "at": 1794993275,
-          "market": 0.505,
-          "probabilities": {
-            "book_imbalance": 0.45587286732773424,
-            "brti_distance": 0.6429844047835371,
-            "brti_distance_limit": 0.6429844047835371,
-            "btc_momentum": 0.46677753296026875,
-            "btc_reversion": 0.47363648312094186,
-            "cross_asset_momentum": 0.4612169323864851,
-            "market_implied": 0.505,
-            "research_linear": 0.442239750256917
-          }
-        },
-        {
-          "at": 1794993306,
-          "market": 0.575,
-          "probabilities": {
-            "book_imbalance": 0.5710756834653993,
-            "brti_distance": 0.6439318567819742,
-            "brti_distance_limit": 0.6439318567819742,
-            "btc_momentum": 0.5372295308786521,
-            "btc_reversion": 0.5440674257855225,
-            "cross_asset_momentum": 0.5316664812288715,
-            "market_implied": 0.575,
-            "research_linear": 0.5127399312720191
-          }
-        },
-        {
-          "at": 1794993335,
-          "market": 0.555,
-          "probabilities": {
-            "book_imbalance": 0.4907661363432909,
-            "brti_distance": 0.795289255512356,
-            "brti_distance_limit": 0.795289255512356,
-            "btc_momentum": 0.5169453105196274,
-            "btc_reversion": 0.5238172633440239,
-            "cross_asset_momentum": 0.511360206721329,
-            "market_implied": 0.555,
-            "research_linear": 0.4923411993234003
-          }
-        },
-        {
-          "at": 1794993366,
-          "market": 0.585,
-          "probabilities": {
-            "book_imbalance": 0.5590253373053363,
-            "brti_distance": 0.7967944369289675,
-            "brti_distance_limit": 0.7967944369289675,
-            "btc_momentum": 0.547418740628536,
-            "btc_reversion": 0.5542310042050983,
-            "cross_asset_momentum": 0.5418737262338683,
-            "market_implied": 0.585,
-            "research_linear": 0.5230174314005085
-          }
-        },
-        {
-          "at": 1794993395,
-          "market": 0.625,
-          "probabilities": {
-            "book_imbalance": 0.6067360611229641,
-            "brti_distance": 0.8972340513071982,
-            "brti_distance_limit": 0.8972340513071982,
-            "btc_momentum": 0.5900319913863292,
-            "btc_reversion": 0.5936112364899947,
-            "cross_asset_momentum": 0.5926205139370633,
-            "market_implied": 0.625,
-            "research_linear": 0.5641560997627703
-          }
-        },
-        {
-          "at": 1794993426,
-          "market": 0.675,
-          "probabilities": {
-            "book_imbalance": 0.6934616251236411,
-            "brti_distance": 0.8986771251814095,
-            "brti_distance_limit": 0.8986771251814095,
-            "btc_momentum": 0.6420239478037927,
-            "btc_reversion": 0.6454220554653314,
-            "cross_asset_momentum": 0.6444819941447696,
-            "market_implied": 0.675,
-            "research_linear": 0.6174425367873313
-          }
-        },
-        {
-          "at": 1794993455,
-          "market": 0.645,
-          "probabilities": {
-            "book_imbalance": 0.6156941713346825,
-            "brti_distance": 0.9817043872958677,
-            "brti_distance_limit": 0.9817043872958677,
-            "btc_momentum": 0.6107354109387776,
-            "btc_reversion": 0.614252075043836,
-            "cross_asset_momentum": 0.6132788903003763,
-            "market_implied": 0.645,
-            "research_linear": 0.5853046755525656
-          }
-        },
-        {
-          "at": 1794993485,
-          "market": 0.555,
-          "probabilities": {
-            "book_imbalance": 0.47736752438946783,
-            "brti_distance": 0.982275798680016,
-            "brti_distance_limit": 0.982275798680016,
-            "btc_momentum": 0.5185329648832178,
-            "btc_reversion": 0.5222309788416343,
-            "cross_asset_momentum": 0.5212065977151459,
-            "market_implied": 0.555,
-            "research_linear": 0.49183238369980276
-          }
-        },
-        {
-          "at": 1794993515,
-          "market": 0.495,
-          "probabilities": {
-            "book_imbalance": 0.4330765940743131,
-            "brti_distance": 0.8245267509012474,
-            "brti_distance_limit": 0.8245267509012474,
-            "btc_momentum": 0.46040577063974497,
-            "btc_reversion": 0.46010216652371927,
-            "cross_asset_momentum": 0.4636719109867792,
-            "market_implied": 0.495,
-            "research_linear": 0.4317867006814927
-          }
-        },
-        {
-          "at": 1794993545,
-          "market": 0.445,
-          "probabilities": {
-            "book_imbalance": 0.45781862111056826,
-            "brti_distance": 0.8261177470251703,
-            "brti_distance_limit": 0.8261177470251703,
-            "btc_momentum": 0.41105582094026577,
-            "btc_reversion": 0.41075998676348935,
-            "cross_asset_momentum": 0.4142406313746337,
-            "market_implied": 0.445,
-            "research_linear": 0.3831960207306473
-          }
-        },
-        {
-          "at": 1794993575,
-          "market": 0.485,
-          "probabilities": {
-            "book_imbalance": 0.46635749624113015,
-            "brti_distance": 0.25683570926056937,
-            "brti_distance_limit": 0.25683570926056937,
-            "btc_momentum": 0.4504812195923947,
-            "btc_reversion": 0.4501786999610517,
-            "cross_asset_momentum": 0.45373615734045436,
-            "market_implied": 0.485,
-            "research_linear": 0.4219700559256625
-          }
-        },
-        {
-          "at": 1794993606,
-          "market": 0.47,
-          "probabilities": {
-            "book_imbalance": 0.4403371838231232,
-            "brti_distance": 0.25563978428161066,
-            "brti_distance_limit": 0.25563978428161066,
-            "btc_momentum": 0.4356457204202128,
-            "btc_reversion": 0.43534527074836754,
-            "cross_asset_momentum": 0.43887907592278536,
-            "market_implied": 0.47,
-            "research_linear": 0.40733795706958364
-          }
-        }
-      ],
-      "outcome": null
+      "outcome": "Down",
+      "resolved_at": 1795901826
+    },
+    "cpc-btc-updown-1h-2026-11-28-2000z": {
+      "checked_at": 1795901826,
+      "ends": 1795899600,
+      "outcome": "Down",
+      "resolved_at": 1795901826
     }
   },
   "mode": "paper",

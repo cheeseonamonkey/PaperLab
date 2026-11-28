@@ -4,36 +4,36 @@ Paper account · simulated orders
 
 | Metric | Value |
 |---|---:|
-| Cash | $62.30 |
-| Reserved | $5.36 |
-| Realized P&L | $-18.66 |
-| Settled wins / losses | 14 / 32 |
-| Open positions | 11 |
-| Pending orders | 3 |
+| Cash | $84.06 |
+| Reserved | $0.00 |
+| Realized P&L | $-15.94 |
+| Settled wins / losses | 19 / 38 |
+| Open positions | 0 |
+| Pending orders | 0 |
 | Orders filled / placed | 89 / 107 |
 | Recorded exit fees | $1.8853 |
-| Calibration markets | 28 |
-| Calibration logit offset | -0.1414 |
-| Brier (markets) | 0.1132 (30) |
-| ΔBrier vs market | +0.0007 |
+| Calibration markets | 31 |
+| Calibration logit offset | -0.1500 |
+| Brier (markets) | 0.1219 (33) |
+| ΔBrier vs market | +0.0027 |
 
 [Order ledger](../../data/ledgers/book_imbalance-orders.csv) · [Trade ledger](../../data/ledgers/book_imbalance-trades.csv) · [Overview](../../REPORT.md)
 
 ```mermaid
 pie title Settled simulated trades
-    "Wins" : 14
-    "Losses" : 32
+    "Wins" : 19
+    "Losses" : 38
 ```
 
 ## Results by market horizon
 
 | Horizon | Closed trades | Realized P&L |
 |---|---:|---:|
-| 15m | 25 | $-3.41 |
-| 1h | 21 | $-15.25 |
+| 15m | 31 | $-13.59 |
+| 1h | 26 | $-2.35 |
 
 ## Research
 
 The shared research candidate is evaluated separately; it is not deployed to this account. [Latest experiments](../research/latest.md) · [Research plan](../RESEARCH.md)
 
-Limit fills are estimates based on later observed book crossings; queue priority is unknown.
+Historical fills use later displayed prices with modeled fees/slippage; prior live-book crossing fills did not establish queue priority.
