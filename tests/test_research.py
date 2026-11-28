@@ -203,7 +203,7 @@ class PhaseTwoTests(unittest.TestCase):
 
     def test_archive_hour_becomes_labeled_examples(self):
         start = 1763164800  # 2025-11-15T08:00:00Z
-        slug = "btc-up-or-down-15m-1763164800"
+        slug = "cpc-btc-updown-15m-2025-11-15-0800z"
         candles = [[start - 1200 + 60 * i, 100, 100, 100, 100 + (i % 3), 2.0] for i in range(40)]
         history = [{"timestamp": start + 30 + 60 * i, "longPrice": .6, "shortPrice": .4}
                    for i in range(6)]
