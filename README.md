@@ -11,31 +11,31 @@
 ## Current research status
 
 Venue: **Polymarket US**, BTC 15m and 1h BRTI Up/Down. All orders **simulated**.
-Accounts: **13 independent $100 bankrolls**, not a shared pool. Latest successful observation: **2026-11-29T10:56:00+00:00**.
+Accounts: **13 independent $100 bankrolls**, not a shared pool. Latest successful observation: **2026-11-29T19:56:00+00:00**.
 
-Research sample: **49 markets tracked / 49 officially settled / 396 settled strategy positions**.
+Research sample: **54 markets tracked / 54 officially settled / 444 settled strategy positions**.
 
 Previous live polling: **1989 attempts / 845 recorded / 1144 skipped**. Last error: ValueError: US book timestamp stale/in future.
 
-Last hourly replay: **2026-11-29T10:00:00+00:00–2026-11-29T11:00:00+00:00 UTC**, 105 historical price observations from 5 markets (0 unavailable).
+Last hourly replay: **2026-11-29T19:00:00+00:00–2026-11-29T20:00:00+00:00 UTC**, 104 historical price observations from 5 markets (0 unavailable).
 
 | Strategy | Paper cash | Realized P&L | Win rate | Brier (markets) | ΔBrier vs market | Settled | Open | Pending limits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [book_imbalance](docs/bots/book_imbalance.md) | $84.06 | $-15.94 | 19/57 (33.3%) | 0.122 (n=33) | +0.003 | 57 | 0 | 0 |
-| [brti_distance](docs/bots/brti_distance.md) | $47.21 | $-52.79 | 41/110 (37.3%) | 0.149 (n=48) | -0.015 | 110 | 0 | 0 |
-| [brti_distance_limit](docs/bots/brti_distance_limit.md) | $47.21 | $-52.79 | 41/110 (37.3%) | 0.149 (n=48) | -0.015 | 110 | 0 | 0 |
-| [btc_momentum](docs/bots/btc_momentum.md) | $113.42 | $+13.42 | 11/17 (64.7%) | 0.128 (n=48) | +0.005 | 17 | 0 | 0 |
-| [btc_reversion](docs/bots/btc_reversion.md) | $117.31 | $+17.31 | 15/23 (65.2%) | 0.130 (n=48) | +0.003 | 23 | 0 | 0 |
+| [brti_distance](docs/bots/brti_distance.md) | $37.89 | $-62.11 | 50/134 (37.3%) | 0.159 (n=53) | -0.023 | 134 | 0 | 0 |
+| [brti_distance_limit](docs/bots/brti_distance_limit.md) | $37.89 | $-62.11 | 50/134 (37.3%) | 0.159 (n=53) | -0.023 | 134 | 0 | 0 |
+| [btc_momentum](docs/bots/btc_momentum.md) | $113.42 | $+13.42 | 11/17 (64.7%) | 0.131 (n=53) | +0.005 | 17 | 0 | 0 |
+| [btc_reversion](docs/bots/btc_reversion.md) | $117.31 | $+17.31 | 15/23 (65.2%) | 0.133 (n=53) | +0.003 | 23 | 0 | 0 |
 | [conv_gru](docs/bots/conv_gru.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.216 (n=1) | -0.032 | 1 | 0 | 0 |
-| [cross_asset_momentum](docs/bots/cross_asset_momentum.md) | $121.40 | $+21.40 | 14/20 (70.0%) | 0.128 (n=48) | +0.005 | 20 | 0 | 0 |
+| [cross_asset_momentum](docs/bots/cross_asset_momentum.md) | $121.40 | $+21.40 | 14/20 (70.0%) | 0.131 (n=53) | +0.005 | 20 | 0 | 0 |
 | [depthwise_tcn](docs/bots/depthwise_tcn.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.244 (n=1) | -0.059 | 1 | 0 | 0 |
 | [lstm](docs/bots/lstm.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.284 (n=1) | -0.099 | 1 | 0 | 0 |
-| [market_implied](docs/bots/market_implied.md) | $100.00 | $+0.00 | — | 0.133 (n=48) | +0.000 | 0 | 0 | 0 |
+| [market_implied](docs/bots/market_implied.md) | $100.00 | $+0.00 | — | 0.137 (n=53) | +0.000 | 0 | 0 | 0 |
 | [research_linear](docs/bots/research_linear.md) | $106.15 | $+6.15 | 25/54 (46.3%) | 0.124 (n=27) | +0.006 | 54 | 0 | 0 |
 | [skip_gru_2](docs/bots/skip_gru_2.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.256 (n=1) | -0.071 | 1 | 0 | 0 |
 | [stacked_rnn](docs/bots/stacked_rnn.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.260 (n=1) | -0.076 | 1 | 0 | 0 |
 
-Market-midpoint benchmark: Brier 0.133 / log loss 0.410 across 48 settled markets.
+Market-midpoint benchmark: Brier 0.137 / log loss 0.418 across 53 settled markets.
 
 Win rate uses settled simulated fills. Forecast Brier averages snapshots within each market, then averages markets; n is the number of settled markets. Positive ΔBrier means better than the paired market-midpoint forecast; lower Brier is better.
 
