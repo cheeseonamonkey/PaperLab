@@ -3,7 +3,7 @@
 **13 simultaneous paper strategies, $100 independently simulated cash each**, using **Polymarket US** BTC 15-minute and 1-hour Up/Down (BRTI) markets. No accounts, wallet, exchange keys, real order placement or leverage.
 
 - [Current results](REPORT.md) · [Persistent state](data/state.json) · [Raw, compressed observations](data/observations/) · [Workflows](../../actions) · [Documentation index](docs/README.md) · [Strategy pages](docs/bots/README.md)
-- **Archive complete:** the full Polymarket US BTC archive (September 22 onward) is downloaded (`data/backfill/state.json`: `done`). The hourly Actions workflow now runs the paper replay and research loop below; archive backfill remains available by manual dispatch only.
+- **Archive checkpoint complete:** `data/backfill/state.json` reached its configured September 22 start for the fixed target interval ending November 18 UTC. This does not prove complete source coverage or include later hours automatically.
 - Historical batches simulate **delayed price-based entries and exits**, including modeled taker fees and slippage. These are paper proxies, not executable quotes. Settles using the **official US 0/1 settlement endpoint**.
 - Strategies share historical US price displays, the market's price-to-beat, timestamp-available BRTI candles, and BTC/ETH/SOL/XRP context. Historical book depth is unavailable; book-dependent strategies abstain. Coinbase context never substitutes for official settlement.
 
@@ -70,33 +70,33 @@ Legacy live-book trades retain their original zero-maker-fee crossing assumption
 
 ## Training and evaluation
 
-The research candidate trains on a fixed two-day historical bootstrap plus settled **historical-hour and earlier live observations** collected by this repo. BTC, ETH, SOL, XRP, and timestamped SP500 context are included where available. Validation uses a chronological split and compares forecast error against the market-implied price. It runs only in its isolated `research_linear` paper account and does not change legacy strategies.
+The research candidate trains on a fixed two-day historical bootstrap, settled **historical-hour and earlier live observations**, and eligible backward archive rows. BTC, ETH, SOL, XRP, and timestamped SP500 context are included where available. Validation uses a chronological split and compares forecast error against the market-implied price. The `research_linear` account uses the candidate when causally eligible; qualifying non-baseline candidates can spawn isolated frozen forks under the policy below.
 
 The bootstrap is fetched once and placed in the normal observation directory, with separate settlement labels. The backward historical archive is stored separately and **is** read by the trainer as its own labeled source (owner-approved 2026-11-28): embedded settlements label strided display-price rows; inputs the archive never stored stay missing-valued. Historical display prices do not represent executable order books.
 
-Five legacy checkpoint accounts are inactive. Their earlier files remain in Git history for provenance.
+Five legacy checkpoint accounts currently abstain. Their checkpoints and supporting artifacts are retained under `models/` for provenance.
 
 ## Persistence and cost
 
 - [data/state.json](data/state.json): independent cash, open orders, filled trades, official settled outcomes, and audit timestamps.
 - [data/observations](data/observations/): **compressed daily JSONL**, one timestamped source observation shared across strategies. Git commit history remains auditable.
 - [models/checkpoints](models/checkpoints/): inactive legacy checkpoints, retained for provenance.
-- [data/backfill](data/backfill/): resumable historical 15-minute and 1-hour market display history, official settlements, and Coinbase BTC/ETH/SOL/XRP minute candles. The scheduled workflow is currently building the full available US BTC archive; a prior-hour replay remains manually available. Historical display prices are not order books.
+- [data/backfill](data/backfill/): resumable historical 15-minute and 1-hour market display history, official settlements, and Coinbase BTC/ETH/SOL/XRP minute candles. The checkpoint covers its configured fixed target interval; missing markets are recorded. Historical display prices are not order books.
 - [data/training](data/training/): candidate model, chronological validation, and research run history.
 - [data/ledgers](data/ledgers/): per-bot orders and trades in CSV.
-- [docs](docs/): research notes and generated per-bot pages. The candidate is not automatically promoted to a paper strategy.
+- [docs](docs/): research notes and generated per-bot pages. Eligible non-baseline candidates may spawn isolated frozen paper forks under the documented policy.
 - [REPORT.md](REPORT.md): auto-generated account comparison; the **Current research status** block above updates from the same saved state after paper runs.
 - [research/proposals](research/proposals/): **review-only** Pi experiment suggestions, never deployed.
 
-Each short-lived hourly run commits its batch and state once. Failed publications retain short-lived artifacts; uncommitted results are not canonical.
+Each successful replay publication commits its batch and state once. Failed publications retain short-lived artifacts; uncommitted results are not canonical.
 
 ## GitHub Actions
 
-The existing `paper.yml` schedule runs the long-running research loop every hour: collect the previous closed hour, replay every paper account in parallel shards, merge, then train and evaluate the research candidate zoo. No new workflows or real-time polling. Manual dispatch with `archive_only=true` runs the (completed) archive backfill instead.
+The checked-in `paper.yml` schedules previous-hour collect, shard replay, merge, training and evaluation. Manual dispatch can select archive-only collection. This conflicts with the repository guardrail requiring scheduled archive collection and manual replay; see [Operations](docs/OPERATIONS.md). No new workflows or real-time polling.
 
 Research trains on the fixed bootstrap, timestamp-valid settled observations, and the backfill archive (labeled source, 45-day rolling window). Candidates — a systematic sweep over feature architectures × regularization × fit length, with a longer weekly deep pass on Sundays — are evaluated chronologically on an identical split. Forks that age past 21 days with ≥20 settled trades and realized P&L ≤ −$15 are retired to hold-only: history preserved, roster slot freed. The baseline is never automatically promoted, but a non-baseline candidate that clears the predeclared fork policy in `train_research.py` — beat the market Brier by ≥0.003, beat the linear baseline, ≥5 validation markets, 3 consecutive winning runs — spawns a **frozen fork**: its own isolated $100 paper account (see `strategies/roster.json`), identical risk controls, parent and validation recorded in `data/training/forks/`. Caps: at most 40 fork accounts and 50 accounts total; fork history is never deleted.
 
-A separate **optional daily** Pi/OpenRouter research workflow needs only the Actions secret `OPENROUTER_API_KEY`:
+The **optional daily** Pi/OpenRouter proposal step in the existing workflow needs only the Actions secret `OPENROUTER_API_KEY`:
 
 1. Get an OpenRouter key with zero/low allowed spend.
 2. Add [OPENROUTER_API_KEY](https://github.com/cheeseonamonkey/PaperLab/settings/secrets/actions) under repository Actions secrets.
@@ -111,7 +111,6 @@ python -m pip install 'torch==2.14.1' --index-url https://download.pytorch.org/w
 python -m unittest discover -s tests -v
 python paper.py check
 python paper.py run                 # Single US public-data observation
-python paper.py run --duration 180 # 3-minute paper loop
 python paper.py report
 python research.py ready          # Needs 40 settled official US markets
 ```
