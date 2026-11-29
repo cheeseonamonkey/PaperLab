@@ -12,10 +12,10 @@ Paper account · simulated orders
 | Pending orders | 0 |
 | Orders filled / placed | 27 / 30 |
 | Recorded exit fees | $0.6554 |
-| Calibration markets | 36 |
-| Calibration logit offset | -0.1438 |
-| Brier (markets) | 0.1235 (38) |
-| ΔBrier vs market | +0.0061 |
+| Calibration markets | 41 |
+| Calibration logit offset | -0.0980 |
+| Brier (markets) | 0.1293 (43) |
+| ΔBrier vs market | +0.0046 |
 
 [Order ledger](../../data/ledgers/cross_asset_momentum-orders.csv) · [Trade ledger](../../data/ledgers/cross_asset_momentum-trades.csv) · [Overview](../../REPORT.md)
 

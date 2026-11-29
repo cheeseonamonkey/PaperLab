@@ -12,10 +12,10 @@ Paper account · simulated orders
 | Pending orders | 0 |
 | Orders filled / placed | 31 / 34 |
 | Recorded exit fees | $0.6356 |
-| Calibration markets | 36 |
-| Calibration logit offset | -0.1436 |
-| Brier (markets) | 0.1256 (38) |
-| ΔBrier vs market | +0.0039 |
+| Calibration markets | 41 |
+| Calibration logit offset | -0.0973 |
+| Brier (markets) | 0.1314 (43) |
+| ΔBrier vs market | +0.0025 |
 
 [Order ledger](../../data/ledgers/btc_reversion-orders.csv) · [Trade ledger](../../data/ledgers/btc_reversion-trades.csv) · [Overview](../../REPORT.md)
 
