@@ -72,13 +72,18 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual({k: v.asset for k, v in pmap.items()}, expected)
 
     def test_settlement_statistic_and_schedule(self):
-        self.assertEqual(families.SERIES["btc"].tie_rule, "tie_settles_up")
-        for asset in ("gold", "silver", "wti", "natgas"):
-            self.assertEqual(families.SERIES[asset].tie_rule, "tie_settles_down")
+        self.assertEqual(families.SERIES["btc"].statistic, "60x1s_index_average")
+        self.assertEqual(families.SERIES["gold"].statistic, "single_spot_print")
+        self.assertEqual(families.SERIES["wti"].statistic, "single_futures_mid_print")
+        # Rule text says "at least"/"at or above" its open for every family:
+        # an exact tie settles Up everywhere.
+        for asset in families.SERIES:
+            self.assertEqual(families.SERIES[asset].tie_rule, "tie_settles_up")
         snap = {row["asset"]: row for row in families.registry_snapshot()["series"]}
         self.assertEqual(snap["btc"]["schedule_type"], "continuous")
         self.assertEqual(snap["gold"]["schedule_type"], "session")
-        self.assertEqual(snap["btc"]["settlement_statistic"], "tie_settles_up")
+        self.assertEqual(snap["btc"]["settlement_statistic"], "60x1s_index_average")
+        self.assertEqual(snap["btc"]["tie_rule"], "tie_settles_up")
         self.assertEqual(snap["wti"]["reference"], "Chainlink WTI futures mid")
 
     def test_series_for_slug_resolves_and_rejects_unknown_prefix(self):

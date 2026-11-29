@@ -38,25 +38,21 @@ _CLASS_BY_ENUM = {
     "ASSET_CLASS_ENERGY": "energy",
 }
 
-# Settlement statistic / tie rule per family (docs/MARKET_UNIVERSE.md).
-# Crypto: 60-sample 1-minute index average per boundary, rounded to
-# priceDecimals; an exact tie settles Up (verified BTC contract text).
-# Metals: Chainlink spot observation at the boundary; energy: Chainlink
-# futures mid-price observation at the boundary; both settle exact ties Down.
-TIE_RULES = {
-    "crypto": "tie_settles_up",
-    "metals": "tie_settles_down",
-    "energy": "tie_settles_down",
+# Settlement statistic and tie rule per family class. Crypto: 60-sample
+# 1-minute index average per boundary, rounded to priceDecimals. Metals:
+# single Chainlink spot observation at the boundary. Energy: single Chainlink
+# front-month futures mid-price observation at the boundary. Event-page rule
+# text for every family says "at least" / "at or above" its open, so an
+# exact tie settles Up everywhere (crypto verified in the 2026-11-28 BTC
+# archive; metals/energy wording from the 2026-11-29 event-page probes —
+# reconfirm on each series' first live collect).
+STATISTICS = {
+    "crypto": "60x1s_index_average",
+    "metals": "single_spot_print",
+    "energy": "single_futures_mid_print",
 }
+TIE_RULES = {family: "tie_settles_up" for family in STATISTICS}
 
-# Reference-id syntax per family class.
-_REF_PATTERNS = {
-    "crypto": re.compile(r"^(BRTI|ETHUSD_RTI|SOLUSD_RTI|XRPUSD_RTI)$"),
-    "metals": re.compile(r"^XAU/USD$|^XAG/USD$"),
-    "energy": re.compile(r"^WTI futures mid$|^natural-gas futures mid$"),
-}
-
-_TICKERS = frozenset({"btc", "eth", "sol", "xrp"})
 
 
 @dataclass(frozen=True)
@@ -69,15 +65,16 @@ class Series:
     prefix: str         # public gateway market slug prefix, e.g. "cpc-"
     index_symbol: str   # expected assetPriceTerms.indexSymbol
     reference: str      # settlement reference source (display only)
-    tie_rule: str       # TIE_RULES key semantics for this class
+    statistic: str      # STATISTICS key: settlement statistic for this class
+    tie_rule: str       # TIE_RULES semantics for this class
     ticker: str = ""    # CoinDesk-style USD ticker or "" when none
     example_slug: str = ""  # literal slug served by the live API probe
 
 
 def _series(asset, family_class, horizons, prefix, index_symbol, reference, ticker="", example_slug=""):
-    return Series(asset, family_class, HORIZON_ORDER and tuple(
+    return Series(asset, family_class, tuple(
         h for h in HORIZON_ORDER if h in horizons), prefix, index_symbol, reference,
-        TIE_RULES[family_class], ticker, example_slug)
+        STATISTICS[family_class], TIE_RULES[family_class], ticker, example_slug)
 
 
 SERIES: dict = {
@@ -91,7 +88,7 @@ SERIES: dict = {
         _series("xrp", "crypto", ("5m", "15m", "1h"), "cpcxrp-", "XRPUSD_RTI", "CF Benchmarks XRPUSD_RTI",
                 "xrp"),
         _series("gold", "metals", ("15m", "1h"), "cpausp-", "XAU/USD", "Chainlink XAU/USD spot"),
-        _series("silver", "metals", ("15m", "15m", "1h"), "cpagsp-", "XAG/USD", "Chainlink XAG/USD spot"),
+        _series("silver", "metals", ("15m", "1h"), "cpagsp-", "XAG/USD", "Chainlink XAG/USD spot"),
         _series("wti", "energy", ("15m", "1h"), "cpwtif-", "WTI futures mid", "Chainlink WTI futures mid"),
         _series("natgas", "energy", ("15m", "1h"), "cpngf-", "natural-gas futures mid",
                 "Chainlink natural-gas futures mid"),
@@ -199,9 +196,7 @@ def validate_market_terms(terms, asset, horizon, slug=None) -> Series:
     _expect("indexSymbol", terms.get("indexSymbol"), series.index_symbol)
     _expect("horizon", terms.get("horizon"), horizon)
     class_enum = (terms.get("asset") or {}).get("assetClass")
-    expected_enum = {"crypto": "ASSET_CLASS_CRYPTO",
-                     "metals": "ASSET_CLASS_METALS",
-                     "energy": "ASSET_CLASS_ENERGY"}[series.family_class]
+    expected_enum = {v: k for k, v in _CLASS_BY_ENUM.items()}[series.family_class]
     _expect("asset.assetClass", class_enum, expected_enum)
     _expect("marketType", terms.get("marketType"), "ASSET_PRICE_MARKET_TYPE_UP_DOWN")
 
@@ -226,8 +221,7 @@ def validate_market_terms(terms, asset, horizon, slug=None) -> Series:
     ptb = terms.get("priceToBeat")
     if not isinstance(ptb, dict):
         raise ValueError("assetPriceTerms.priceToBeat missing or not an object")
-    if ptb.get("currency") != "USD":
-        _expect("priceToBeat.currency", ptb.get("currency"), "USD")
+    _expect("priceToBeat.currency", ptb.get("currency"), "USD")
     raw = ptb.get("value")
     if not isinstance(raw, str) or not re.fullmatch(r"\d+(\.\d+)?", raw):
         raise ValueError("assetPriceTerms.priceToBeat.value must be a decimal string, got %r" % (raw,))
@@ -282,7 +276,8 @@ def registry_snapshot() -> dict:
                 "slug_prefix": s.prefix,
                 "index_symbol": s.index_symbol,
                 "reference": s.reference,
-                "settlement_statistic": TIE_RULES[s.family_class],
+                "settlement_statistic": s.statistic,
+                "tie_rule": s.tie_rule,
                 "schedule_type": "continuous" if s.family_class == "crypto" else "session",
                 "ticker": s.ticker,
                 "example_slug": s.example_slug,

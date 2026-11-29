@@ -8,3 +8,4 @@ __pycache__/
 .pi/
 *.tmp
 .DS_Store
+.omp/
