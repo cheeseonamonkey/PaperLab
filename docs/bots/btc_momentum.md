@@ -10,12 +10,12 @@ Paper account · simulated orders
 | Settled wins / losses | 11 / 6 |
 | Open positions | 0 |
 | Pending orders | 0 |
-| Orders filled / placed | 25 / 26 |
+| Orders filled / placed | 25 / 28 |
 | Recorded exit fees | $0.8096 |
-| Calibration markets | 41 |
-| Calibration logit offset | -0.0980 |
-| Brier (markets) | 0.1291 (43) |
-| ΔBrier vs market | +0.0047 |
+| Calibration markets | 46 |
+| Calibration logit offset | -0.1317 |
+| Brier (markets) | 0.1282 (48) |
+| ΔBrier vs market | +0.0049 |
 
 [Order ledger](../../data/ledgers/btc_momentum-orders.csv) · [Trade ledger](../../data/ledgers/btc_momentum-trades.csv) · [Overview](../../REPORT.md)
 
