@@ -3,8 +3,6 @@ on:
   push:
     paths:
       - '.github/workflows/paper.yml'
-  schedule:
-    - cron: '5 * * * *'
   workflow_dispatch:
     inputs:
       archive_only:
@@ -57,7 +55,7 @@ jobs:
           retention-days: 7
 
   collect:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.archive_only == false))
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' && inputs.archive_only == false)
     runs-on: ubuntu-latest
     outputs:
       revision: ${{ steps.revision.outputs.sha }}
@@ -153,7 +151,7 @@ jobs:
         run: |
           day="$(date -u +%Y%m%d)"
           requested=false
-          if [[ "$EVENT_NAME" == schedule || ( "$EVENT_NAME" == workflow_dispatch && "$RUN_RESEARCH" == true ) ]]; then
+          if [[ "$EVENT_NAME" == workflow_dispatch && "$RUN_RESEARCH" == true ]]; then
             if ! compgen -G "research/proposals/${day}T*.json" > /dev/null; then
               requested=true
             fi

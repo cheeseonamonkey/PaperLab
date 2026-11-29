@@ -1,14 +1,14 @@
 # Operations
 
 - Venue: Polymarket US BTC 15-minute and 1-hour binary Up/Down markets.
-- Collection: the checked-in `paper.yml` schedules previous-hour replay; manual dispatch can select archive-only collection. This conflicts with the repository guardrail requiring scheduled archive collection and manual replay; treat the workflow as needing reconciliation, not as authorization to change the guardrail.
-- Accounts: thirteen isolated $100 simulated bankrolls. Order size uses one-quarter Kelly, capped at 10% of account equity per order and 30% total committed exposure; see [execution policy](EXECUTION.md#risk-and-lifecycle).
+- Collection: no scheduled automation during local development. Runs happen through local scripts (`python backfill.py`, `python parallel.py collect`) or manual workflow dispatch only.
+- Accounts: twenty-six isolated $100 simulated bankrolls (owner-approved 2026-11-29). Order size uses one-quarter Kelly, capped at 10% of account equity per order and 30% total committed exposure; see [execution policy](EXECUTION.md#risk-and-lifecycle).
 - Execution: delayed historical display-price paper proxy with slippage/taker fees, not executable book quotes; see [execution policy](EXECUTION.md).
 - Research: chronological experiments use bootstrap, officially settled observations and labeled backward-archive rows; see [research plan](RESEARCH.md).
 - Persistence: GitHub repository state is canonical; CSV files and bot pages are generated views of JSON state.
-- Automation: GitHub Actions starts can be delayed or skipped. The replay records the latest processed hour; it does not by itself guarantee recovery of every missed hour.
+- Automation: no cron schedule is checked in. Workflow runs are manual dispatch; starts can still be delayed or skipped. The replay records the latest processed hour; it does not by itself guarantee recovery of every missed hour.
 
-The simulator has no authenticated trading path. New historical price-proxy fills cannot establish executable liquidity or real-world execution; old crossing-based trades retain their original assumptions. The five legacy neural checkpoints currently abstain; `market_implied` is a no-trade benchmark. The distance pair uses the same signal; momentum and reversion are sign-reversed variants. Thirteen accounts therefore do not represent thirteen independent, active hypotheses.
+The simulator has no authenticated trading path. New historical price-proxy fills cannot establish executable liquidity or real-world execution; old crossing-based trades retain their original assumptions. The five legacy neural checkpoints currently abstain; `market_implied` is a no-trade benchmark. Related signals share inputs (distance pair, momentum variants, lead strategies), so twenty-six accounts do not represent twenty-six independent, active hypotheses.
 
 ## Fees
 

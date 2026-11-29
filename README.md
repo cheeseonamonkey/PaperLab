@@ -1,6 +1,6 @@
 # Paper Lab — Polymarket US
 
-**13 simultaneous paper strategies, $100 independently simulated cash each**, using **Polymarket US** BTC 15-minute and 1-hour Up/Down (BRTI) markets. No accounts, wallet, exchange keys, real order placement or leverage.
+**26 simultaneous paper strategies, $100 independently simulated cash each**, using **Polymarket US** BTC 15-minute and 1-hour Up/Down (BRTI) markets today, with the 20-series expansion scaffolded. No accounts, wallet, exchange keys, real order placement or leverage.
 
 - [Current results](REPORT.md) · [Persistent state](data/state.json) · [Raw, compressed observations](data/observations/) · [Workflows](../../actions) · [Documentation index](docs/README.md) · [Strategy pages](docs/bots/README.md)
 - **Archive checkpoint complete:** `data/backfill/state.json` reached its configured September 22 start for the fixed target interval ending November 18 UTC. This does not prove complete source coverage or include later hours automatically.
@@ -11,31 +11,44 @@
 ## Current research status
 
 Venue: **Polymarket US**, BTC 15m and 1h BRTI Up/Down. All orders **simulated**.
-Accounts: **13 independent $100 bankrolls**, not a shared pool. Latest successful observation: **2026-11-30T12:51:00+00:00**.
+Accounts: **26 independent $100 bankrolls**, not a shared pool. Latest successful observation: **2026-11-29T01:58:00+00:00**.
 
-Research sample: **59 markets tracked / 59 officially settled / 494 settled strategy positions**.
+Research sample: **44 markets tracked / 44 officially settled / 369 settled strategy positions**.
 
 Previous live polling: **1989 attempts / 845 recorded / 1144 skipped**. Last error: ValueError: US book timestamp stale/in future.
 
-Last hourly replay: **2026-11-30T12:00:00+00:00–2026-11-30T13:00:00+00:00 UTC**, 98 historical price observations from 5 markets (0 unavailable).
+Last hourly replay: **2026-11-29T01:00:00+00:00–2026-11-29T02:00:00+00:00 UTC**, 113 historical price observations from 5 markets (0 unavailable).
 
 | Strategy | Paper cash | Realized P&L | Win rate | Brier (markets) | ΔBrier vs market | Settled | Open | Pending limits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [book_imbalance](docs/bots/book_imbalance.md) | $84.06 | $-15.94 | 19/57 (33.3%) | 0.122 (n=33) | +0.003 | 57 | 0 | 0 |
-| [brti_distance](docs/bots/brti_distance.md) | $37.27 | $-62.73 | 56/154 (36.4%) | 0.169 (n=58) | -0.028 | 154 | 0 | 0 |
-| [brti_distance_limit](docs/bots/brti_distance_limit.md) | $37.27 | $-62.73 | 56/154 (36.4%) | 0.169 (n=58) | -0.028 | 154 | 0 | 0 |
-| [btc_momentum](docs/bots/btc_momentum.md) | $111.60 | $+11.60 | 11/19 (57.9%) | 0.138 (n=58) | +0.003 | 19 | 0 | 0 |
-| [btc_reversion](docs/bots/btc_reversion.md) | $92.20 | $-7.80 | 15/31 (48.4%) | 0.141 (n=58) | +0.001 | 31 | 0 | 0 |
+| [brti_distance](docs/bots/brti_distance.md) | $40.62 | $-59.38 | 32/97 (33.0%) | 0.155 (n=43) | -0.021 | 97 | 0 | 0 |
+| [brti_distance_limit](docs/bots/brti_distance_limit.md) | $40.62 | $-59.38 | 32/97 (33.0%) | 0.155 (n=43) | -0.021 | 97 | 0 | 0 |
+| [btc_momentum](docs/bots/btc_momentum.md) | $113.42 | $+13.42 | 11/17 (64.7%) | 0.129 (n=43) | +0.005 | 17 | 0 | 0 |
+| [btc_reversion](docs/bots/btc_reversion.md) | $117.31 | $+17.31 | 15/23 (65.2%) | 0.131 (n=43) | +0.002 | 23 | 0 | 0 |
 | [conv_gru](docs/bots/conv_gru.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.216 (n=1) | -0.032 | 1 | 0 | 0 |
-| [cross_asset_momentum](docs/bots/cross_asset_momentum.md) | $121.40 | $+21.40 | 14/20 (70.0%) | 0.138 (n=58) | +0.004 | 20 | 0 | 0 |
+| [cross_asset_momentum](docs/bots/cross_asset_momentum.md) | $120.08 | $+20.08 | 13/19 (68.4%) | 0.129 (n=43) | +0.005 | 19 | 0 | 0 |
 | [depthwise_tcn](docs/bots/depthwise_tcn.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.244 (n=1) | -0.059 | 1 | 0 | 0 |
 | [lstm](docs/bots/lstm.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.284 (n=1) | -0.099 | 1 | 0 | 0 |
-| [market_implied](docs/bots/market_implied.md) | $100.00 | $+0.00 | — | 0.142 (n=58) | +0.000 | 0 | 0 | 0 |
+| [market_implied](docs/bots/market_implied.md) | $100.00 | $+0.00 | — | 0.134 (n=43) | +0.000 | 0 | 0 | 0 |
 | [research_linear](docs/bots/research_linear.md) | $106.15 | $+6.15 | 25/54 (46.3%) | 0.124 (n=27) | +0.006 | 54 | 0 | 0 |
 | [skip_gru_2](docs/bots/skip_gru_2.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.256 (n=1) | -0.071 | 1 | 0 | 0 |
 | [stacked_rnn](docs/bots/stacked_rnn.md) | $95.00 | $-5.00 | 0/1 (0.0%) | 0.260 (n=1) | -0.076 | 1 | 0 | 0 |
+| [eth_lead_btc](docs/bots/eth_lead_btc.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [sol_lead_btc](docs/bots/sol_lead_btc.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [xrp_lead_btc](docs/bots/xrp_lead_btc.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [btc_r1_momentum](docs/bots/btc_r1_momentum.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [btc_r15_momentum](docs/bots/btc_r15_momentum.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [vol_regime_trend](docs/bots/vol_regime_trend.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [vol_regime_fade](docs/bots/vol_regime_fade.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [strike_snap](docs/bots/strike_snap.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [endgame_converge](docs/bots/endgame_converge.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [flat_tie_bias](docs/bots/flat_tie_bias.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [deep_discount](docs/bots/deep_discount.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [alt_divergence](docs/bots/alt_divergence.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
+| [sp500_context](docs/bots/sp500_context.md) | $100.00 | $+0.00 | — | — (n=0) | — | 0 | 0 | 0 |
 
-Market-midpoint benchmark: Brier 0.142 / log loss 0.430 across 58 settled markets.
+Market-midpoint benchmark: Brier 0.134 / log loss 0.411 across 43 settled markets.
 
 Win rate uses settled simulated fills. Forecast Brier averages snapshots within each market, then averages markets; n is the number of settled markets. Positive ΔBrier means better than the paired market-midpoint forecast; lower Brier is better.
 
@@ -59,8 +72,21 @@ Full caveats and the audit trail are in [REPORT.md](REPORT.md).
 | cross_asset_momentum | BTC/ETH/SOL/XRP momentum | Limit |
 | book_imbalance | US YES depth imbalance vs implied odds | Limit |
 | research_linear | Causal market-relative logistic candidate | Limit |
+| eth_lead_btc | ETH 1-minute lead vs implied odds | Limit |
+| sol_lead_btc | SOL 1-minute lead vs implied odds | Limit |
+| xrp_lead_btc | XRP 1-minute lead vs implied odds | Limit |
+| btc_r1_momentum | BTC 1-minute momentum vs implied odds | Limit |
+| btc_r15_momentum | BTC 15-minute momentum vs implied odds | Limit |
+| vol_regime_trend | BTC momentum in high-volatility windows only | Limit |
+| vol_regime_fade | BTC fade in high-volatility windows only | Limit |
+| strike_snap | Raw strike distance without volatility scaling | Limit |
+| endgame_converge | Convergence tilt as window expiry approaches | Limit |
+| flat_tie_bias | Up tilt on flat windows (crypto ties settle Up) | Limit |
+| deep_discount | Value tilt on cheap prices with favorable distance | Limit |
+| alt_divergence | Alt-move catch-up tilt when BTC is flat | Limit |
+| sp500_context | S&P 500 context tilt | Limit |
 
-Five legacy neural accounts currently abstain; `market_implied` is a hold-only benchmark. The distance pair shares one signal; momentum and reversion are sign-reversed variants. Thirteen accounts are not thirteen independent active hypotheses. See [execution limits](docs/EXECUTION.md) and [research plan](docs/RESEARCH.md).
+Five legacy neural accounts currently abstain; `market_implied` is a hold-only benchmark. The distance pair shares one signal; momentum, reversion, and the r1/r15 momentum variants share inputs; the volatility-regime pair is sign-reversed; the three lead strategies are related to `cross_asset_momentum`. Twenty-six accounts are not twenty-six independent active hypotheses. See [execution limits](docs/EXECUTION.md) and [research plan](docs/RESEARCH.md).
 
 Each account starts at **$100**. Order size uses one-quarter Kelly, capped at **10% of current account equity per order** and **30% committed exposure** across open positions and pending entries. Fractional simulated shares are allowed. Each strategy can act once per market per **minute** of historical observations; simultaneous positions share the account's exposure budget. Entry intents reserve cash until a later observed price permits a fee-adjusted paper fill or the order is cancelled.
 
@@ -92,9 +118,9 @@ Each successful replay publication commits its batch and state once. Failed publ
 
 ## GitHub Actions
 
-The checked-in `paper.yml` schedules previous-hour collect, shard replay, merge, training and evaluation. Manual dispatch can select archive-only collection. This conflicts with the repository guardrail requiring scheduled archive collection and manual replay; see [Operations](docs/OPERATIONS.md). No new workflows or real-time polling.
+The checked-in `paper.yml` runs collect, shard replay, merge, training and evaluation **only on manual dispatch** (no cron during local development). Manual dispatch selects archive-only collection or the replay pipeline. Run the same operations locally through the scripts: `python backfill.py`, `python parallel.py collect|shard|merge`, `python train_research.py`. No new workflows or real-time polling.
 
-Research trains on the fixed bootstrap, timestamp-valid settled observations, and the backfill archive (labeled source, 45-day rolling window). Candidates — a systematic sweep over feature architectures × regularization × fit length, with a longer weekly deep pass on Sundays — are evaluated chronologically on an identical split. Forks that age past 21 days with ≥20 settled trades and realized P&L ≤ −$15 are retired to hold-only: history preserved, roster slot freed. The baseline is never automatically promoted, but a non-baseline candidate that clears the predeclared fork policy in `train_research.py` — beat the market Brier by ≥0.003, beat the linear baseline, ≥5 validation markets, 3 consecutive winning runs — spawns a **frozen fork**: its own isolated $100 paper account (see `strategies/roster.json`), identical risk controls, parent and validation recorded in `data/training/forks/`. Caps: at most 40 fork accounts and 50 accounts total; fork history is never deleted.
+Research trains on the fixed bootstrap, timestamp-valid settled observations, and the backfill archive (labeled source, 45-day rolling window). Candidates — a systematic sweep over feature architectures × regularization × fit length, with a deeper manual pass — are evaluated chronologically on an identical split. Forks that age past 21 days with ≥20 settled trades and realized P&L ≤ −$15 are retired to hold-only: history preserved, roster slot freed. The baseline is never automatically promoted, but a non-baseline candidate that clears the predeclared fork policy in `train_research.py` — beat the market Brier by ≥0.003, beat the linear baseline, ≥5 validation markets, 3 consecutive winning runs — spawns a **frozen fork**: its own isolated $100 paper account (see `strategies/roster.json`), identical risk controls, parent and validation recorded in `data/training/forks/`. Caps: at most 40 fork accounts and 66 accounts total (26 base, owner-approved 2026-11-29); fork history is never deleted.
 
 The **optional daily** Pi/OpenRouter proposal step in the existing workflow needs only the Actions secret `OPENROUTER_API_KEY`:
 

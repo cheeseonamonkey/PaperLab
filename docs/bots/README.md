@@ -13,6 +13,19 @@ These pages are generated views of the paper state. For account balances, fills,
 | [btc_reversion](btc_reversion.md) | Counter-trend BTC signal against implied odds | Sign-reversed counterpart to `btc_momentum` |
 | [cross_asset_momentum](cross_asset_momentum.md) | BTC, ETH, SOL, and XRP momentum | Related to `btc_momentum` through shared BTC input |
 | [research_linear](research_linear.md) | Causal logistic adjustment to market odds using completed returns | Shared research candidate; dedicated paper account |
+| [eth_lead_btc](eth_lead_btc.md) | ETH 1-minute lead vs implied odds | Related to `cross_asset_momentum` via shared alt input |
+| [sol_lead_btc](sol_lead_btc.md) | SOL 1-minute lead vs implied odds | Related to `cross_asset_momentum` via shared alt input |
+| [xrp_lead_btc](xrp_lead_btc.md) | XRP 1-minute lead vs implied odds | Related to `cross_asset_momentum` via shared alt input |
+| [btc_r1_momentum](btc_r1_momentum.md) | BTC 1-minute momentum vs implied odds | Momentum variant of `btc_momentum` (different lookback) |
+| [btc_r15_momentum](btc_r15_momentum.md) | BTC 15-minute momentum vs implied odds | Momentum variant of `btc_momentum` (different lookback) |
+| [vol_regime_trend](vol_regime_trend.md) | BTC momentum in high-volatility windows only | Regime-filtered `btc_momentum`; abstains outside trigger |
+| [vol_regime_fade](vol_regime_fade.md) | BTC fade in high-volatility windows only | Sign-reversed counterpart to `vol_regime_trend` |
+| [strike_snap](strike_snap.md) | Raw strike distance without volatility scaling | Simplified cousin of `brti_distance` |
+| [endgame_converge](endgame_converge.md) | Convergence tilt as window expiry approaches | Uses strike-distance sign and time left |
+| [flat_tie_bias](flat_tie_bias.md) | Up tilt on flat windows | Exploits the documented crypto tie-settles-Up rule; mostly abstains |
+| [deep_discount](deep_discount.md) | Value tilt on cheap prices with favorable distance | Conditional; mostly abstains |
+| [alt_divergence](alt_divergence.md) | Alt-move catch-up tilt when BTC is flat | Conditional; mostly abstains |
+| [sp500_context](sp500_context.md) | S&P 500 context tilt | Independent exogenous context family |
 
 ## Benchmarks and inactive legacy models
 

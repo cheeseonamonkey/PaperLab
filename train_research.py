@@ -242,12 +242,13 @@ def build_candidates():
 
 CANDIDATES = build_candidates()
 
-# Auto-fork policy (owner-approved 2026-11-28): a non-baseline candidate that
-# keeps winning chronologically earns its own isolated $100 paper account.
-# Predeclared bars, so a fork is never one lucky validation window.
-FORK_BASE_ACCOUNTS = 13
+# Auto-fork policy (owner-approved 2026-11-28; base doubled and caps rebased
+# 2026-11-29): a non-baseline candidate that keeps winning chronologically
+# earns its own isolated $100 paper account. Predeclared bars, so a fork is
+# never one lucky validation window.
+FORK_BASE_ACCOUNTS = 26
 FORK_MAX_FORKS = 40
-FORK_MAX_ACCOUNTS = 50
+FORK_MAX_ACCOUNTS = 66
 FORK_MIN_VALIDATION_MARKETS = 5
 FORK_MARGIN = 0.003        # Brier improvement required over the market itself
 FORK_STREAK = 3            # consecutive trained runs the same candidate must win
@@ -407,20 +408,22 @@ def apply_fork(rows, experiments):
     identical risk controls (paper.load initializes missing roster accounts).
     Fork history is never deleted; the caps are a hard stop, not a rotation.
     """
+    # All roster entries retain a paper account (retired forks stay on the
+    # books in hold mode), so caps and numbering must count every entry,
+    # not only active forks.
     roster = load_roster()
-    forks = [e for e in roster["forks"] if e.get("status", "active") == "active"]
+    entries = roster["forks"]
+    forks = [e for e in entries if e.get("status", "active") == "active"]
     state_path = OUTPUT / "fork_state.json"
     fork_state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    # A retired fork's candidate may earn a fork again: the already-forked
-    # list tracks only candidates with a currently active fork.
     active_candidates = {e["candidate"] for e in forks}
     fork_state["forked"] = [c for c in fork_state.get("forked", []) if c in active_candidates]
-    fork_state, winner = evaluate_fork(experiments, fork_state, len(forks))
+    fork_state, winner = evaluate_fork(experiments, fork_state, len(entries))
     write_json(state_path, fork_state)
     if winner is None:
         return {"status": "no_fork", "streak_candidate": fork_state.get("candidate"),
                 "streak": fork_state.get("streak", 0), "forks": len(forks)}
-    name = "fork_%s_%02d" % (winner["name"], len(forks) + 1)
+    name = "fork_%s_%02d" % (winner["name"], len(entries) + 1)
     model = fit(rows, epochs=winner.get("epochs", 25),
                 regularization=winner["regularization"], kind=winner["transform"])
     model.update(trained_through=max(market_window(r[1])[1] for r in rows),

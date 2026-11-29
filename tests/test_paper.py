@@ -40,20 +40,43 @@ class PaperTests(unittest.TestCase):
         over.start()
         self.addCleanup(over.stop)
 
-    def test_13_independent_paper_accounts(self):
+    def test_26_independent_paper_accounts(self):
         s=paper.initial()
-        self.assertEqual(len(s["accounts"]),13)
+        self.assertEqual(len(s["accounts"]),26)
         self.assertTrue(all(a["cash"]==100 for a in s["accounts"].values()))
+        self.assertEqual(set(s["accounts"]),set(paper.POLICIES))
         self.assertIn("research_linear",s["accounts"])
         self.assertNotIn("polymarket.com",feeds.API)
         self.assertEqual(s["venue"],"polymarket_us")
         self.assertEqual(s["mode"],"paper")
 
+    def test_expansion_strategies_are_causal_and_bounded(self):
+        obs={"venue":"polymarket_us","source":"historical_price_proxy","slug":"cpc-btc-updown-15m-2026-11-29-1000z",
+             "start":1000,"ends":1900,"observed_at":1500,"display_up":.45,
+             "quotes":{},"features":{"btc_r1":.0004,"eth_r1":.0006,"sol_r1":None,"xrp_r1":None,
+             "btc_r5":.001,"btc_r15":.002,"btc_vol15":.003,"strike_distance":.0006,
+             "time_left":.4,"sp500_r1":.001,"eth_r5":.002,"sol_r5":.0025,"xrp_r5":None}}
+        bounded=[n for n in paper.POLICIES if n not in ("market_implied","book_imbalance")
+                 and n not in paper.MODELS and n not in paper.MODEL_ACCOUNTS]
+        self.assertEqual(len(bounded),18)
+        for name in bounded:
+            p=paper.fair_probability(name,obs,{})
+            if p is not None:
+                self.assertTrue(.01<p<.99,msg=name+" returned "+str(p))
+        lowvol=dict(obs,features=dict(obs["features"],btc_vol15=0.001))
+        self.assertIsNone(paper.fair_probability("vol_regime_trend",lowvol,{}))
+        self.assertIsNone(paper.fair_probability("vol_regime_fade",lowvol,{}))
+        self.assertIsNone(paper.fair_probability("flat_tie_bias",obs,{}))
+        self.assertIsNone(paper.fair_probability("deep_discount",obs,{}))
+        flat=dict(obs,features={"btc_r15":.0001,"btc_r5":.0})
+        self.assertGreater(paper.fair_probability("flat_tie_bias",flat,{}),.45)
+
     def test_v2_state_migrates_without_losing_history(self):
-        state=paper.initial()
-        state["version"]=2
-        state["accounts"].pop("research_linear")
-        state["forecast_metrics"].pop("research_linear")
+        legacy = set(paper.V2_LEGACY_ACCOUNTS)
+        self.assertEqual(len(legacy),12)
+        state={"version":2,"venue":"polymarket_us","mode":"paper","cash_per_strategy":100.0,
+               "last_run":None,"markets":{},
+               "accounts":{name:{"cash":100.0,"orders":[],"trades":[],"signals":0} for name in legacy}}
         state["accounts"]["lstm"].update(cash=73.5,orders=[{"slug":"old","status":"filled"}],signals=4)
         paper.STATE.write_text(json.dumps(state))
         migrated=paper.load()

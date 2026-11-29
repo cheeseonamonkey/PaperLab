@@ -34,6 +34,6 @@ pie title Settled simulated trades
 
 ## Research
 
-The shared research candidate is evaluated separately; it is not deployed to this account. [Latest experiments](../research/latest.md) · [Research plan](../RESEARCH.md)
+Research models are used only by eligible research and fork accounts; other strategies remain independent. [Latest experiments](../research/latest.md) · [Research plan](../RESEARCH.md)
 
 Historical fills use later displayed prices with modeled fees/slippage; prior live-book crossing fills did not establish queue priority.

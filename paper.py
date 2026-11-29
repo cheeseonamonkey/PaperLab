@@ -1,4 +1,4 @@
-"""Thirteen isolated $100 Polymarket US paper accounts; simulated market/limit orders.
+"""Twenty-six isolated $100 Polymarket US paper accounts; simulated market/limit orders.
 
 All actions are LOCAL JSON state transitions. No authenticated API, wallets,
 signed requests, order submission, or exchange-key support exists.
@@ -34,20 +34,29 @@ STRATEGY_MIN_EDGE = {}  # Optional per-account overrides.
 CALIBRATION_WARMUP = 20
 CALIBRATION_RATE = .05
 CALIBRATION_MAX_LOGIT = .15
+V2_LEGACY_ACCOUNTS = frozenset({  # Exact v2 roster; v2->v3 migration keeps this list stable.
+    "stacked_rnn","skip_gru_2","depthwise_tcn","lstm","conv_gru","market_implied",
+    "brti_distance","brti_distance_limit","btc_momentum","btc_reversion",
+    "cross_asset_momentum","book_imbalance",
+})
 BASE_POLICIES = {
-    "stacked_rnn": "limit",
-    "skip_gru_2": "limit",
-    "depthwise_tcn": "limit",
-    "lstm": "limit",
-    "conv_gru": "limit",
-    "market_implied": "hold",
-    "brti_distance": "limit",
-    "brti_distance_limit": "limit",
-    "btc_momentum": "limit",
-    "btc_reversion": "limit",
-    "cross_asset_momentum": "limit",
-    "book_imbalance": "limit",
+    **{name: "limit" for name in sorted(V2_LEGACY_ACCOUNTS)},
     "research_linear": "limit",
+    # Expansion roster (owner-approved 2026-11-29): isolated $100 accounts,
+    # identical engine risk controls, fresh history only.
+    "eth_lead_btc": "limit",
+    "sol_lead_btc": "limit",
+    "xrp_lead_btc": "limit",
+    "btc_r1_momentum": "limit",
+    "btc_r15_momentum": "limit",
+    "vol_regime_trend": "limit",
+    "vol_regime_fade": "limit",
+    "strike_snap": "limit",
+    "endgame_converge": "limit",
+    "flat_tie_bias": "limit",
+    "deep_discount": "limit",
+    "alt_divergence": "limit",
+    "sp500_context": "limit",
 }
 ROSTER = ROOT/"strategies/roster.json"
 
@@ -88,7 +97,7 @@ def load():
     data=json.loads(STATE.read_text())
     if (data.get("mode"),data.get("venue"),data.get("cash_per_strategy")) != ("paper","polymarket_us",START):
         raise ValueError("Non-US or non-paper account state rejected")
-    legacy_names = set(BASE_POLICIES) - {"research_linear"}
+    legacy_names = V2_LEGACY_ACCOUNTS
     if data.get("version") == 2 and set(data.get("accounts",{})) == legacy_names:
         data["accounts"]["research_linear"] = {"cash":START,"orders":[],"trades":[],"signals":0}
         data["version"] = STATE_VERSION
@@ -161,12 +170,13 @@ def fair_probability(strategy,obs,models):
             return None
         imbalance = f.get("yes_book_imbalance")
         return cap(implied + .10*imbalance) if imbalance is not None else None
-    btc=f.get("btc_r5")
-    if btc is None:
-        return None
     if strategy=="btc_momentum":
+        btc=f.get("btc_r5")
+        if btc is None: return None
         shift=80*btc
     elif strategy=="btc_reversion":
+        btc=f.get("btc_r5")
+        if btc is None: return None
         shift=-80*btc
     elif strategy=="cross_asset_momentum":
         basket=[f.get(a+"_r5") for a in ("btc","eth","sol","xrp")]
@@ -174,6 +184,52 @@ def fair_probability(strategy,obs,models):
         if len(known)<3:
             return None
         shift=60*sum(known)/len(known)
+    elif strategy in ("eth_lead_btc","sol_lead_btc","xrp_lead_btc"):
+        lead=f.get(strategy.split("_")[0]+"_r1")
+        if lead is None: return None
+        shift=60*lead
+    elif strategy=="btc_r1_momentum":
+        r1=f.get("btc_r1")
+        if r1 is None: return None
+        shift=120*r1
+    elif strategy=="btc_r15_momentum":
+        r15=f.get("btc_r15")
+        if r15 is None: return None
+        shift=30*r15
+    elif strategy in ("vol_regime_trend","vol_regime_fade"):
+        vol,btc=f.get("btc_vol15"),f.get("btc_r5")
+        if vol is None or vol<0.002 or btc is None:
+            return None  # Abstains outside the high-volatility regime.
+        shift=(80 if strategy=="vol_regime_trend" else -80)*btc
+    elif strategy=="strike_snap":
+        distance=f.get("strike_distance")
+        if distance is None: return None
+        return cap(0.5+150*distance)
+    elif strategy=="endgame_converge":
+        distance,left=f.get("strike_distance"),f.get("time_left")
+        if distance is None or left is None: return None
+        direction=(1 if distance>0 else -1) if distance else 0
+        return cap(implied+(1.0-left)*0.25*direction)
+    elif strategy=="flat_tie_bias":
+        r15=f.get("btc_r15")
+        # Crypto ties settle Up; a flat window justifies a small Up tilt.
+        if r15 is None or abs(r15)>=0.0004 or implied>=0.5: return None
+        return cap(implied+0.06)
+    elif strategy=="deep_discount":
+        distance=f.get("strike_distance")
+        if distance is None or implied>0.35 or distance<0.0003: return None
+        return cap(implied+0.20)
+    elif strategy=="alt_divergence":
+        btc=f.get("btc_r5")
+        known=[f.get(a+"_r5") for a in ("eth","sol","xrp") if f.get(a+"_r5") is not None]
+        if btc is None or len(known)<2 or abs(btc)>=0.0003: return None
+        mean=sum(known)/len(known)
+        if abs(mean)<0.0008: return None
+        shift=40*(1 if mean>0 else -1)
+    elif strategy=="sp500_context":
+        sp=f.get("sp500_r1")
+        if sp is None: return None
+        shift=20*sp
     else:
         raise ValueError("Unexpected policy "+strategy)
     logit=math.log(cap(implied)/(1-cap(implied)))
