@@ -8,7 +8,7 @@ existing implementations live in feeds.py (live) and backfill.py
 +63s availability lag. This module names that shared contract so a future
 migration can unify them without changing the feature semantics.
 
-This is the contract only: no feature code is moved here yet.
+Concrete implementation lives in `feature_store.py`; this remains the contract.
 """
 from __future__ import annotations
 

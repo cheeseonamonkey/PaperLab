@@ -56,8 +56,8 @@ class ArchiveSnapshotTests(unittest.TestCase):
         self.assertEqual(snapshot.manifest.scope["assets"], ["btc"])
         self.assertEqual(snapshot.manifest.scope["horizons"], ["15m", "1h"])
         self.assertEqual(snapshot.manifest.coverage["btc:15m"],
-                         {"expected": 4, "observed": 1, "gaps": 3})
-        self.assertEqual(snapshot.manifest.transform_version, "v2")
+                         {"expected": 4, "observed": 1, "gaps": 3, "unusable_terms": 0})
+        self.assertEqual(snapshot.manifest.transform_version, "v3")
         self.assertEqual(snapshot.manifest.cutoff, self.start + 1200)
         snapshot.verify()
 
@@ -77,6 +77,22 @@ class ArchiveSnapshotTests(unittest.TestCase):
 
         late = ArchiveSnapshot(root=self.root / "data", cutoff=self.start + 900)
         self.assertTrue(all(r.primary["settlement"] is None for r in late.iter_records()))
+
+    def test_legacy_window_and_unconfirmed_strike(self):
+        hour = _hour(self.start, self.terms)
+        for contract in hour["markets"]:
+            contract.pop("start", None)
+            contract.pop("ends", None)
+        self._write(hour)
+        snapshot = ArchiveSnapshot(root=self.root / "data", cutoff=self.start + 1200)
+        self.assertEqual(len(list(snapshot.iter_records())), 2)
+
+        terms = dict(self.terms)
+        terms["priceToBeat"] = None
+        self._write(_hour(self.start, terms))
+        snapshot = ArchiveSnapshot(root=self.root / "data", cutoff=self.start + 1200)
+        self.assertEqual(list(snapshot.iter_records()), [])
+        self.assertEqual(snapshot.manifest.coverage["btc:15m"]["unusable_terms"], 1)
 
     def test_hash_mismatch_rejects_partial_snapshot(self):
         snapshot = ArchiveSnapshot(root=self.root / "data", cutoff=self.start + 1200)

@@ -11,6 +11,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import feature_store
 import families
 
 API = "https://gateway.polymarket.us"
@@ -66,20 +67,7 @@ def quotes(book):
     return {"Up": up, "Down": down}
 
 def _momentum(rows, now):
-    recent = {int(x[0]): x for x in rows if int(x[0]) + 63 <= now}
-    candles = [recent[k] for k in sorted(recent)]
-    if len(candles) < 16:
-        return None
-    close = [float(x[4]) for x in candles]
-    if not all(x > 0 and math.isfinite(x) for x in close):
-        return None
-    returns = [math.log(close[i]/close[i-1]) for i in range(1, len(close))]
-    mean = sum(returns[-15:])/15
-    return {"r1": returns[-1], "r5": math.log(close[-1]/close[-6]),
-            "r15": math.log(close[-1]/close[-16]),
-            "vol15": math.sqrt(sum((r-mean)**2 for r in returns[-15:])/15),
-            "volume15": sum(float(x[5]) for x in candles[-15:]),
-            "available_at": candles[-1][0] + 63}
+    return feature_store.momentum(rows, now)
 
 
 def _sp500_context(now):

@@ -1,6 +1,6 @@
 # Research and simulation modes
 
-Status: typed boundaries plus one implemented historical Snapshot adapter (`sim.archive`) over the checked-in BTC backfill archive; the other modes and the forward collector remain contracts only. Paper-only Polymarket US; no order submission, credentials, wallets, leverage or live funds. Existing execution remains limited to BTC 15m/1h.
+Status: typed boundaries plus a concrete historical Snapshot adapter and shared feature registry/derived store. `sim.archive` reads frozen BTC backfill records; `feature_store.py` defines features once and writes `data/derived/v3/`. Forward collection and the other modes remain contracts only. Paper-only Polymarket US; no order submission, credentials, wallets, leverage or live funds. Existing execution remains limited to BTC 15m/1h.
 
 ## Two independent axes
 
@@ -48,6 +48,6 @@ Keep contract identity and source terms explicit. Multiple horizons of the same 
 
 ## Present system versus direction
 
-Today `backfill.py` archives historical BTC windows, `parallel.py` collects and replays a previous closed hour into isolated paper accounts, and `train_research.py` evaluates candidates using a rolling 45-day window with a predeclared fork policy. Those are not a comprehensive-history training system or a live observation service. The five preserved neural models mean-impute 52 macro inputs; their live feature distribution is not equivalent to training, and no edge is established.
+Today `backfill.py` archives historical BTC windows, `parallel.py` collects and replays a previous closed hour into isolated paper accounts, `sim.archive` exposes a frozen snapshot, `feature_store.py` derives shared features into `data/derived/v3/`, and `train_research.py` evaluates candidates using a rolling 45-day window with a predeclared fork policy. This is not a live observation service. The five preserved neural models mean-impute 52 macro inputs; their live feature distribution is not equivalent to training, and no edge is established.
 
-The next design step is to specify snapshot manifests, causal event ordering and four script-level interfaces against existing data and tests. Implement incrementally without moving existing state or source files until backward compatibility and recovery are demonstrated.
+The remaining design work is the forward collector and model versions that consume shared derived features, plus any expansion beyond BTC after its guardrails are satisfied. New state or source formats still require versioned readers and backward-compatibility tests.

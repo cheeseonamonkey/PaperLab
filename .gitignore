@@ -9,3 +9,4 @@ __pycache__/
 *.tmp
 .DS_Store
 .omp/
+data/derived/v*/

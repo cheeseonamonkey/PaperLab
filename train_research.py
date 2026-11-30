@@ -1,6 +1,7 @@
 """Fit a market-relative model using one bootstrap plus settled live observations."""
 from __future__ import annotations
 
+import argparse
 import gzip
 import json
 import math
@@ -11,6 +12,7 @@ from pathlib import Path
 
 import backfill
 import state_archive
+import feature_store
 import families
 from backfill import write_json
 from feeds import value
@@ -20,67 +22,17 @@ OUTPUT = ROOT / "data" / "training"
 ASSETS = ("BTC", "ETH", "SOL", "XRP")
 
 
-def _clip(value, bound):
-    return 0.0 if value is None else max(-bound, min(bound, value))
-
-
 def features(probability, horizon, returns):
-    """Feature vector v2 (20 slots). Layout: market logit, horizon flag,
-    1-minute returns + missing flags, then the extended inputs (5-minute
-    returns, BTC 15-minute return and volatility, time left, strike
-    distance), and the SP500 pair last. One builder serves training and
-    forward prediction, so the two can never drift apart."""
-    p = min(.999, max(.001, probability))
-    vals = [returns.get(asset) for asset in ASSETS]
-    # Horizon encoding: one feature, saturated 0/1 (15m and 5m share 0).
-    # Changing it to a true 3-way encoding is a feature-contract change and
-    # requires a model/transform bump (MODES.md). Non-BTC series keep 15m
-    # semantics until then.
-    return [math.log(p / (1-p)), float(horizon == "1h")] + [
-        0.0 if v is None else max(-.1, min(.1, v)) for v in vals
-    ] + [float(v is None) for v in vals] + [
-        _clip(returns.get(asset + "_R5"), .2) for asset in ASSETS
-    ] + [
-        _clip(returns.get("BTC_R15"), .2),
-        _clip(returns.get("BTC_VOL15"), .05),
-        0.0 if returns.get("TIME_LEFT") is None else max(0.0, min(1.0, returns["TIME_LEFT"])),
-        _clip(returns.get("STRIKE_DISTANCE"), .01),
-        0.0 if returns.get("SP500") is None else max(-.1, min(.1, returns["SP500"])),
-        float(returns.get("SP500") is None),
-    ]
+    """Shared v2 model vector; layout and values live in feature_store."""
+    return feature_store.vector(probability, horizon, returns)
 
 
-FEATURE_NAMES = ["market_logit", "one_hour", "btc_r1", "eth_r1", "sol_r1", "xrp_r1",
-                 "btc_missing", "eth_missing", "sol_missing", "xrp_missing",
-                 "btc_r5", "eth_r5", "sol_r5", "xrp_r5", "btc_r15", "btc_vol15",
-                 "time_left", "strike_distance", "sp500_r1", "sp500_missing"]
+FEATURE_NAMES = list(feature_store.VECTOR_NAMES)
 
 
 def feature_values(context, available_at, at):
-    """Pull every model input from an observation's causal feature map."""
-    values = {asset: known_value(context, available_at, asset.lower()+"_r1", at)
-              for asset in ASSETS}
-    for asset in ASSETS:
-        values[asset + "_R5"] = known_value(context, available_at, asset.lower()+"_r5", at)
-    values["BTC_R15"] = known_value(context, available_at, "btc_r15", at)
-    values["BTC_VOL15"] = known_value(context, available_at, "btc_vol15", at)
-    values["TIME_LEFT"] = known_value(context, available_at, "time_left", at)
-    values["STRIKE_DISTANCE"] = known_value(context, available_at, "strike_distance", at)
-    values["SP500"] = known_value(context, available_at, "sp500_r1", at, True)
-    return values
-
-
-def known_value(context, available_at, name, observed_at, require_timestamp=False):
-    result = value(context.get(name))
-    if result is None:
-        return None
-    timestamp = available_at.get(name)
-    if timestamp is None:
-        return None if require_timestamp else result
-    try:
-        return result if int(timestamp) <= observed_at else None
-    except (TypeError, ValueError):
-        return None
+    """Canonical causal inputs from the shared derived-feature map."""
+    return feature_store.causal_values(context, available_at, at)
 
 
 def candle_returns(candles, timestamp):
@@ -152,6 +104,24 @@ def examples():
                 if source != "bootstrap" or (name, at) not in rows:
                     rows[(name, at)] = (at, name, features(p, horizon, returns), int(outcome == "Up"), source)
     rows.update(archive_examples(rows))
+    return sorted(rows.values(), key=lambda x: (x[0], x[1]))
+
+
+def examples_from_derived(snapshot_id, root=None):
+    """Labeled examples from the shared derived store, never recomputing features."""
+    rows = {}
+    for item in feature_store.load(snapshot_id, root):
+        label = item.get("label")
+        name, at = item["slug"], int(item["observed_at"])
+        if label not in (0, 1) or at >= market_window(name)[1]:
+            continue
+        probability = value(item["features"].get("market_probability"))
+        if probability is None:
+            continue
+        returns = feature_values(item["features"], item["feature_available_at"], at)
+        rows[(name, at)] = (at, name,
+                            features(probability, families.horizon_of(name), returns),
+                            int(label), "derived")
     return sorted(rows.values(), key=lambda x: (x[0], x[1]))
 
 
@@ -454,7 +424,7 @@ def grouped_scores(rows, model):
     horizons = sorted({families.horizon_of(r[1]) for r in rows},
                       key=lambda h: families.HORIZON_ORDER.index(h))
     for horizon in horizons:
-        for source in ("bootstrap", "live", "historical_price_proxy", "archive"):
+        for source in ("bootstrap", "live", "historical_price_proxy", "archive", "derived"):
             subset = [r for r in rows if families.horizon_of(r[1]) == horizon and r[4] == source]
             if subset:
                 groups[horizon + ":" + source] = score(subset, model)
@@ -496,9 +466,9 @@ def retire_losing_forks():
     return retired
 
 
-def main():
+def main(derived=None):
     retired = retire_losing_forks()
-    all_rows = examples()
+    all_rows = examples_from_derived(derived) if derived else examples()
     rows = all_rows
     if all_rows:
         window_start = max(r[0] for r in all_rows) - WINDOW_DAYS * 86400
@@ -511,7 +481,7 @@ def main():
                 "markets":len({r[1] for r in rows}),
                 "days":days, "updated_at":datetime.now(timezone.utc).isoformat(),
                 "sources":dict(Counter(r[4] for r in rows)),
-                "features":FEATURE_NAMES}
+                "features":FEATURE_NAMES, "derived_snapshot":derived}
     if len(rows) >= 50:
         train, validation, cutoff, label = chronological_split(rows)
         if train and validation:
@@ -566,4 +536,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--derived", help="Snapshot id from a data/derived/v3 manifest")
+    main(parser.parse_args().derived)
