@@ -10,6 +10,7 @@ from pathlib import Path
 import backfill
 import families
 import paper
+import state_archive
 from feeds import get, settlement
 from train_research import load_fork_models, load_model, predict
 
@@ -195,6 +196,7 @@ def merge():
         state["last_processed_hour_end"] = manifest["hour_end"]
     if manifest.get("batch") is not None:
         state["last_batch"] = manifest["batch"]
+    state_archive.prune(state, now=manifest.get("last_run"))
     paper.save(state)
 
 

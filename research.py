@@ -6,11 +6,12 @@ import re
 import time
 from pathlib import Path
 from paper import ROOT, load
+import state_archive
 
 PROPOSALS = ROOT/"research/proposals"
 
 def sample_count(state):
-    return sum(m["outcome"] is not None for m in state["markets"].values())
+    return state_archive.count_settled(state)
 
 def prompt():
     state=load()

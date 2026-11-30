@@ -15,6 +15,7 @@ from pathlib import Path
 from feeds import USFeed, settlement
 from predictors import MODELS, Predictions
 from train_research import load_fork_models, load_model as load_research_model, predict as predict_research
+import state_archive
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT/"data/state.json"
@@ -508,13 +509,13 @@ def render(state):
     stats = state.get("polling", {})
     batch = state.get("last_batch")
     poll_label = "Previous live polling" if batch else "Polls"
-    settled_markets=sum(m.get("outcome") is not None for m in state.get("markets",{}).values())
+    settled_markets=state_archive.count_settled(state)
     settled_positions=sum(t["status"]=="settled" for a in state["accounts"].values() for t in a["trades"])
     header=["# Paper Lab — Polymarket US", "", "Venue: **Polymarket US**, BTC 15m and 1h BRTI Up/Down. All orders **simulated**.",
             "Accounts: **%d independent $%.0f bankrolls**, not a shared pool. Latest successful observation: **%s**." %
             (len(state["accounts"]),START,stamp(state["last_run"]) if state["last_run"] else "Not yet run"), "",
             "Research sample: **%d markets tracked / %d officially settled / %d settled strategy positions**." %
-            (len(state.get("markets",{})),settled_markets,settled_positions), "",
+            (state_archive.count_tracked(state),settled_markets,settled_positions), "",
             "%s: **%s attempts / %s recorded / %s skipped**. Last error: %s." %
             (poll_label, stats.get("attempts",0),stats.get("observed",0),
              stats.get("skipped",0),stats.get("last_error") or "None"),"",

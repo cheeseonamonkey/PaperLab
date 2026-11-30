@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import backfill
+import state_archive
 import families
 from backfill import write_json
 from feeds import value
@@ -119,6 +120,7 @@ def examples():
     # archive joins below as its own labeled source (see archive_examples).
     rows = {}
     labels = {}
+    archived = state_archive.outcomes()
     for label_path in sorted((ROOT / "data" / "bootstrap" / "labels").glob("*.json")):
         labels.update(json.loads(label_path.read_text()))
     state_path = ROOT / "data" / "state.json"
@@ -129,7 +131,8 @@ def examples():
                 obs = json.loads(line)
                 name = obs.get("slug")
                 source = obs.get("source", "live")
-                outcome = labels.get(name) if source == "bootstrap" else state.get("markets", {}).get(name, {}).get("outcome")
+                outcome = labels.get(name) if source == "bootstrap" else (
+                    state.get("markets", {}).get(name, {}).get("outcome") or archived.get(name))
                 if outcome not in ("Up", "Down"):
                     continue
                 at = int(obs["observed_at"])
