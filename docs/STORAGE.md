@@ -1,6 +1,6 @@
 # Data layout, identity, and lifecycle plan
 
-Status: **plan only.** Current data remains in its existing paths; this document does not describe an implemented migration. The running system supports BTC 15m/1h. Expanded execution must comply with `AGENTS.md`. See [market universe](MARKET_UNIVERSE.md), [research and simulation modes](MODES.md), and [operations](OPERATIONS.md).
+Status: ingest gates are live; migration is not. The running system supports BTC 15m/1h; `families.py` is now imported by `feeds.py` and `backfill.py` (term validation, slug derivation). Non-BTC series remain gated OFF (`backfill.ENABLED_ASSETS`) until first-hour boundaries are verified. Data paths and lifecycle below remain plan-only; nothing in this document describes an implemented migration. Expanded execution must comply with `AGENTS.md`. See [market universe](MARKET_UNIVERSE.md), [research and simulation modes](MODES.md), and [operations](OPERATIONS.md).
 
 ## 1. Canonical identity hierarchy (the organizing principle)
 

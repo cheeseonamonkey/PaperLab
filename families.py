@@ -8,7 +8,11 @@ disagree with the registry is a hard ingest failure, never a silent
 reassignment. The live API, not this table, is authoritative about what is
 currently listed; this table governs what may be ingested.
 
-Status: scaffolding only. Nothing in the running pipeline imports this yet.
+Status: wired into the ingest gates. feeds.USFeed and backfill.market validate
+typed assetPriceTerms against this table; window slugs derive from it. Non-BTC
+series remain gated OFF by default (backfill.ENABLED_ASSETS = ("btc",)) until
+per-series first-hour boundaries and session calendars are verified against
+live probes — see docs/STORAGE.md.
 Scope matches docs/MARKET_UNIVERSE.md (verified probes, 2026-11-29):
 
 - Crypto 5m/15m/1h observed for BTC/ETH/SOL/XRP (CF Benchmarks RTIs).
@@ -69,12 +73,14 @@ class Series:
     tie_rule: str       # TIE_RULES semantics for this class
     ticker: str = ""    # CoinDesk-style USD ticker or "" when none
     example_slug: str = ""  # literal slug served by the live API probe
+    api_asset_id: str = ""  # asset-prices API id, e.g. "crypto:btc" / "commodity:gold"
 
 
 def _series(asset, family_class, horizons, prefix, index_symbol, reference, ticker="", example_slug=""):
+    api_asset_id = ("crypto:" if family_class == "crypto" else "commodity:") + asset
     return Series(asset, family_class, tuple(
         h for h in HORIZON_ORDER if h in horizons), prefix, index_symbol, reference,
-        STATISTICS[family_class], TIE_RULES[family_class], ticker, example_slug)
+        STATISTICS[family_class], TIE_RULES[family_class], ticker, example_slug, api_asset_id)
 
 
 SERIES: dict = {
@@ -112,6 +118,12 @@ _PREFIXES: dict = prefix_map()
 def example_slug(asset: str, horizon: str) -> str:
     """Synthetic example slug for a series/horizon pair."""
     return "%s%s-updown-%s-YYYY-MM-DD-HHMMz" % (SERIES[asset].prefix, asset, horizon)
+
+
+def api_asset_id(asset: str) -> str:
+    """asset-prices API id for a registered asset (e.g. "crypto:btc")."""
+    series = SERIES[asset]
+    return series.api_asset_id
 
 
 def series_for_slug(slug: str) -> Series:
@@ -281,6 +293,7 @@ def registry_snapshot() -> dict:
                 "schedule_type": "continuous" if s.family_class == "crypto" else "session",
                 "ticker": s.ticker,
                 "example_slug": s.example_slug,
+                "api_asset_id": s.api_asset_id,
             }
             for s in (SERIES[a] for a in sorted(SERIES))
         ],

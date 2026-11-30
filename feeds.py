@@ -1,4 +1,4 @@
-"""Read-only Polymarket US market, BRTI reference, and optional cross-asset feeds."""
+"""Read-only Polymarket US market, reference, and optional cross-asset feeds."""
 from __future__ import annotations
 
 import datetime as dt
@@ -10,6 +10,8 @@ import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+
+import families
 
 API = "https://gateway.polymarket.us"
 ASSETS = ("BTC", "ETH", "SOL", "XRP")
@@ -40,9 +42,8 @@ def value(x):
         return None
     return f if math.isfinite(f) else None
 
-def window_slug(start, horizon="15m"):
-    at = dt.datetime.fromtimestamp(start, dt.timezone.utc)
-    return "cpc-btc-updown-" + horizon + "-" + at.strftime("%Y-%m-%d-%H%M") + "z"
+def window_slug(start, horizon="15m", asset="btc"):
+    return families.slug_for_window(asset, horizon, start)
 
 def levels(book, key):
     entries = []
@@ -118,11 +119,15 @@ def settlement(slug):
     return "Up" if result == 1 else "Down"
 
 class USFeed:
-    def __init__(self, horizon="15m"):
-        if horizon not in ("15m", "1h"):
-            raise ValueError("Unsupported US market horizon")
+    def __init__(self, horizon="15m", asset="btc"):
+        if asset not in families.SERIES:
+            raise ValueError("Unregistered asset: " + str(asset))
+        if horizon not in families.SERIES[asset].horizons:
+            raise ValueError("Unregistered %s horizon for %s" % (horizon, asset))
+        self.asset = asset
+        self.series = families.SERIES[asset]
         self.horizon = horizon
-        self.period = 900 if horizon == "15m" else 3600
+        self.period = families.HORIZON_SECONDS[horizon]
         self.slug = None
         self.metadata = None
         self.cached_reference = []
@@ -136,12 +141,12 @@ class USFeed:
         if self.cached_reference and now-self.reference_at < 58:
             return self.cached_reference
         data = get("/v1/asset-prices/history", {
-            "assets": "crypto:btc", "from": now - 140*60, "to": now - 60,
+            "assets": self.series.api_asset_id, "from": now - 140*60, "to": now - 60,
             "bucket": "ASSET_PRICE_BUCKET_1M",
         })
         series = data.get("series", [])
         if len(series) != 1:
-            raise ValueError("Unexpected BRTI reference series")
+            raise ValueError("Unexpected %s reference series" % self.series.index_symbol)
         candles = {int(c["timestamp"]): c for c in series[0].get("candles", []) if int(c["timestamp"]) + 60 <= now}
         self.cached_reference = [candles[k] for k in sorted(candles)]
         self.reference_at = now
@@ -196,7 +201,7 @@ class USFeed:
     def observe(self, now=None):
         now = int(time.time() if now is None else now)
         start = (now//self.period)*self.period
-        slug = window_slug(start, self.horizon)
+        slug = window_slug(start, self.horizon, self.asset)
         if slug != self.slug:
             self.slug, self.metadata = slug, None
             self.cached_display, self.display_at = [], 0
@@ -205,8 +210,9 @@ class USFeed:
             self.metadata = item.get("market")
         m = self.metadata or {}
         terms = m.get("assetPriceTerms") or {}
-        if m.get("status") != "MARKET_STATUS_OPEN" or terms.get("indexSymbol") != "BRTI" or terms.get("horizon") != self.horizon:
-            raise ValueError("Expected open Polymarket US " + self.horizon + " BRTI market")
+        if m.get("status") != "MARKET_STATUS_OPEN":
+            raise ValueError("Expected open Polymarket US market")
+        families.validate_market_terms(terms, self.asset, self.horizon, slug=slug)
         strike = value(terms.get("priceToBeat"))
         if strike is None or strike <= 0:
             raise ValueError("US price-to-beat unavailable")

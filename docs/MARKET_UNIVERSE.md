@@ -1,6 +1,6 @@
 # Proposed market universe and research boundaries
 
-Status: research and design only. The running system supports Polymarket US BTC 15-minute and 1-hour BRTI contracts; nothing below enables another market. Paper simulation only. This inventory reflects public API probes on 2026-11-29, not a guarantee of future listings or complete historical coverage.
+Status: research and design only, with the series registry now wired into feeds/backfill as the validation boundary. The running system supports Polymarket US BTC 15-minute and 1-hour BRTI contracts; no non-BTC collection is enabled until its first-hour boundaries are verified (`backfill.ENABLED_ASSETS`). Paper simulation only. This inventory reflects public API probes on 2026-11-29, not a guarantee of future listings or complete historical coverage.
 
 ## Proposed series
 

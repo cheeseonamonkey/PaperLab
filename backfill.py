@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import families
 from feeds import _momentum, get, value, window_slug
 
 ROOT = Path(__file__).resolve().parent / "data" / "backfill"
@@ -24,6 +25,10 @@ HOUR = 3600
 HORIZONS = (("15m", 900), ("1h", HOUR))
 HOURS_PER_RUN = 120
 FIRST_HOUR = int(datetime(2026, 9, 22, 16, tzinfo=timezone.utc).timestamp())
+# Non-BTC series stay gated OFF until per-series first-hour boundaries and
+# session calendars are verified against live probes (owner decision).
+# Extending this tuple is the only switch needed.
+ENABLED_ASSETS = ("btc",)
 
 
 def latest_closed_hour(now=None):
@@ -39,27 +44,26 @@ def write_json(path, value):
     os.replace(tmp, path)
 
 
-def slug(start, horizon):
+def slug(start, horizon, asset="btc"):
     """Compatibility wrapper; market identifiers come from the canonical feed helper."""
-    return window_slug(start, horizon)
+    return window_slug(start, horizon, asset)
 
 
-def market(start, horizon, period, require_settlement=True):
-    symbol = slug(start, horizon)
+def market(start, horizon, period, require_settlement=True, asset="btc"):
+    symbol = slug(start, horizon, asset)
     meta = get("/v1/market/slug/" + symbol, missing_ok=True)
     if meta is None:
-        return {"slug": symbol, "horizon": horizon, "status": "not_found"}
+        return {"slug": symbol, "horizon": horizon, "asset": asset, "status": "not_found"}
     contract = meta.get("market") or {}
     terms = contract.get("assetPriceTerms") or {}
-    if terms.get("indexSymbol") != "BRTI" or terms.get("horizon") != horizon:
-        raise ValueError("Unexpected market metadata for " + symbol)
+    families.validate_market_terms(terms, asset, horizon, slug=symbol)
     history = get("/v1/price-history", {
         "symbol": symbol, "fidelity": 1,
         "timestamp.startTimestamp": start,
         "timestamp.endTimestamp": start + period,
     }, missing_ok=not require_settlement)
     if history is None and not require_settlement:
-        return {"slug": symbol, "horizon": horizon, "status": "history_unavailable"}
+        return {"slug": symbol, "horizon": horizon, "asset": asset, "status": "history_unavailable"}
     if not isinstance(history.get("history"), list):
         raise ValueError("Invalid price history for " + symbol)
     try:
@@ -74,7 +78,7 @@ def market(start, horizon, period, require_settlement=True):
         result = None
     if require_settlement and result is None:
         raise ValueError("Official settlement unavailable for " + symbol)
-    return {"slug": symbol, "horizon": horizon, "start": start, "ends": start + period,
+    return {"slug": symbol, "horizon": horizon, "asset": asset, "start": start, "ends": start + period,
             "status": "collected", "metadata": meta, "display_history": history,
             "settlement": result}
 
@@ -105,11 +109,16 @@ def hour_path(start):
     return ROOT / "hours" / at.strftime("%Y-%m-%d") / (at.strftime("%H") + ".json.gz")
 
 
-def collect_hour(start, end, require_settlement=True):
+def collect_hour(start, end, require_settlement=True, assets=ENABLED_ASSETS, horizons=HORIZONS):
     path = hour_path(start)
-    markets = [market(t, horizon, period, require_settlement=require_settlement)
-               for horizon, period in HORIZONS
-               for t in range(start, end, period)]
+    markets = []
+    for asset in assets:
+        series = families.SERIES[asset]
+        for horizon, period in horizons:
+            if horizon not in series.horizons:
+                raise ValueError("Registry lists no %s series for %s" % (horizon, asset))
+            for t in range(start, end, period):
+                markets.append(market(t, horizon, period, require_settlement=require_settlement, asset=asset))
     item = {"venue": "polymarket_us", "start": start, "end": end,
             "kind": "historical_display_not_order_book", "markets": markets,
             "exogenous_coinbase_1m": exogenous(start - 20 * 60, end)}
@@ -124,14 +133,24 @@ def collect_hour(start, end, require_settlement=True):
 
 
 def observations(hour, reference):
-    """Causal historical display-price observations; no synthetic order-book depth."""
-    candles = hour["exogenous_coinbase_1m"]
-    reference = sorted((c for c in reference if value(c.get("close")) is not None),
-                       key=lambda c: int(c["timestamp"]))
+    """Causal historical display-price observations; no synthetic order-book depth.
+
+    `reference` maps a registry asset id (or a legacy plain list, applied to
+    "btc") to its official reference candles. `reference` is per-series by
+    definition: the legacy feature names (brti_close/btc_vol15) are kept for
+    compatibility, but their contents follow each row's own series.
+    """
+    candles = hour.get("exogenous_coinbase_1m", {})
+    if isinstance(reference, list):
+        reference = {"btc": reference}
     records = []
     for contract in hour["markets"]:
         if contract["status"] != "collected":
             continue
+        asset = contract.get("asset", "btc")
+        series_reference = sorted(
+            (c for c in reference.get(asset, []) if value(c.get("close")) is not None),
+            key=lambda c: int(c["timestamp"]))
         terms = (contract["metadata"].get("market") or {}).get("assetPriceTerms") or {}
         strike = value(terms.get("priceToBeat"))
         if strike is None or strike <= 0:
@@ -149,7 +168,7 @@ def observations(hour, reference):
                         name = asset.lower() + "_" + key
                         features[name] = momentum[key]
                         available_at[name] = momentum["available_at"]
-            known = [c for c in reference if int(c["timestamp"]) + 60 <= at]
+            known = [c for c in series_reference if int(c["timestamp"]) + 60 <= at]
             close = value(known[-1]["close"]) if known else None
             recent = known[-16:]
             continuous = len(recent) == 16 and all(

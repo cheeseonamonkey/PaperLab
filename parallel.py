@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 import backfill
+import families
 import paper
 from feeds import get, settlement
 from train_research import load_fork_models, load_model, predict
@@ -58,18 +59,22 @@ def collect():
         path, missing, total = backfill.collect_hour(start, end, require_settlement=False)
         with gzip.open(path, "rt", encoding="utf-8") as source:
             hour = json.load(source)
-        try:
-            reference = get("/v1/asset-prices/history", {
-                "assets": "crypto:btc", "from": start-140*60, "to": end-60,
-                "bucket": "ASSET_PRICE_BUCKET_1M",
-            }).get("series", [])
-            if len(reference) != 1:
-                raise ValueError("Expected one official BTC reference series")
-            candles = reference[0].get("candles", [])
-        except (OSError, ValueError) as error:
-            print("Official BRTI reference unavailable:", error, flush=True)
-            candles = []
-        observations = backfill.observations(hour, candles)
+        references = {}
+        assets_in_hour = sorted({contract.get("asset", "btc") for contract in hour["markets"]})
+        for asset in assets_in_hour:
+            series = families.SERIES[asset]
+            try:
+                reference = get("/v1/asset-prices/history", {
+                    "assets": series.api_asset_id, "from": start-140*60, "to": end-60,
+                    "bucket": "ASSET_PRICE_BUCKET_1M",
+                }).get("series", [])
+                if len(reference) != 1:
+                    raise ValueError("Expected one official %s reference series" % series.index_symbol)
+                references[asset] = reference[0].get("candles", [])
+            except (OSError, ValueError) as error:
+                print("Official %s reference unavailable:" % series.index_symbol, error, flush=True)
+                references[asset] = []
+        observations = backfill.observations(hour, references)
         if not observations:
             raise ValueError("Closed hour has no usable historical price observations")
         observations = [row for row in observations
