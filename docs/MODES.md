@@ -1,6 +1,6 @@
 # Research and simulation modes
 
-Status: architecture proposal, not a description of four implemented modes. Paper-only Polymarket US; no order submission, credentials, wallets, leverage or live funds. Existing execution remains limited to BTC 15m/1h until the project guardrails and implementation change together.
+Status: typed boundaries plus one implemented historical Snapshot adapter (`sim.archive`) over the checked-in BTC backfill archive; the other modes and the forward collector remain contracts only. Paper-only Polymarket US; no order submission, credentials, wallets, leverage or live funds. Existing execution remains limited to BTC 15m/1h.
 
 ## Two independent axes
 

@@ -6,10 +6,9 @@ new snapshot; nothing mutates an existing one. The manifest records source
 files, hashes, scope (assets, horizons, time range), coverage/gaps, and the
 transform version, so any experiment can be tied back to exact inputs.
 
-This is the boundary contract only. The existing BTC archive under
-data/backfill/ remains the running collector's output and is NOT migrated
-here. A future collector/adapters implement `Snapshot.iter_records` /
-`Snapshot.manifest`; the load path must reject a half-loaded snapshot
+`sim.archive` is the concrete read-only adapter over the existing BTC
+archive. Forward collection and the shared feature migration remain boundary
+contracts only. A concrete load path must reject a half-loaded snapshot
 (checksum mismatch) rather than serving partial data.
 """
 from __future__ import annotations

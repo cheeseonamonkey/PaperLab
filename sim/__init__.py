@@ -1,10 +1,10 @@
-"""Four-mode simulation scaffolding.
+"""Four-mode simulation boundaries and the historical snapshot adapter.
 
 Establishes the historical/forward x train/simulate taxonomy from
-docs/MODES.md as typed boundaries. Nothing here implements collection,
-training, backfill, replay, or trading; the existing modules
-(backfill.py, parallel.py, train_research.py, paper.py) remain the running
-implementation and are untouched.
+docs/MODES.md as typed boundaries. `sim.archive` implements a frozen Snapshot
+over the existing BTC backfill archive; no collection, training, trading, or
+forward collector is implemented here. The running modules (backfill.py,
+parallel.py, train_research.py, paper.py) remain untouched.
 
 Modes
 -----
