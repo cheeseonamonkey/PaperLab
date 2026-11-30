@@ -1,6 +1,6 @@
 # Proposed market universe and research boundaries
 
-Status: research and design only, with the series registry now wired into feeds/backfill as the validation boundary. The running system supports Polymarket US BTC 15-minute and 1-hour BRTI contracts; no non-BTC collection is enabled until its first-hour boundaries are verified (`backfill.ENABLED_ASSETS`). Paper simulation only. This inventory reflects public API probes on 2026-11-29, not a guarantee of future listings or complete historical coverage.
+Status: research and design only, with the series registry wired into feeds/backfill as the validation boundary. The running system supports Polymarket US BTC 15-minute and 1-hour BRTI contracts; no non-BTC collection is enabled (`backfill.ENABLED_ASSETS`). Bounded live probes on 2026-11-29/30 confirmed all 20 target slugs reachable and recorded conservative first-reachable starts in `families.FIRST_VERIFIED`; these are not proof of complete or continuous history. Paper simulation only.
 
 ## Proposed series
 
@@ -21,6 +21,8 @@ These are not necessarily 20 simultaneously open contracts; session calendars an
 Four-hour crypto is excluded from the current target: the BTC category showed no markets and sampled 4-hour slug probes returned 404. Those checks do not prove no such listing has ever existed. The [oil and gas FAQ](https://docs.polymarket.us/faqs/oil-gas-faqs) explicitly says no 5-minute windows; no 5-minute metals listing was verified. Daily products are outside the target, not substitutes.
 
 Public gateway market slugs use distinct prefixes: BTC `cpc-`, ETH `cpceth-`, SOL `cpcsol-`, XRP `cpcxrp-`, gold `cpausp-`, silver `cpagsp-`, WTI `cpwtif-`, natural gas `cpngf-`. Discover and validate actual typed market terms; an event-page slug is not necessarily a market slug. Sources: [market metadata](https://docs.polymarket.us/api-reference/market/overview), [crypto schema](https://docs.polymarket.us/trader-guide/crypto-schema), [metals FAQ](https://docs.polymarket.us/faqs/metals-faqs), [oil and gas FAQ](https://docs.polymarket.us/faqs/oil-gas-faqs).
+
+Live typed terms (2026-11-29/30) differ from early event-page guesses: metals and energy report `ASSET_CLASS_COMMODITY` with an empty `indexSymbol`, and price decimals vary by asset (sol 4, xrp 5, silver 3, natgas 4, others 2). The registry enforces those values; identity comes from the slug prefix plus `asset.symbol`, never from the empty index symbol.
 
 ## Contract identity and portfolio risk
 

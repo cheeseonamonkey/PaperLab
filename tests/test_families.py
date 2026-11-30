@@ -44,9 +44,9 @@ def metals_terms(horizon="1h", start="2026-11-28T20:00:00Z"):
     s = datetime.fromisoformat(start.replace("Z", "+00:00"))
     e = s + timedelta(seconds=families.HORIZON_SECONDS[horizon])
     return {
-        "asset": {"assetClass": "ASSET_CLASS_METALS", "symbol": "gold"},
+        "asset": {"assetClass": "ASSET_CLASS_COMMODITY", "symbol": "gold"},
         "horizon": horizon,
-        "indexSymbol": "XAU/USD",
+        "indexSymbol": "",
         "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
         "priceDecimals": 2,
         "priceToBeat": {"currency": "USD", "value": "2640.30"},
@@ -64,6 +64,20 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(families.SERIES["gold"].horizons, ("15m", "1h"))
         self.assertEqual(families.SERIES["wti"].horizons, ("15m", "1h"))
         self.assertEqual(families.SERIES["natgas"].horizons, ("15m", "1h"))
+
+    def test_live_terms_facts_and_verified_boundaries(self):
+        snap = {row["asset"]: row for row in families.registry_snapshot()["series"]}
+        self.assertEqual(snap["gold"]["class_enum"], "ASSET_CLASS_COMMODITY")
+        self.assertEqual(snap["wti"]["index_symbol"], "")
+        self.assertEqual(snap["sol"]["price_decimals"], 4)
+        self.assertEqual(snap["xrp"]["price_decimals"], 5)
+        self.assertEqual(snap["silver"]["price_decimals"], 3)
+        self.assertEqual(snap["natgas"]["price_decimals"], 4)
+        self.assertEqual(len(families.FIRST_VERIFIED), 20)
+        for asset, series in families.SERIES.items():
+            for horizon in series.horizons:
+                self.assertIn((asset, horizon), families.FIRST_VERIFIED)
+                self.assertGreater(families.first_verified(asset, horizon), 0)
 
     def test_prefixes_are_unique_and_match_documented_list(self):
         pmap = families.prefix_map()

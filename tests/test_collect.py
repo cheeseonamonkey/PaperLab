@@ -15,12 +15,12 @@ def _terms(asset, horizon, index_symbol, start="2026-11-28T20:00:00Z"):
     from datetime import datetime, timedelta, timezone
     s = datetime.fromisoformat(start.replace("Z", "+00:00"))
     e = s + timedelta(seconds=families.HORIZON_SECONDS[horizon])
+    series = families.SERIES[asset]
     return {
-        "asset": {"assetClass": "ASSET_CLASS_CRYPTO" if families.SERIES[asset].family_class == "crypto" else "ASSET_CLASS_METALS",
-                  "symbol": asset},
+        "asset": {"assetClass": families._ENUM_BY_CLASS[series.family_class], "symbol": asset},
         "horizon": horizon, "indexSymbol": index_symbol,
         "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
-        "priceDecimals": 2,
+        "priceDecimals": families._PRICE_DECIMALS[asset],
         "priceToBeat": {"currency": "USD", "value": "60000.00" if asset == "btc" else "2640.30"},
         "windowStart": s.isoformat().replace("+00:00", "Z"),
         "windowEnd": e.isoformat().replace("+00:00", "Z"),
@@ -63,7 +63,7 @@ class MarketValidationTests(unittest.TestCase):
     def test_market_validates_terms_and_stamps_asset(self):
         start = 1794636000
         symbol = families.slug_for_window("gold", "1h", start)
-        meta = {"market": {"assetPriceTerms": _terms("gold", "1h", "XAU/USD")}}
+        meta = {"market": {"assetPriceTerms": _terms("gold", "1h", "")}}
 
         def fake_get(path, params=None, missing_ok=False):
             if path == "/v1/market/slug/" + symbol:
@@ -81,7 +81,7 @@ class MarketValidationTests(unittest.TestCase):
         # gold terms presented as a btc window must hard-fail, not mis-collect
         start = 1794636000
         slug = "cpc-btc-updown-15m-2026-11-28-2000z"
-        meta = {"market": {"assetPriceTerms": _terms("gold", "15m", "XAU/USD")}}
+        meta = {"market": {"assetPriceTerms": _terms("gold", "15m", "")}}
         with patch.object(backfill, "get", return_value=meta):
             with self.assertRaises(ValueError):
                 backfill.market(start, "15m", 900, require_settlement=False, asset="btc")
@@ -90,7 +90,7 @@ class MarketValidationTests(unittest.TestCase):
 class CollectHourTests(unittest.TestCase):
     def test_hour_file_carries_multi_asset_markets_and_observations_key_by_slug(self):
         start, end = 1794636000, 1794636000 + 3600
-        metals_meta = {"market": {"assetPriceTerms": _terms("gold", "15m", "XAU/USD")}}
+        metals_meta = {"market": {"assetPriceTerms": _terms("gold", "15m", "")}}
         btc_meta = {"market": {"assetPriceTerms": _terms("btc", "15m", "BRTI")}}
 
         def fake_market(t, horizon, period, require_settlement=True, asset="btc"):

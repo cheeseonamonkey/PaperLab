@@ -9,10 +9,10 @@ reassignment. The live API, not this table, is authoritative about what is
 currently listed; this table governs what may be ingested.
 
 Status: wired into the ingest gates. feeds.USFeed and backfill.market validate
-typed assetPriceTerms against this table; window slugs derive from it. Non-BTC
-series remain gated OFF by default (backfill.ENABLED_ASSETS = ("btc",)) until
-per-series first-hour boundaries and session calendars are verified against
-live probes — see docs/STORAGE.md.
+typed assetPriceTerms against this table; window slugs derive from it. All 20
+series were confirmed reachable by bounded live probes on 2026-11-29/30, with
+first verified starts in FIRST_VERIFIED. Non-BTC collection is still gated OFF
+(backfill.ENABLED_ASSETS = ("btc",)) pending P3 state lifecycle work.
 Scope matches docs/MARKET_UNIVERSE.md (verified probes, 2026-11-29):
 
 - Crypto 5m/15m/1h observed for BTC/ETH/SOL/XRP (CF Benchmarks RTIs).
@@ -41,6 +41,33 @@ _CLASS_BY_ENUM = {
     "ASSET_CLASS_CRYPTO": "crypto",
     "ASSET_CLASS_METALS": "metals",
     "ASSET_CLASS_ENERGY": "energy",
+    "ASSET_CLASS_COMMODITY": "commodity",
+}
+# Live terms put both metals and energy under ASSET_CLASS_COMMODITY; the
+# family distinction is registry metadata, not an API enum (2026-11-29 probe).
+_ENUM_BY_CLASS = {
+    "crypto": "ASSET_CLASS_CRYPTO",
+    "metals": "ASSET_CLASS_COMMODITY",
+    "energy": "ASSET_CLASS_COMMODITY",
+}
+_PRICE_DECIMALS = {"btc":2,"eth":2,"sol":4,"xrp":5,"gold":2,"silver":3,"wti":2,"natgas":4}
+# Earliest window confirmed reachable by bounded, validated slug probes on
+# 2026-11-29/30. These are NOT proof of first listing; they are conservative
+# archive starts. Session gaps mean a later probe can be absent even when an
+# earlier one succeeds, so each series was probed independently.
+FIRST_VERIFIED = {
+    ("btc","5m"):"2026-10-23T15:00:00Z", ("btc","15m"):"2026-09-23T15:00:00Z",
+    ("btc","1h"):"2026-09-22T15:00:00Z",
+    ("eth","5m"):"2026-10-23T15:00:00Z", ("eth","15m"):"2026-10-16T15:00:00Z",
+    ("eth","1h"):"2026-10-16T15:00:00Z",
+    ("sol","5m"):"2026-10-23T15:00:00Z", ("sol","15m"):"2026-10-23T15:00:00Z",
+    ("sol","1h"):"2026-10-24T15:00:00Z",
+    ("xrp","5m"):"2026-10-23T15:00:00Z", ("xrp","15m"):"2026-10-16T15:00:00Z",
+    ("xrp","1h"):"2026-10-16T15:00:00Z",
+    ("gold","15m"):"2026-10-26T15:00:00Z", ("gold","1h"):"2026-10-26T15:00:00Z",
+    ("silver","15m"):"2026-10-26T15:00:00Z", ("silver","1h"):"2026-10-26T15:00:00Z",
+    ("wti","15m"):"2026-11-19T15:00:00Z", ("wti","1h"):"2026-11-19T15:00:00Z",
+    ("natgas","15m"):"2026-11-19T15:00:00Z", ("natgas","1h"):"2026-11-19T15:00:00Z",
 }
 
 # Settlement statistic and tie rule per family class. Crypto: 60-sample
@@ -94,10 +121,10 @@ SERIES: dict = {
                 "sol"),
         _series("xrp", "crypto", ("5m", "15m", "1h"), "cpcxrp-", "XRPUSD_RTI", "CF Benchmarks XRPUSD_RTI",
                 "xrp"),
-        _series("gold", "metals", ("15m", "1h"), "cpausp-", "XAU/USD", "Chainlink XAU/USD spot"),
-        _series("silver", "metals", ("15m", "1h"), "cpagsp-", "XAG/USD", "Chainlink XAG/USD spot"),
-        _series("wti", "energy", ("15m", "1h"), "cpwtif-", "WTI futures mid", "Chainlink WTI futures mid"),
-        _series("natgas", "energy", ("15m", "1h"), "cpngf-", "natural-gas futures mid",
+        _series("gold", "metals", ("15m", "1h"), "cpausp-", "", "Chainlink XAU/USD spot"),
+        _series("silver", "metals", ("15m", "1h"), "cpagsp-", "", "Chainlink XAG/USD spot"),
+        _series("wti", "energy", ("15m", "1h"), "cpwtif-", "", "Chainlink WTI futures mid"),
+        _series("natgas", "energy", ("15m", "1h"), "cpngf-", "",
                 "Chainlink natural-gas futures mid"),
     )
 }
@@ -232,8 +259,7 @@ def validate_market_terms(terms, asset, horizon, slug=None) -> Series:
     _expect("indexSymbol", terms.get("indexSymbol"), series.index_symbol)
     _expect("horizon", terms.get("horizon"), horizon)
     class_enum = (terms.get("asset") or {}).get("assetClass")
-    expected_enum = {v: k for k, v in _CLASS_BY_ENUM.items()}[series.family_class]
-    _expect("asset.assetClass", class_enum, expected_enum)
+    _expect("asset.assetClass", class_enum, _ENUM_BY_CLASS[series.family_class])
     _expect("marketType", terms.get("marketType"), "ASSET_PRICE_MARKET_TYPE_UP_DOWN")
 
     seconds = HORIZON_SECONDS[horizon]
@@ -248,8 +274,7 @@ def validate_market_terms(terms, asset, horizon, slug=None) -> Series:
         _expect("windowEnd - windowStart", window, seconds)
 
     decimals = terms.get("priceDecimals")
-    if not isinstance(decimals, int) or decimals < 0:
-        raise ValueError("assetPriceTerms.priceDecimals must be a non-negative int, got %r" % (decimals,))
+    _expect("priceDecimals", decimals, _PRICE_DECIMALS[series.asset])
 
     # priceToBeat: {currency: USD, value: "<decimal string>"}. Present and
     # well-formed on open windows; settlementPrice/pendingPriceToBeat may be
@@ -283,6 +308,10 @@ def parse_iso(text: str):
         parsed = parsed.astimezone(timezone.utc)
     return parsed
 
+def first_verified(asset: str, horizon: str) -> int:
+    """Earliest confirmed reachable window start (epoch seconds)."""
+    return int(parse_iso(FIRST_VERIFIED[(asset, horizon)]).timestamp())
+
 
 def terms_window(terms: dict):
     """(start_ts, end_ts) epoch seconds from validated terms (UTC)."""
@@ -311,6 +340,8 @@ def registry_snapshot() -> dict:
                 "horizons": list(s.horizons),
                 "slug_prefix": s.prefix,
                 "index_symbol": s.index_symbol,
+                "class_enum": _ENUM_BY_CLASS[s.family_class],
+                "price_decimals": _PRICE_DECIMALS[s.asset],
                 "reference": s.reference,
                 "settlement_statistic": s.statistic,
                 "tie_rule": s.tie_rule,
