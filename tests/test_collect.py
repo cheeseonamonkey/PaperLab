@@ -12,7 +12,7 @@ import feeds
 
 
 def _terms(asset, horizon, index_symbol, start="2026-11-28T20:00:00Z"):
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
     s = datetime.fromisoformat(start.replace("Z", "+00:00"))
     e = s + timedelta(seconds=families.HORIZON_SECONDS[horizon])
     series = families.SERIES[asset]
@@ -80,7 +80,7 @@ class MarketValidationTests(unittest.TestCase):
     def test_market_rejects_wrong_family_terms(self):
         # gold terms presented as a btc window must hard-fail, not mis-collect
         start = 1794636000
-        slug = "cpc-btc-updown-15m-2026-11-28-2000z"
+
         meta = {"market": {"assetPriceTerms": _terms("gold", "15m", "")}}
         with patch.object(backfill, "get", return_value=meta):
             with self.assertRaises(ValueError):

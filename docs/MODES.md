@@ -22,7 +22,7 @@ Forward training and simulation can both advance over time, but are separate ope
 5. **Simulate:** process observations and official settlements in availability order with the same paper engine and per-account risk limits. Historical and forward modes differ in clock and input source, not portfolio rules.
 6. **Publish views:** reports and CSVs are derived from durable experiment artifacts and canonical account state. Reruns must be identifiable and must not duplicate orders or rewrite earlier decisions.
 
-Existing code has pieces of this flow, not the complete architecture: in particular, comprehensive frozen snapshots, a shared historical/forward data path and high-frequency forward collection are not yet implemented.
+Historical frozen snapshots and the shared derived-feature store are implemented (`sim.archive`, `feature_store.py`); the forward collector and any expansion beyond BTC remain contract/proposal only.
 
 ## Historical data and evaluation
 

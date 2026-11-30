@@ -6,7 +6,7 @@ Each training run evaluates deterministic feature-architecture and regularizatio
 
 The `research_linear` account uses the fitted research model for paper predictions when the model is available and causally eligible. The optional OpenRouter/Pi process can propose bounded experiments for review; it does not edit or deploy strategy code. Free-model availability is not guaranteed.
 
-The requested comprehensive-history mode is a separate planned capability; the current trainer's rolling window and archive stride do not implement it. See [research and simulation modes](MODES.md).
+A frozen historical snapshot and shared derived-feature store are available (`sim.archive`, `feature_store.py`). The default trainer still uses the rolling 45-day window and archive stride; `python train_research.py --derived <snapshot-id>` is opt-in, and no checkpoint is auto-promoted. See [research and simulation modes](MODES.md).
 
 ## Safe progression
 

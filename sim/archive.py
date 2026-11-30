@@ -24,12 +24,6 @@ LABEL_LAG = 30            # Same conservative post-close wait as paper.reconcile
 INPUT_LAG = 63            # Same +63s close-to-availability lag as backfill/feeds.
 
 
-def _sha256(path):
-    digest = hashlib.sha256()
-    with path.open("rb") as source:
-        for chunk in iter(lambda: source.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _read_hour(path):
@@ -58,7 +52,7 @@ class ArchiveSnapshot(Snapshot):
         end = _read_hour(self._paths[-1])["end"]
         self._cutoff = int(end + LABEL_LAG if cutoff is None else cutoff)
         self._source_files = tuple(
-            (str(path.relative_to(self.root)), _sha256(path)) for path in self._paths)
+            (str(path.relative_to(self.root)), feature_store.sha256_file(path)) for path in self._paths)
         scope = {"assets": list(self.assets), "horizons": list(self.horizons),
                  "start": int(start), "end": int(end)}
         identity = json.dumps({"source_files": self._source_files, "scope": scope,
@@ -78,7 +72,7 @@ class ArchiveSnapshot(Snapshot):
 
     def verify(self):
         try:
-            current = tuple((path, _sha256(self.root / path))
+            current = tuple((path, feature_store.sha256_file(self.root / path))
                             for path, _ in self._manifest.source_files)
         except OSError as error:
             raise ValueError("Snapshot source unavailable: %s" % error) from None

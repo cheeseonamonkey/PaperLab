@@ -12,7 +12,7 @@ from families import UnknownSeries
 
 def btc_terms(horizon="15m", start="2026-11-28T20:00:00Z"):
     """Typed terms for a verified open BTC window (gateway.polymarket.us)."""
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
     s = datetime.fromisoformat(start.replace("Z", "+00:00"))
     e = s + timedelta(seconds=families.HORIZON_SECONDS[horizon])
     return {
@@ -40,7 +40,7 @@ def btc_terms(horizon="15m", start="2026-11-28T20:00:00Z"):
 
 def metals_terms(horizon="1h", start="2026-11-28T20:00:00Z"):
     """Terms shape for metals: Chainlink XAU/USD spot, 15m/1h only."""
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
     s = datetime.fromisoformat(start.replace("Z", "+00:00"))
     e = s + timedelta(seconds=families.HORIZON_SECONDS[horizon])
     return {

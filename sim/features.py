@@ -2,13 +2,9 @@
 
 Historical replay and forward decisions must use the SAME feature
 definitions; only the clock differs. A feature available at decision time T
-must be computable from records whose available_at <= T in both modes. The
-existing implementations live in feeds.py (live) and backfill.py
-(historical); both derive momentum from 1-minute closes with the same
-+63s availability lag. This module names that shared contract so a future
-migration can unify them without changing the feature semantics.
-
-Concrete implementation lives in `feature_store.py`; this remains the contract.
+must be computable from records whose available_at <= T in both modes.
+`feature_store.py` owns the canonical registry and derivation; this module
+is the interface contract, so new models inherit the same definitions.
 """
 from __future__ import annotations
 
