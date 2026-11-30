@@ -2,7 +2,7 @@
 
 - Venue: Polymarket US BTC 15-minute and 1-hour binary Up/Down markets.
 - Collection: no scheduled automation during local development. Runs happen through local scripts (`python backfill.py`, `python parallel.py collect`) or manual workflow dispatch only.
-- Accounts: twenty-six isolated $100 simulated bankrolls (owner-approved 2026-11-29). Order size uses one-quarter Kelly, capped at 10% of account equity per order and 30% total committed exposure; see [execution policy](EXECUTION.md#risk-and-lifecycle).
+- Accounts: twenty-eight isolated $100 simulated bankrolls (owner-approved 2026-11-29). Order size uses one-quarter Kelly, capped at 10% of account equity per order and 30% total committed exposure; see [execution policy](EXECUTION.md#risk-and-lifecycle).
 - Execution: delayed historical display-price paper proxy with slippage/taker fees, not executable book quotes; see [execution policy](EXECUTION.md).
 - Research: chronological experiments use bootstrap, officially settled observations and labeled backward-archive rows; see [research plan](RESEARCH.md).
 - Persistence: GitHub repository state is canonical; CSV files and bot pages are generated views of JSON state.

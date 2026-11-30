@@ -1,6 +1,6 @@
 # Paper Lab — Polymarket US
 
-**26 simultaneous paper strategies, $100 independently simulated cash each**, using **Polymarket US** BTC 15-minute and 1-hour Up/Down (BRTI) markets today. The 20-series registry is wired as the validation boundary; non-BTC collection remains gated off. No accounts, wallet, exchange keys, real order placement or leverage.
+**28 simultaneous paper strategies, $100 independently simulated cash each**, using **Polymarket US** BTC 15-minute and 1-hour Up/Down (BRTI) markets today. The 20-series registry is wired as the validation boundary; non-BTC collection remains gated off. No accounts, wallet, exchange keys, real order placement or leverage.
 
 - [Current results](REPORT.md) · [Persistent state](data/state.json) · [Raw, compressed observations](data/observations/) · [Workflows](../../actions) · [Documentation index](docs/README.md) · [Strategy pages](docs/bots/README.md)
 - **Archive checkpoint complete:** `data/backfill/state.json` reached its configured September 22 start for the fixed target interval ending November 18 UTC. This does not prove complete source coverage or include later hours automatically.
@@ -11,7 +11,7 @@
 ## Current research status
 
 Venue: **Polymarket US**, BTC 15m and 1h BRTI Up/Down. All orders **simulated**.
-Accounts: **26 independent $100 bankrolls**, not a shared pool. Latest successful observation: **2026-11-29T01:58:00+00:00**.
+Accounts: **28 independent $100 bankrolls**, not a shared pool. Latest successful observation: **2026-11-29T01:58:00+00:00**.
 
 Research sample: **44 markets tracked / 44 officially settled / 369 settled strategy positions**.
 

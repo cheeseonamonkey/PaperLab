@@ -224,9 +224,9 @@ CANDIDATES = build_candidates()
 # 2026-11-29): a non-baseline candidate that keeps winning chronologically
 # earns its own isolated $100 paper account. Predeclared bars, so a fork is
 # never one lucky validation window.
-FORK_BASE_ACCOUNTS = 26
+FORK_BASE_ACCOUNTS = 28
 FORK_MAX_FORKS = 40
-FORK_MAX_ACCOUNTS = 66
+FORK_MAX_ACCOUNTS = 68
 FORK_MIN_VALIDATION_MARKETS = 5
 FORK_MARGIN = 0.003        # Brier improvement required over the market itself
 FORK_STREAK = 3            # consecutive trained runs the same candidate must win
