@@ -232,7 +232,7 @@ def derive(record, references=None, secondary=None):
     return features, available
 
 
-def _sha256(path):
+def sha256_file(path):
     digest = hashlib.sha256()
     with path.open("rb") as source:
         for chunk in iter(lambda: source.read(1 << 20), b""):
@@ -264,7 +264,7 @@ def build(snapshot, out_root=None):
     os.replace(tmp, path)
     manifest = {"schema": 1, "snapshot_id": snapshot_id, "source_snapshot": snapshot.manifest.__dict__,
                 "transform_version": DERIVED_VERSION, "registry": REGISTRY, "rows": rows,
-                "file": path.name, "sha256": _sha256(path)}
+                "file": path.name, "sha256": sha256_file(path)}
     (version_dir / (snapshot_id + ".manifest.json")).write_text(
         json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     return manifest

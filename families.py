@@ -37,12 +37,6 @@ API = "https://gateway.polymarket.us"
 HORIZON_SECONDS = {"5m": 300, "15m": 900, "1h": 3600}
 HORIZON_ORDER = ("5m", "15m", "1h")
 
-_CLASS_BY_ENUM = {
-    "ASSET_CLASS_CRYPTO": "crypto",
-    "ASSET_CLASS_METALS": "metals",
-    "ASSET_CLASS_ENERGY": "energy",
-    "ASSET_CLASS_COMMODITY": "commodity",
-}
 # Live terms put both metals and energy under ASSET_CLASS_COMMODITY; the
 # family distinction is registry metadata, not an API enum (2026-11-29 probe).
 _ENUM_BY_CLASS = {
@@ -141,17 +135,6 @@ def prefix_map() -> dict:
 
 
 _PREFIXES: dict = prefix_map()
-
-
-def example_slug(asset: str, horizon: str) -> str:
-    """Synthetic example slug for a series/horizon pair."""
-    return "%s%s-updown-%s-YYYY-MM-DD-HHMMz" % (SERIES[asset].prefix, asset, horizon)
-
-
-def api_asset_id(asset: str) -> str:
-    """asset-prices API id for a registered asset (e.g. "crypto:btc")."""
-    series = SERIES[asset]
-    return series.api_asset_id
 
 
 def parse_slug(slug: str):

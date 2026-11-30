@@ -17,6 +17,7 @@ import families
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "data" / "state_archive"
 GRACE = 48 * 3600
+LABEL_LAG = 30  # Same conservative post-close wait used by reconciliation.
 SCHEMA = 1
 
 
@@ -52,21 +53,20 @@ def count_settled(state):
 def count_tracked(state):
     return len(set(state.get("markets", {})) | set(outcomes()))
 
-
 def prune(state, now=None, grace=GRACE):
-    """Archive and remove fully settled markets older than `grace` seconds.
+    """Archive settled markets once their official outcome is causally old.
 
     Only merge calls this, after shard validation. `now` is the batch
-    manifest's replay clock; without it, nothing is pruned. Idempotent:
-    re-archiving a slug replaces its summary. Markets without a recorded
-    settlement time are never removed, so old state files load unchanged.
+    manifest's replay clock. Outcome availability is derived from the window
+    end plus the same 30s wait used by reconciliation, never from wall-clock
+    check time, so archive replays behave identically to live runs.
     """
     if now is None:
         return 0  # Never prune against wall time from a test/replay fixture.
     stale = [(slug, market) for slug, market in state["markets"].items()
              if market.get("outcome") in ("Up", "Down")
-             and isinstance(market.get("resolved_at"), (int, float))
-             and now - market["resolved_at"] >= grace]
+             and isinstance(market.get("ends"), (int, float))
+             and now - (market["ends"] + LABEL_LAG) >= grace]
     if not stale:
         return 0
     groups = {}
@@ -75,10 +75,12 @@ def prune(state, now=None, grace=GRACE):
             asset, horizon, start = families.parse_slug(slug)
         except families.UnknownSeries:
             asset, horizon, start = None, None, None
+        available_at = market["ends"] + LABEL_LAG
         summary = {"schema": SCHEMA, "slug": slug, "asset": asset,
                    "horizon": horizon, "start": start, "ends": market["ends"],
-                   "outcome": market["outcome"], "resolved_at": market["resolved_at"]}
-        month = datetime.fromtimestamp(market["resolved_at"], timezone.utc).strftime("%Y-%m")
+                   "available_at": available_at, "outcome": market["outcome"],
+                   "checked_at": market.get("resolved_at")}
+        month = datetime.fromtimestamp(available_at, timezone.utc).strftime("%Y-%m")
         groups.setdefault(month, {})[slug] = summary
     for month, records in groups.items():
         path = ARCHIVE / (month + ".jsonl.gz")
@@ -93,4 +95,3 @@ def prune(state, now=None, grace=GRACE):
     for slug, _ in stale:
         del state["markets"][slug]
     return len(stale)
-

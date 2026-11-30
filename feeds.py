@@ -34,14 +34,7 @@ def get(path, params=None, missing_ok=False):
         raise ValueError("Unexpected US public API JSON")
     return value
 
-def value(x):
-    if isinstance(x, dict):
-        x = x.get("value")
-    try:
-        f = float(x)
-    except (TypeError, ValueError):
-        return None
-    return f if math.isfinite(f) else None
+value = feature_store.value
 
 def window_slug(start, horizon="15m", asset="btc"):
     return families.slug_for_window(asset, horizon, start)
