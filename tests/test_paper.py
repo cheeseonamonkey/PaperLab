@@ -42,7 +42,7 @@ class PaperTests(unittest.TestCase):
 
     def test_26_independent_paper_accounts(self):
         s=paper.initial()
-        self.assertEqual(len(s["accounts"]),26)
+        self.assertEqual(len(s["accounts"]),28)
         self.assertTrue(all(a["cash"]==100 for a in s["accounts"].values()))
         self.assertEqual(set(s["accounts"]),set(paper.POLICIES))
         self.assertIn("research_linear",s["accounts"])
@@ -58,7 +58,7 @@ class PaperTests(unittest.TestCase):
              "time_left":.4,"sp500_r1":.001,"eth_r5":.002,"sol_r5":.0025,"xrp_r5":None}}
         bounded=[n for n in paper.POLICIES if n not in ("market_implied","book_imbalance")
                  and n not in paper.MODELS and n not in paper.MODEL_ACCOUNTS]
-        self.assertEqual(len(bounded),18)
+        self.assertEqual(len(bounded),20)
         for name in bounded:
             p=paper.fair_probability(name,obs,{})
             if p is not None:

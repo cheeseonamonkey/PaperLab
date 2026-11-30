@@ -57,6 +57,8 @@ BASE_POLICIES = {
     "flat_tie_bias": "limit",
     "deep_discount": "limit",
     "alt_divergence": "limit",
+    "all_asset_consensus": "limit",
+    "cross_horizon_carry": "limit",
     "sp500_context": "limit",
 }
 ROSTER = ROOT/"strategies/roster.json"
@@ -227,6 +229,20 @@ def fair_probability(strategy,obs,models):
         mean=sum(known)/len(known)
         if abs(mean)<0.0008: return None
         shift=40*(1 if mean>0 else -1)
+    elif strategy=="all_asset_consensus":
+        returns=[f.get(a+"_r5") for a in ("btc","eth","sol","xrp")]
+        known=[x for x in returns if x is not None]
+        if len(known)<3 or sum(abs(x) for x in known)/len(known)<.0004:
+            return None
+        mean=sum(known)/len(known)
+        if abs(mean)<.0003:
+            return None
+        shift=45*(1 if mean>0 else -1)*min(1.0,abs(mean)/.05)
+    elif strategy=="cross_horizon_carry":
+        r5,r15=f.get("btc_r5"),f.get("btc_r15")
+        if r5 is None or r15 is None or r5*r15<=0 or abs(r15)<.0005:
+            return None
+        shift=4*(1 if r15>0 else -1)*min(1.0,abs(r15)/.002)
     elif strategy=="sp500_context":
         sp=f.get("sp500_r1")
         if sp is None: return None
