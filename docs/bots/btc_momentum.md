@@ -4,25 +4,25 @@ Paper account · simulated orders
 
 | Metric | Value |
 |---|---:|
-| Cash | $113.42 |
+| Cash | $111.60 |
 | Reserved | $0.00 |
-| Realized P&L | $+13.42 |
-| Settled wins / losses | 11 / 6 |
+| Realized P&L | $+11.60 |
+| Settled wins / losses | 11 / 8 |
 | Open positions | 0 |
 | Pending orders | 0 |
-| Orders filled / placed | 25 / 28 |
-| Recorded exit fees | $0.8096 |
-| Calibration markets | 51 |
-| Calibration logit offset | -0.1210 |
-| Brier (markets) | 0.1314 (53) |
-| ΔBrier vs market | +0.0051 |
+| Orders filled / placed | 29 / 36 |
+| Recorded exit fees | $1.3147 |
+| Calibration markets | 56 |
+| Calibration logit offset | -0.0354 |
+| Brier (markets) | 0.1382 (58) |
+| ΔBrier vs market | +0.0035 |
 
 [Order ledger](../../data/ledgers/btc_momentum-orders.csv) · [Trade ledger](../../data/ledgers/btc_momentum-trades.csv) · [Overview](../../REPORT.md)
 
 ```mermaid
 pie title Settled simulated trades
     "Wins" : 11
-    "Losses" : 6
+    "Losses" : 8
 ```
 
 ## Results by market horizon
@@ -30,7 +30,7 @@ pie title Settled simulated trades
 | Horizon | Closed trades | Realized P&L |
 |---|---:|---:|
 | 15m | 7 | $+6.79 |
-| 1h | 10 | $+6.62 |
+| 1h | 12 | $+4.80 |
 
 ## Research
 
