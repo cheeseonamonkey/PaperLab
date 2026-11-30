@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import datetime, timezone
 
 API = "https://gateway.polymarket.us"
 
@@ -124,6 +125,29 @@ def api_asset_id(asset: str) -> str:
     """asset-prices API id for a registered asset (e.g. "crypto:btc")."""
     series = SERIES[asset]
     return series.api_asset_id
+
+
+def parse_slug(slug: str):
+    """(asset, horizon, start_ts) for a registry slug; unknown shape raises UnknownSeries."""
+    series = series_for_slug(slug)  # validates slug prefix
+    stamp = slug[-16:]
+    try:
+        start = int(datetime.strptime(stamp, "%Y-%m-%d-%H%Mz").replace(tzinfo=timezone.utc).timestamp())
+    except ValueError:
+        raise UnknownSeries("Unparseable registry slug stamp: " + slug) from None
+    mid = slug[len(series.prefix):-16].rstrip("-")
+    tokens = mid.split("-")
+    if len(tokens) != 3 or tokens[0] != series.asset or tokens[1] != "updown":
+        raise UnknownSeries("Slug does not match registry shape: " + slug)
+    horizon = tokens[2]
+    if horizon not in HORIZON_SECONDS:
+        raise UnknownSeries("Slug carries unsupported horizon: " + slug)
+    return series.asset, horizon, start
+
+
+def horizon_of(slug: str) -> str:
+    """Horizon token ("5m" | "15m" | "1h") for a registry slug."""
+    return parse_slug(slug)[1]
 
 
 def series_for_slug(slug: str) -> Series:

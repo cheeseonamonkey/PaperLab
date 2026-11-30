@@ -4,6 +4,8 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+import families
+
 ROOT = Path(__file__).resolve().parent
 LEDGERS = ROOT / "data" / "ledgers"
 PAGES = ROOT / "docs" / "bots"
@@ -60,8 +62,10 @@ def export(state):
         page += ["## Results by market horizon", "",
                  "| Horizon | Closed trades | Realized P&L |",
                  "|---|---:|---:|"]
-        for horizon in ("15m", "1h"):
-            group = [t for t in settled if "-" + horizon + "-" in t.get("slug", "")]
+        horizons = sorted({families.horizon_of(t.get("slug", "")) for t in settled},
+                          key=lambda h: families.HORIZON_ORDER.index(h))
+        for horizon in horizons:
+            group = [t for t in settled if families.horizon_of(t.get("slug", "")) == horizon]
             page.append("| %s | %d | $%+.2f |" %
                         (horizon, len(group), sum(t.get("pnl", 0) for t in group)))
         page += ["", "## Research", "",

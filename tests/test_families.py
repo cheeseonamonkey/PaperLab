@@ -106,6 +106,32 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaises(UnknownSeries):
             families.slug_for_window("gold", "5m", start)
 
+    def test_parse_slug_roundtrip_all_families(self):
+        from datetime import datetime, timezone
+        import families as F
+        start = int(datetime(2026, 11, 28, 20, 0, tzinfo=timezone.utc).timestamp())
+        for asset, hz in (("btc","15m"),("eth","5m"),("sol","1h"),("xrp","15m"),
+                           ("gold","1h"),("silver","15m"),("wti","1h"),("natgas","15m")):
+            slug = F.slug_for_window(asset, hz, start)
+            self.assertEqual(F.parse_slug(slug), (asset, hz, start))
+            self.assertEqual(F.horizon_of(slug), hz)
+
+    def test_parse_slug_rejects_unknown_shapes(self):
+        from families import UnknownSeries
+        import families as F
+        with self.assertRaises(UnknownSeries):
+            F.parse_slug("zzz-btc-updown-15m-2026-11-28-2000z")
+        with self.assertRaises(UnknownSeries):
+            F.parse_slug("cpc-btc-updown-15m-not-a-stampz")
+        with self.assertRaises(UnknownSeries):
+            F.parse_slug("cpc-eth-updown-15m-2026-11-28-2000z")
+
+    def test_horizon_of_rejects_unknown_series(self):
+        from families import UnknownSeries
+        import families as F
+        with self.assertRaises(UnknownSeries):
+            F.horizon_of("zzz-btc-updown-15m-2026-11-28-2000z")
+
 
 class ValidateTermsTests(unittest.TestCase):
     def test_verified_btc_15m_terms_pass(self):

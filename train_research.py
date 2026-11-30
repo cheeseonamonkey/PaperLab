@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import backfill
+import families
 from backfill import write_json
 from feeds import value
 
@@ -30,6 +31,10 @@ def features(probability, horizon, returns):
     forward prediction, so the two can never drift apart."""
     p = min(.999, max(.001, probability))
     vals = [returns.get(asset) for asset in ASSETS]
+    # Horizon encoding: one feature, saturated 0/1 (15m and 5m share 0).
+    # Changing it to a true 3-way encoding is a feature-contract change and
+    # requires a model/transform bump (MODES.md). Non-BTC series keep 15m
+    # semantics until then.
     return [math.log(p / (1-p)), float(horizon == "1h")] + [
         0.0 if v is None else max(-.1, min(.1, v)) for v in vals
     ] + [float(v is None) for v in vals] + [
@@ -90,8 +95,8 @@ def candle_returns(candles, timestamp):
 
 
 def market_window(name):
-    start = int(datetime.strptime(name[-16:], "%Y-%m-%d-%H%Mz").replace(tzinfo=timezone.utc).timestamp())
-    return start, start + (3600 if "-1h-" in name else 900)
+    _, horizon, start = families.parse_slug(name)
+    return start, start + families.HORIZON_SECONDS[horizon]
 
 
 def chronological_split(rows):
@@ -140,7 +145,7 @@ def examples():
                 context = obs.get("features", {})
                 available_at = obs.get("feature_available_at", {})
                 returns = feature_values(context, available_at, at)
-                horizon = "1h" if "-1h-" in name else "15m"
+                horizon = families.horizon_of(name)
                 if source != "bootstrap" or (name, at) not in rows:
                     rows[(name, at)] = (at, name, features(p, horizon, returns), int(outcome == "Up"), source)
     rows.update(archive_examples(rows))
@@ -187,7 +192,7 @@ def archive_examples(existing):
                     continue
                 returns = feature_values(obs.get("features", {}),
                                          obs.get("feature_available_at", {}), at)
-                horizon = "1h" if "-1h-" in slug else "15m"
+                horizon = families.horizon_of(slug)
                 rows[(slug, at)] = (at, slug, features(float(obs["display_up"]), horizon, returns),
                                     int(labels[slug] == "Up"), "archive")
     return rows
@@ -385,7 +390,7 @@ def predict(observation, model):
     context = observation.get("features", {})
     available_at = observation.get("feature_available_at", {})
     returns = feature_values(context, available_at, at)
-    raw = features(probability, "1h" if "-1h-" in observation.get("slug", "") else "15m", returns)
+    raw = features(probability, families.horizon_of(observation.get("slug", "")), returns)
     transformed = transform(raw, model.get("transform", "linear"))
     if len(transformed) != len(model.get("mean", [])) or len(transformed) != len(model.get("scale", [])):
         return None
@@ -443,9 +448,11 @@ def apply_fork(rows, experiments):
 
 def grouped_scores(rows, model):
     groups = {}
-    for horizon in ("15m", "1h"):
+    horizons = sorted({families.horizon_of(r[1]) for r in rows},
+                      key=lambda h: families.HORIZON_ORDER.index(h))
+    for horizon in horizons:
         for source in ("bootstrap", "live", "historical_price_proxy", "archive"):
-            subset = [r for r in rows if ("-1h-" in r[1]) == (horizon == "1h") and r[4] == source]
+            subset = [r for r in rows if families.horizon_of(r[1]) == horizon and r[4] == source]
             if subset:
                 groups[horizon + ":" + source] = score(subset, model)
     return groups
