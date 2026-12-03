@@ -12,9 +12,9 @@ Paper account · simulated orders
 | Pending orders | 0 |
 | Orders filled / placed | 0 / 0 |
 | Recorded exit fees | $0.0000 |
-| Calibration markets | 5 |
-| Calibration logit offset | -0.0478 |
-| Brier (markets) | 0.1459 (63) |
+| Calibration markets | 9 |
+| Calibration logit offset | -0.0408 |
+| Brier (markets) | 0.1433 (67) |
 | ΔBrier vs market | +0.0000 |
 
 [Order ledger](../../data/ledgers/market_implied-orders.csv) · [Trade ledger](../../data/ledgers/market_implied-trades.csv) · [Overview](../../REPORT.md)

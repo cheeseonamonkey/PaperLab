@@ -1,1 +1,8 @@
 slug,side,type,status,placed_at,filled_at,cancelled_at,settled_at,price,shares,cost,reserved,edge,won,payout,pnl,trade_placed_at,exit_price,close_reason,fee
+cpc-btc-updown-15m-2026-12-03-2015z,Up,historical_price_proxy,settled,1796328960,1796329020,,1796331670,0.285,22.6252,6.76860828,,0.258058,False,0.0,-6.76860828,,,,0.32042628
+cpc-btc-updown-15m-2026-12-03-2015z,Up,historical_price_proxy,settled,1796329020,1796329080,,1796331670,0.195,20.5966,4.24104101,,0.172735,False,0.0,-4.24104101,,,,0.22470401
+cpc-btc-updown-15m-2026-12-03-2015z,Up,historical_price_proxy,settled,1796329080,1796329140,,1796331670,0.175,23.0739,4.26945745,,0.150914,False,0.0,-4.26945745,,,,0.23152495
+cpc-btc-updown-15m-2026-12-03-2015z,Up,historical_price_proxy,settled,1796329140,1796329200,,1796331670,0.145,17.3715,2.6685449,,0.104783,False,0.0,-2.6685449,,,,0.1496774
+cpc-btc-updown-15m-2026-12-03-2015z,Up,historical_price_proxy,settled,1796329200,1796329260,,1796331670,0.055,16.92,0.99171948,,0.087997,False,0.0,-0.99171948,,,,0.06111948
+cpc-btc-updown-15m-2026-12-03-2045z,Down,historical_price_proxy,open,1796330700,1796330760,,,0.415,6.0479,2.61192389,,0.059924,,,,,,,0.10204539
+cpc-btc-updown-15m-2026-12-03-2045z,Down,historical_price_proxy,open,1796330820,1796330880,,,0.255,5.893,1.58052183,,0.057837,,,,,,,0.07780683

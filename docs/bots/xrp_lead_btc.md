@@ -10,12 +10,12 @@ Paper account · simulated orders
 | Settled wins / losses | 0 / 0 |
 | Open positions | 0 |
 | Pending orders | 0 |
-| Orders filled / placed | 0 / 0 |
+| Orders filled / placed | 0 / 2 |
 | Recorded exit fees | $0.0000 |
-| Calibration markets | 5 |
-| Calibration logit offset | -0.0482 |
-| Brier (markets) | 0.1975 (5) |
-| ΔBrier vs market | -0.0032 |
+| Calibration markets | 9 |
+| Calibration logit offset | -0.0410 |
+| Brier (markets) | 0.1572 (9) |
+| ΔBrier vs market | -0.0034 |
 
 [Order ledger](../../data/ledgers/xrp_lead_btc-orders.csv) · [Trade ledger](../../data/ledgers/xrp_lead_btc-trades.csv) · [Overview](../../REPORT.md)
 

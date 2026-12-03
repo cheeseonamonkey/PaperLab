@@ -4,33 +4,33 @@ Paper account · simulated orders
 
 | Metric | Value |
 |---|---:|
-| Cash | $78.56 |
+| Cash | $60.21 |
 | Reserved | $0.00 |
-| Realized P&L | $-21.44 |
-| Settled wins / losses | 4 / 11 |
-| Open positions | 0 |
+| Realized P&L | $-25.51 |
+| Settled wins / losses | 5 / 18 |
+| Open positions | 2 |
 | Pending orders | 0 |
-| Orders filled / placed | 28 / 52 |
-| Recorded exit fees | $3.6385 |
-| Calibration markets | 5 |
-| Calibration logit offset | -0.0346 |
-| Brier (markets) | 0.2617 (5) |
-| ΔBrier vs market | -0.0675 |
+| Orders filled / placed | 45 / 74 |
+| Recorded exit fees | $7.0084 |
+| Calibration markets | 9 |
+| Calibration logit offset | -0.0191 |
+| Brier (markets) | 0.2039 (9) |
+| ΔBrier vs market | -0.0501 |
 
 [Order ledger](../../data/ledgers/strike_snap-orders.csv) · [Trade ledger](../../data/ledgers/strike_snap-trades.csv) · [Overview](../../REPORT.md)
 
 ```mermaid
 pie title Settled simulated trades
-    "Wins" : 4
-    "Losses" : 11
+    "Wins" : 5
+    "Losses" : 18
 ```
 
 ## Results by market horizon
 
 | Horizon | Closed trades | Realized P&L |
 |---|---:|---:|
-| 15m | 7 | $-14.72 |
-| 1h | 8 | $-6.72 |
+| 15m | 12 | $-15.31 |
+| 1h | 11 | $-10.19 |
 
 ## Research
 

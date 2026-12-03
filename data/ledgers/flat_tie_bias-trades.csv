@@ -1,1 +1,2 @@
 slug,side,type,status,placed_at,filled_at,cancelled_at,settled_at,price,shares,cost,reserved,edge,won,payout,pnl,trade_placed_at,exit_price,close_reason,fee
+cpc-btc-updown-15m-2026-12-03-2030z,Up,historical_price_proxy,settled,1796330340,1796330400,,1796331670,0.055,8.3648,0.49027985,,0.045897,False,0.0,-0.49027985,,,,0.03021585
