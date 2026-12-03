@@ -1,1 +1,3 @@
 slug,side,type,status,placed_at,filled_at,cancelled_at,settled_at,price,shares,cost,reserved,edge,won,payout,pnl,trade_placed_at,exit_price,close_reason,fee
+cpc-btc-updown-15m-2026-12-03-1900z,Up,historical_buy,filled,1796325000,1796325060,,,0.265,22.5751,6.28799752,6.28799752,0.181463,,,,,,,0.08154719
+cpc-btc-updown-15m-2026-12-03-1915z,Up,historical_buy,expired,1796326020,,1796326200,,0.335,19.7146,6.90962944,6.90962944,0.179517,,,,,,,

@@ -12,10 +12,10 @@ Paper account · simulated orders
 | Pending orders | 0 |
 | Orders filled / placed | 0 / 0 |
 | Recorded exit fees | $0.0000 |
-| Calibration markets | 0 |
-| Calibration logit offset | +0.0000 |
-| Brier (markets) | — (0) |
-| ΔBrier vs market | — |
+| Calibration markets | 3 |
+| Calibration logit offset | -0.0750 |
+| Brier (markets) | 0.4901 (3) |
+| ΔBrier vs market | -0.2840 |
 
 [Order ledger](../../data/ledgers/alt_divergence-orders.csv) · [Trade ledger](../../data/ledgers/alt_divergence-trades.csv) · [Overview](../../REPORT.md)
 
@@ -23,8 +23,6 @@ Paper account · simulated orders
 
 | Horizon | Closed trades | Realized P&L |
 |---|---:|---:|
-| 15m | 0 | $+0.00 |
-| 1h | 0 | $+0.00 |
 
 ## Research
 

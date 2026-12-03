@@ -12,10 +12,10 @@ Paper account · simulated orders
 | Pending orders | 0 |
 | Orders filled / placed | 0 / 0 |
 | Recorded exit fees | $0.0000 |
-| Calibration markets | 0 |
-| Calibration logit offset | +0.0000 |
-| Brier (markets) | — (0) |
-| ΔBrier vs market | — |
+| Calibration markets | 1 |
+| Calibration logit offset | -0.0145 |
+| Brier (markets) | 0.0841 (1) |
+| ΔBrier vs market | -0.0312 |
 
 [Order ledger](../../data/ledgers/flat_tie_bias-orders.csv) · [Trade ledger](../../data/ledgers/flat_tie_bias-trades.csv) · [Overview](../../REPORT.md)
 
@@ -23,8 +23,6 @@ Paper account · simulated orders
 
 | Horizon | Closed trades | Realized P&L |
 |---|---:|---:|
-| 15m | 0 | $+0.00 |
-| 1h | 0 | $+0.00 |
 
 ## Research
 

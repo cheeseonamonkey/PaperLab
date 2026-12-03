@@ -30,7 +30,6 @@ pie title Settled simulated trades
 | Horizon | Closed trades | Realized P&L |
 |---|---:|---:|
 | 15m | 1 | $-5.00 |
-| 1h | 0 | $+0.00 |
 
 ## Research
 
