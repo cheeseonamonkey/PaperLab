@@ -155,7 +155,13 @@ def observations(hour, reference):
         strike = value(terms.get("priceToBeat"))
         if strike is None or strike <= 0:
             continue
-        start, end = contract["start"], contract["ends"]
+        start = contract.get("start")
+        end = contract.get("ends")
+        if start is None or end is None:
+            try:
+                start, end = families.terms_window(terms)
+            except (KeyError, TypeError, ValueError):
+                continue
         for row in contract["display_history"]["history"]:
             at, price = int(row["timestamp"]), value(row.get("longPrice"))
             if not start <= at < end or price is None or not .01 < price < .99:
