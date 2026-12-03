@@ -206,7 +206,7 @@
       "transform": "linear",
       "validation": {
         "brier": 0.15550442469985182,
-        "log_loss": 0.4596824122193624,
+        "log_loss": 0.4596824122193625,
         "market_brier": 0.15381707797493477,
         "market_log_loss": 0.45740424392382417,
         "markets": 9,
@@ -784,7 +784,7 @@
   },
   "status": "trained",
   "training_markets": 3555,
-  "updated_at": "2026-12-03T21:01:53.969964+00:00",
+  "updated_at": "2026-12-03T21:19:43.850156+00:00",
   "validation": {
     "brier": 0.15638382574373572,
     "log_loss": 0.4620170328328032,
