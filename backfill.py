@@ -96,7 +96,8 @@ def exogenous(start, end):
                 rows = json.load(response)
             if not isinstance(rows, list):
                 raise ValueError("Invalid exogenous candle response for " + asset)
-            candles[asset] = sorted((row for row in rows if len(row) >= 6 and start <= int(row[0]) < end),
+            candles[asset] = sorted((row for row in rows if len(row) >= 6
+                                     and start - 130 * 60 <= int(row[0]) < end),
                                     key=lambda row: row[0])
         except (OSError, ValueError, KeyError) as error:
             print("Optional", asset, "history unavailable:", error, flush=True)
@@ -121,7 +122,7 @@ def collect_hour(start, end, require_settlement=True, assets=ENABLED_ASSETS, hor
                 markets.append(market(t, horizon, period, require_settlement=require_settlement, asset=asset))
     item = {"venue": "polymarket_us", "start": start, "end": end,
             "kind": "historical_display_not_order_book", "markets": markets,
-            "exogenous_coinbase_1m": exogenous(start - 20 * 60, end)}
+            "exogenous_coinbase_1m": exogenous(start - 130 * 60, end)}
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     with tmp.open("wb") as raw:
