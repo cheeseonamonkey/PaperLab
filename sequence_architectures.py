@@ -417,16 +417,6 @@ class SeTcn(nn.Module):
 _GROUP_SLICES = ((0, 10), (12, 17), (10, 12), (17, 24))
 
 
-def _group_tokens(x, width):
-    """One token per channel group: ref / display / time / flags."""
-    tokens = []
-    for lo, hi in _GROUP_SLICES:
-        feats = x[:, :, lo:hi]
-        summary = torch.cat([feats[:, -1], feats.mean(dim=1)], dim=-1)
-        tokens.append(nn.functional.linear(summary, next(iter([1]))))  # placeholder
-    return tokens
-
-
 class AssetGNN(nn.Module):
     """Message passing over channel groups (idea 17; ST-GNN-inspired)."""
 

@@ -129,10 +129,11 @@ def evaluate(pred, y, display, h, slug_arr, idx):
 def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
               lr, weight_decay, residual_penalty, device, target_params, steps):
     torch.manual_seed(42 + SCREEN_KINDS.index(kind))
-    if kind in KINDS or kind in EXTRA:
-        model, audit = match_budget_40(kind, target_params, context_dim=12)
-    else:
-        model, audit = arch.match_budget_new(kind, target_params, steps=steps)
+    if kind == "gbdt_flat":
+        raise ValueError("gbdt_flat is trained by the non-torch pilot, not here")
+    # All 61 torch kinds route through the step-aware builder so position
+    # and mixer parameters match the actual sequence length (60, not 120).
+    model, audit = arch.match_budget_any(kind, target_params, steps=steps)
     model = MarketResidual(model, residual_penalty).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     train_idx = fold["train_indices"]
