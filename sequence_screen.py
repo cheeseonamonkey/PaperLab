@@ -146,7 +146,9 @@ def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
         "display": torch.from_numpy(display).to(device),
         "h": torch.from_numpy(h.astype(np.int64)).to(device),
     }
-    w_t = torch.from_numpy(weights).to(device)
+    full_weights = np.zeros(len(y), dtype=np.float32)
+    full_weights[train_idx] = weights
+    w_t = torch.from_numpy(full_weights).to(device)
     train_tensor = torch.tensor(train_idx, dtype=torch.long, device=device)
     history = []
     best = (float("inf"), None)
