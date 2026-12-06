@@ -143,7 +143,7 @@ def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
         "x": torch.from_numpy(x).to(device),
         "c": torch.from_numpy(c).to(device),
         "y": torch.from_numpy(y).to(device),
-        "display": torch.from_numpy(display).to(device),
+        "h": torch.from_numpy(h.astype(np.int64)).to(device),
     }
     w_t = torch.from_numpy(weights).to(device)
     train_tensor = torch.tensor(train_idx, dtype=torch.long, device=device)
@@ -159,8 +159,9 @@ def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
             xb = tensors["x"][batch]
             cb = tensors["c"][batch]
             pb = tensors["display"][batch]
+            hb = tensors["h"][batch]
             yb = tensors["y"][batch]
-            logits, delta = model(xb, cb, pb)
+            logits, delta = model(xb, cb, pb, hb)
             loss = (F.binary_cross_entropy_with_logits(logits, yb, reduction="none")
                     + residual_penalty * delta.square())
             loss = (loss * w_t[batch]).mean()
@@ -174,7 +175,7 @@ def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
         preds = []
         for start in range(0, len(val_idx), 2048):
             chunk = torch.tensor(val_idx[start:start + 2048], dtype=torch.long, device=device)
-            logits, _ = model(tensors["x"][chunk], tensors["c"][chunk], tensors["display"][chunk])
+            logits, _ = model(tensors["x"][chunk], tensors["c"][chunk], tensors["display"][chunk], tensors["h"][chunk])
             preds.append(torch.sigmoid(logits).cpu().numpy())
         val_pred = np.concatenate(preds)
     full = np.zeros(len(y), dtype=np.float64)
@@ -191,8 +192,9 @@ class MarketResidual(nn.Module):
         self.core = core
         self.penalty = penalty
 
-    def forward(self, x, c, display):
-        logits = self.core(x, c)["binary_logits"][:, 0]
+    def forward(self, x, c, display, h):
+        logits_all = self.core(x, c)["binary_logits"]
+        logits = logits_all.gather(1, h.long()[:, None]).squeeze(1)
         base = torch.logit(display.clamp(1e-4, 1 - 1e-4))
         return base + 0.45 * logits, logits
 
