@@ -248,7 +248,7 @@ class PatchTSTCI(nn.Module):
 
 
 class TimesNetPeriod(nn.Module):
-    """FFT-informed period folding + 2D conv (idea 10; simplified TimesNet)."""
+    """Fixed-period folding + 2D conv (idea 10; inspired by TimesNet)."""
 
     def __init__(self, width, steps):
         super().__init__()
@@ -313,7 +313,7 @@ class SelectiveSSM(nn.Module):
 
 
 class RWKVLinear(nn.Module):
-    """Linear-attention channel mix (idea 13; simplified RWKV)."""
+    """Normalized linear-attention channel mix, inspired by RWKV."""
 
     def __init__(self, width, steps):
         super().__init__()
@@ -327,13 +327,11 @@ class RWKVLinear(nn.Module):
     def forward(self, x):
         k = F.softplus(self.key(x))
         v = self.value(x)
-        num = k.unsqueeze(-1) * v.unsqueeze(-2)          # [B, T, width, width]
-        den = k.unsqueeze(-1)                            # [B, T, width, 1]
-        cum_num = num.cumsum(dim=1)
-        cum_den = den.cumsum(dim=1).clamp(min=1e-6)
-        attn = (cum_num / cum_den)[:, -1]                # [B, width, width]
+        num = torch.einsum("btw,btv->bwv", k, v)
+        den = k.sum(dim=1).clamp(min=1e-6)
         r = torch.sigmoid(self.receptance(x[:, -1]))
-        return self.norm(self.out(r * (attn @ x[:, -1].unsqueeze(-1)).squeeze(-1) + x[:, -1]))
+        attn = torch.bmm((r / den).unsqueeze(1), num).squeeze(1)
+        return self.norm(self.out(attn + v[:, -1]))
 
 
 class OdeRNN(nn.Module):
@@ -423,7 +421,7 @@ class AssetGNN(nn.Module):
     def __init__(self, width, steps):
         super().__init__()
         self.embeds = nn.ModuleList([
-            nn.Sequential(nn.Linear(hi - lo, width), nn.GELU())
+            nn.Sequential(nn.Linear(2 * (hi - lo), width), nn.GELU())
             for lo, hi in _GROUP_SLICES])
         self.scores = nn.Parameter(torch.randn(4, 4) * 0.1)
         self.update = nn.ModuleList([nn.GRUCell(width, width) for _ in range(4)])
@@ -478,7 +476,7 @@ class FamilyMoE(nn.Module):
         super().__init__()
         self.input = nn.Linear(24, width)
         self.conv = nn.Conv1d(width, width, 5, padding=4)
-        self.gate = nn.Linear(width * 2 + 3, 4)
+        self.gate = nn.Linear(width + 24 + 3, 4)
         self.experts = nn.ModuleList([nn.Sequential(nn.Linear(width, width), nn.GELU(),
                                                     nn.Linear(width, width))
                                       for _ in range(4)])
@@ -521,26 +519,26 @@ class RocketRidge(nn.Module):
     """Frozen random convolutional kernels + learned readout (idea 21;
     ROCKET-inspired; kernels stay fixed so only the readout trains)."""
 
-    def __init__(self, width, steps, kernels=64, channels=14):
+    def __init__(self, width, steps, kernels=64):
         super().__init__()
         gen = torch.Generator().manual_seed(20261204)
         self.kernels = kernels
         weights, biases, lengths = [], [], []
         for _ in range(kernels):
             length = int(torch.randint(5, 12, (1,), generator=gen))
-            weights.append(torch.randn(channels, length, generator=gen) / math.sqrt(length))
+            weights.append(torch.randn(19, length, generator=gen) / math.sqrt(length))
             biases.append(torch.randn((), generator=gen))
             lengths.append(length)
         max_len = max(lengths)
         padded = [F.pad(w, (0, max_len - w.shape[1])) for w in weights]
         self.register_buffer("kernel", torch.stack(padded))
         self.register_buffer("bias", torch.stack(biases))
-        self.readout = nn.Linear(kernels * 2 * 2, width)   # 14 groups x (max, ppv)
+        self.readout = nn.Linear(kernels * 2, width)   # max and positive proportion
         self.norm = nn.LayerNorm(width)
 
     def forward(self, x):
         ref = torch.cat([x[:, :, :10], x[:, :, 12:17], x[:, :, 17:20],
-                         x[:, :, 23:24]], dim=2)             # [B, T, 14]
+                         x[:, :, 23:24]], dim=2)             # [B, T, 19]
         z = F.conv1d(ref.transpose(1, 2), self.kernel, bias=self.bias,
                      padding=self.kernel.shape[-1] // 2)
         z = z[:, :, :ref.shape[1]]
@@ -600,7 +598,7 @@ def make_steps_model(kind: str, width: int, steps: int = 60,
     if kind in EXTRA:
         model = USMarketModel("gru", width, features=24, steps=steps, context=context_dim)
         from legacy_us.models_experimental import ExperimentalEncoder
-        model.encoder = ExperimentalEncoder(kind, width)
+        model.encoder = ExperimentalEncoder(kind, width, features=24, steps=steps)
         model.kind = kind
         return model
     if kind in NEW_KINDS:
@@ -616,7 +614,7 @@ def match_budget_any(kind: str, target: int = 200_000, steps: int = 60,
         mid = (lo + hi) // 2
         width = mid * 4
         size = parameters(make_steps_model(kind, width, steps, context_dim))
-        if best is None or abs(size - target) < abs(best[1]):
+        if best is None or abs(size - target) < abs(best[1] - target):
             best = width, size
         if size < target:
             lo = mid + 1
@@ -625,7 +623,7 @@ def match_budget_any(kind: str, target: int = 200_000, steps: int = 60,
     assert best is not None
     for width in (max(4, best[0] - 4), best[0] + 4):
         size = parameters(make_steps_model(kind, width, steps, context_dim))
-        if abs(size - target) < abs(best[1]):
+        if abs(size - target) < abs(best[1] - target):
             best = width, size
     width, size = best
     model = make_steps_model(kind, width, steps, context_dim)

@@ -66,6 +66,8 @@ TARGET_PARAMS = 200_000
 def load_dataset(steps, data_dir=None):
     root = Path(data_dir) if data_dir else DATA_OUT
     manifest = json.loads((root / "manifest.json").read_text())
+    if manifest["steps"] != steps:
+        raise ValueError("dataset steps %s do not match requested steps %s" % (manifest["steps"], steps))
     xs, cs, ys, hs, ds = [], [], [], [], []
     slugs, times, dates = [], [], []
     for name in manifest["shards"]:
@@ -101,7 +103,7 @@ def standardize(x, c, train_idx):
 
 
 def market_weights(slugs, idx):
-    unique, inverse, counts = np.unique(slugs[idx], return_inverse=True, return_counts=True)
+    _, inverse, counts = np.unique(slugs[idx], return_inverse=True, return_counts=True)
     weights = 1.0 / counts[inverse]
     return weights / weights.mean()
 
@@ -110,19 +112,20 @@ def evaluate(pred, y, display, h, slug_arr, idx):
     p = np.clip(pred[idx], 1e-6, 1 - 1e-6)
     m = np.clip(display[idx], 1e-6, 1 - 1e-6)
     target = y[idx]
-    def brier(a):
-        return float(np.mean((a - target) ** 2))
-    def logloss(a):
-        return float(np.mean(-(target * np.log(a) + (1 - target) * np.log(1 - a))))
-    result = {"rows": int(len(idx)), "brier": brier(p), "market_brier": brier(m),
-              "log_loss": logloss(p), "market_log_loss": logloss(m)}
+    def scores(a, truth, weights):
+        return (float(np.average((a - truth) ** 2, weights=weights)),
+                float(np.average(-(truth * np.log(a) + (1 - truth) * np.log(1 - a)),
+                                 weights=weights)))
+    def metrics(mask):
+        weights = market_weights(slug_arr, np.asarray(idx)[mask])
+        model_brier, model_log_loss = scores(p[mask], target[mask], weights)
+        market_brier, market_log_loss = scores(m[mask], target[mask], weights)
+        return {"rows": int(mask.sum()), "brier": model_brier, "market_brier": market_brier,
+                "log_loss": model_log_loss, "market_log_loss": market_log_loss}
+    result = metrics(np.ones(len(idx), dtype=bool))
     for label, mask in (("15m", h[idx] == 0), ("1h", h[idx] == 1)):
         if mask.any():
-            result[label] = {
-                "rows": int(mask.sum()), "brier": brier(p[mask]),
-                "market_brier": brier(m[mask]),
-                "log_loss": logloss(p[mask]), "market_log_loss": logloss(m[mask]),
-            }
+            result[label] = metrics(mask)
     return result
 
 
@@ -134,7 +137,7 @@ def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
     # All 61 torch kinds route through the step-aware builder so position
     # and mixer parameters match the actual sequence length (60, not 120).
     model, audit = arch.match_budget_any(kind, target_params, steps=steps)
-    model = MarketResidual(model, residual_penalty).to(device)
+    model = MarketResidual(model).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     train_idx = fold["train_indices"]
     val_idx = fold["validation_indices"]
@@ -151,7 +154,8 @@ def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
     w_t = torch.from_numpy(full_weights).to(device)
     train_tensor = torch.tensor(train_idx, dtype=torch.long, device=device)
     history = []
-    best = (float("inf"), None)
+    if not len(train_idx) or not len(val_idx):
+        raise ValueError("training and validation folds must be nonempty")
     for epoch in range(epochs):
         model.train()
         perm = train_tensor[torch.randperm(len(train_tensor), device=device)]
@@ -189,17 +193,17 @@ def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
     return metrics, history
 
 
-class MarketResidual(nn.Module):
-    def __init__(self, core, penalty):
-        super().__init__()
-        self.core = core
-        self.penalty = penalty
+if TORCH:
+    class MarketResidual(nn.Module):
+        def __init__(self, core):
+            super().__init__()
+            self.core = core
 
-    def forward(self, x, c, display, h):
-        logits_all = self.core(x, c)["binary_logits"]
-        logits = logits_all.gather(1, h.long()[:, None]).squeeze(1)
-        base = torch.logit(display.clamp(1e-4, 1 - 1e-4))
-        return base + 0.45 * logits, logits
+        def forward(self, x, c, display, h):
+            logits_all = self.core(x, c)["binary_logits"]
+            logits = logits_all.gather(1, h.long()[:, None]).squeeze(1)
+            base = torch.logit(display.clamp(1e-4, 1 - 1e-4))
+            return base + 0.45 * logits, logits
 
 
 def run(args):
@@ -208,25 +212,26 @@ def run(args):
     device = torch.device(args.device)
     torch.set_num_threads(args.threads)
     x, c, y, h, display, slugs, times, dates, manifest = load_dataset(args.steps, args.data)
-    results_path = RESULTS / ("screen_steps%d.json" % args.steps)
+    results_path = RESULTS / ("screen_steps%d_market_weighted.json" % args.steps)
     results_path.parent.mkdir(parents=True, exist_ok=True)
     results = json.loads(results_path.read_text()) if results_path.exists() else {}
-    for fold in manifest["fold_indices"]:
-        fold_id = manifest["fold_indices"].index(fold)
+    for fold_id, fold in enumerate(manifest["fold_indices"][:args.folds]):
         label = "fold%d" % fold_id
+        x_fold, c_fold, _ = standardize(x, c, fold["train_indices"])
         for kind in SCREEN_KINDS:
+            if kind == "gbdt_flat":
+                continue
             key = "%s:%s" % (label, kind)
             if key in results:
                 continue
             started = time.time()
             try:
-                metrics, history = train_one(kind, x, c, y, display, h, slugs,
+                metrics, history = train_one(kind, x_fold, c_fold, y, display, h, slugs,
                                              fold, args.epochs, args.batch_size,
                                              args.lr, args.weight_decay,
                                              args.residual_penalty, device,
                                              args.params, args.steps)
             except Exception as error:
-                results[key] = {"error": repr(error)[:300], "fold": label, "kind": kind}
                 print("FAIL", key, repr(error)[:120], flush=True)
                 continue
             metrics.update({"fold": label, "kind": kind,

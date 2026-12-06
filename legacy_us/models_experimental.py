@@ -150,7 +150,8 @@ class ExperimentalEncoder(nn.Module):
             pools = [x[:, -n:].mean(1) for n in (1, 2, 4, 8, 16, 32)]
             flat = torch.cat(pools + [pools[i] - pools[i + 1] for i in range(4)], dim=-1)
         elif k == "lag_gated_mlp":
-            flat = torch.cat((x[:, -1], x[:, -4], x[:, -16], x[:, -64], x.mean(1)), dim=-1)
+            flat = torch.cat(tuple(x[:, -min(lag, x.shape[1])] for lag in (1, 4, 16, 64))
+                             + (x.mean(1),), dim=-1)
         elif k == "crossnet":
             flat = torch.cat((x[:, -1], x[:, -16:].mean(1), x.mean(1)), dim=-1)
         elif k == "spectral_gate":

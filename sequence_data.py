@@ -7,7 +7,7 @@ archive train_sweep.build):
 
   x[t, 0:8]  reference features (ret1, ret5, ret15, ret60, vol15, vol60,
              candle range, tick rate)
-  x[t, 9]    log-close delta vs window start (x1000)
+  x[t, 9]    log-close delta vs market start (x1000)
   x[t, 12:17] display channels (up, down, up-delta, up+down-1, has-quote)
   x[t, 17]   has-reference flag
   x[t, 10, 11, 18] active-window time_left / elapsed / active flag
@@ -16,7 +16,7 @@ archive train_sweep.build):
   x[t, 22]   reserved 0 (historical volume absent)
   x[t, 23]   gap flag = 1
 
-Decision samples are at 60s spacing inside the market window, requiring
+Decision samples are at stride-spaced minutes inside the market window, requiring
 the full reference lookback (steps-1 bars before the decision) to exist.
 No labels are invented: only markets with an official settlement of 0/1
 are emitted, and labels are read from the archived contract settlement.
@@ -66,9 +66,8 @@ def _candles_for(paths):
 def _reference_features(candles, start, steps):
     """Reference feature rows for `steps` minute bars ending at `start`.
 
-    Mirrors the original builder: bar stamped t is usable at t+60; returns
-    and volatilities use the close series; tick_rate is tick_count/60;
-    range is log(high/low). Returns None when coverage is insufficient.
+    A bar stamped t is usable at t+60. Earlier available bars supply
+    return and volatility lookback; missing lookback produces zero.
     """
     by_time = {}
     for row in candles:
@@ -89,31 +88,27 @@ def _reference_features(candles, start, steps):
             return None
     if times[0] != start - (steps - 1) * 60:
         return None
-    close = [by_time[t][3] for t in times]
-    log_close = [math.log(c) for c in close]
-    ret = [0.0] + [(log_close[i] - log_close[i - 1]) * 1000 for i in range(1, len(log_close))]
-    def ret_at(i, lag):
-        j = i - lag
-        return (log_close[i] - log_close[j]) * 1000 if j >= 0 else 0.0
-    def stdev_at(i, lag):
-        window = ret[max(0, i - lag + 1): i + 1]
-        if len(window) < lag:
-            return 0.0
-        mean = sum(window) / len(window)
-        return math.sqrt(sum((v - mean) ** 2 for v in window) / len(window))
     rows = []
-    for i, t in enumerate(times):
+    for t in times:
         o, h, low, c, tick = by_time[t]
+        log_c = math.log(c)
+        def ret_at(lag):
+            prior = by_time.get(t - lag * 60)
+            return (log_c - math.log(prior[3])) * 1000 if prior else 0.0
+        def stdev_at(lag):
+            window = [by_time.get(t - k * 60) for k in range(lag + 1)]
+            if any(bar is None for bar in window):
+                return 0.0
+            returns = [(math.log(window[k][3]) - math.log(window[k + 1][3])) * 1000
+                       for k in range(lag)]
+            mean = sum(returns) / lag
+            return math.sqrt(sum((v - mean) ** 2 for v in returns) / (lag - 1))
         rows.append([
-            ret[i],
-            ret_at(i, 5),
-            ret_at(i, 15),
-            ret_at(i, 60),
-            stdev_at(i, 15),
-            stdev_at(i, 60),
+            ret_at(1), ret_at(5), ret_at(15), ret_at(60),
+            stdev_at(15), stdev_at(60),
             math.log(h / low) * 1000,
-            tick / 60.0,
-            log_close[i],
+            float(tick) / 60.0 if isinstance(tick, (int, float)) and math.isfinite(tick) else 0.0,
+            log_c,
         ])
     return rows
 
@@ -122,7 +117,7 @@ def _display_map(market):
     out = {}
     for point in ((market.get("display_history") or {}).get("history") or []):
         try:
-            at = int(point["timestamp"])
+            at = int(point["timestamp"]) + 60
             up = float(point.get("longPrice"))
         except (KeyError, TypeError, ValueError):
             continue
@@ -131,10 +126,9 @@ def _display_map(market):
     return out
 
 
-def _window_features(ref_rows, start, steps):
-    """Assemble the [steps, FEATURES] sequence ending at the window start."""
+def _window_features(ref_rows, reference, steps):
+    """Assemble reference channels using the market-start close as anchor."""
     seq = np.zeros((steps, FEATURES), dtype=np.float32)
-    reference = ref_rows[-1][8]
     for j, row in enumerate(ref_rows):
         seq[j, :8] = row[:8]
         seq[j, 9] = (row[8] - reference) * 1000
@@ -183,11 +177,11 @@ def build(out_dir=None, steps=STEPS_DEFAULT, stride_15m=2, stride_1h=3,
             if not displays:
                 stats["no_display"] += 1
                 continue
-            ref_rows = _reference_features(btc, start, steps)
-            if ref_rows is None:
+            initial = _reference_features(btc, start, 1)
+            if initial is None:
                 stats["insufficient_reference"] += 1
                 continue
-            base = _window_features(ref_rows, start, steps)
+            reference = initial[0][8]
             stride = stride_15m if horizon == "15m" else stride_1h
             h_flag = 1.0 if horizon == "1h" else 0.0
             emitted = 0
@@ -196,41 +190,42 @@ def build(out_dir=None, steps=STEPS_DEFAULT, stride_15m=2, stride_1h=3,
                 up = displays.get(t)
                 if up is None:
                     continue
-                x = base.copy()
+                ref_rows = _reference_features(btc, t, steps)
+                if ref_rows is None:
+                    stats["insufficient_reference"] += 1
+                    continue
+                x = _window_features(ref_rows, reference, steps)
                 previous = None
-                first_time = start - (steps - 1) * 60
-                # Rebuild display channels causally: only quotes at or before t,
-                # written into their own minute rows so the model sees the
-                # quote *when it happened*, not retroactively at t.
+                first_time = t - (steps - 1) * 60
+                # Previous quote is market-relative, even after it leaves the window.
                 for quoted_at in sorted(displays):
                     if quoted_at > t:
                         break
-                    row_index = (quoted_at - first_time) // 60
-                    if not 0 <= row_index < steps:
+                    if quoted_at < start:
                         continue
                     quoted_up = displays[quoted_at]
-                    row = x[row_index]
-                    row[12] = quoted_up
-                    row[13] = 1.0 - quoted_up
-                    row[14] = 0.0 if previous is None else quoted_up - previous
-                    row[15] = quoted_up + (1.0 - quoted_up) - 1.0
-                    row[16] = 1.0
+                    row_index = (quoted_at - first_time) // 60
+                    if 0 <= row_index < steps and (quoted_at - first_time) % 60 == 0:
+                        row = x[row_index]
+                        row[12] = quoted_up
+                        row[13] = 1.0 - quoted_up
+                        row[14] = 0.0 if previous is None else quoted_up - previous
+                        row[16] = 1.0
                     previous = quoted_up
-                remaining = max(0, end - t)
-                active_index = min(steps - 1, (t - first_time) // 60)
-                active_row = x[active_index]
-                active_row[10] = remaining / (end - start)
-                active_row[11] = (t - start) / (end - start)
-                active_row[18] = 1.0
-                active_row[19] = h_flag
-                phase = 2 * math.pi * (t % 86400) / 86400
-                for row in x:
+                for j, row in enumerate(x):
+                    row_time = first_time + j * 60
+                    if start <= row_time < end:
+                        row[10] = (end - row_time) / (end - start)
+                        row[11] = (row_time - start) / (end - start)
+                        row[18] = 1.0
+                        row[19] = h_flag
+                    phase = 2 * math.pi * (row_time % 86400) / 86400
                     row[20] = math.sin(phase)
                     row[21] = math.cos(phase)
-                    row[22] = 0.0
                     row[23] = 1.0
+                active_row = x[-1]
                 context = np.array([
-                    1.0, h_flag,
+                    1.0 - h_flag, h_flag,
                     active_row[10], active_row[11], active_row[9],
                     active_row[12], active_row[13], active_row[4], active_row[5],
                     active_row[20], active_row[21], active_row[16],

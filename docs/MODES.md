@@ -32,6 +32,8 @@ Historical frozen snapshots and the shared derived-feature store are implemented
 - Historical display prices are not executable order books. Current fills are delayed, fee/slippage-adjusted paper proxies, not confirmed fills. No synthetic book depth or fabricated missing data. Only `/v1/markets/{slug}/settlement` 0/1 supplies an outcome.
 - Independent historical experiments can run in parallel over frozen inputs and isolated outputs. Never allow parallel runs to overwrite canonical paper accounts, promote models implicitly, or share capital. Track candidate selection and dependence when interpreting results.
 
+The manual `sequence_screen.py` experiment standardizes each fold using training rows only and reports market-equal Brier and log loss, including horizon-specific scores. Corrected results use `data/sequence/results/screen_steps<N>_market_weighted.json`; older screen ledgers are not comparable. The non-torch `gbdt_flat` candidate is not run by this screen.
+
 ## Forward collection and cadence
 
 Collection cadence, model-update cadence and simulated decision cadence are independent parameters. Finer collection can support later aggregation and alternate decision intervals; it cannot recover observations that were never captured. Record source event time, actual receipt time, and ingestion time when available, including gaps, staleness and clock uncertainty.
