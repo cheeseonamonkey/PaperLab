@@ -130,13 +130,14 @@ def evaluate(pred, y, display, h, slug_arr, idx):
 
 
 def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
-              lr, weight_decay, residual_penalty, device, target_params, steps):
+              lr, weight_decay, residual_penalty, device, target_params, steps,
+              context_dim=12):
     torch.manual_seed(42 + SCREEN_KINDS.index(kind))
     if kind == "gbdt_flat":
         raise ValueError("gbdt_flat is trained by the non-torch pilot, not here")
     # All 61 torch kinds route through the step-aware builder so position
     # and mixer parameters match the actual sequence length (60, not 120).
-    model, audit = arch.match_budget_any(kind, target_params, steps=steps)
+    model, audit = arch.match_budget_any(kind, target_params, steps=steps, context_dim=context_dim)
     model = MarketResidual(model).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     train_idx = fold["train_indices"]
@@ -212,6 +213,9 @@ def run(args):
     device = torch.device(args.device)
     torch.set_num_threads(args.threads)
     x, c, y, h, display, slugs, times, dates, manifest = load_dataset(args.steps, args.data)
+    context_dim = int(manifest.get("context_dim", c.shape[1]))
+    if c.shape[1] != context_dim:
+        raise ValueError("dataset context width %s does not match manifest %s" % (c.shape[1], context_dim))
     results_path = RESULTS / ("screen_steps%d_market_weighted.json" % args.steps)
     results_path.parent.mkdir(parents=True, exist_ok=True)
     results = json.loads(results_path.read_text()) if results_path.exists() else {}
@@ -230,7 +234,7 @@ def run(args):
                                              fold, args.epochs, args.batch_size,
                                              args.lr, args.weight_decay,
                                              args.residual_penalty, device,
-                                             args.params, args.steps)
+                                             args.params, args.steps, context_dim)
             except Exception as error:
                 print("FAIL", key, repr(error)[:120], flush=True)
                 continue

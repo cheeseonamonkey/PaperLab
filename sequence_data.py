@@ -112,6 +112,23 @@ def _reference_features(candles, start, steps):
         ])
     return rows
 
+def _asset_context(candles_by_asset, t):
+    """Causal ETH/SOL/XRP context at decision t.
+
+    Returns [r1, r5, r15, vol15] per asset (same units as reference
+    features), read from the last row of a 16-bar causal window ending at
+    t. Missing or insufficient candles yield zeros; nothing is invented.
+    """
+    out = []
+    for asset in ("ETH", "SOL", "XRP"):
+        rows = _reference_features(candles_by_asset.get(asset) or [], t, 16)
+        if rows is None:
+            out.extend([0.0, 0.0, 0.0, 0.0])
+        else:
+            last = rows[-1]
+            out.extend([last[0], last[1], last[2], last[4]])
+    return out
+
 
 def _display_map(market):
     out = {}
@@ -229,7 +246,7 @@ def build(out_dir=None, steps=STEPS_DEFAULT, stride_15m=2, stride_1h=3,
                     active_row[10], active_row[11], active_row[9],
                     active_row[12], active_row[13], active_row[4], active_row[5],
                     active_row[20], active_row[21], active_row[16],
-                ], dtype=np.float32)
+                ] + _asset_context(candles, t), dtype=np.float32)
                 date = dt.datetime.fromtimestamp(start, dt.timezone.utc).date().isoformat()
                 samples.append((x.astype(np.float16), context, float(settlement),
                                 1.0 if horizon == "1h" else 0.0, up,
@@ -286,7 +303,7 @@ def build(out_dir=None, steps=STEPS_DEFAULT, stride_15m=2, stride_1h=3,
     manifest = {
         "steps": steps,
         "features": FEATURES,
-        "context_dim": 12,
+        "context_dim": 24,
         "samples": len(samples),
         "markets": stats["markets"],
         "stats": dict(stats),
