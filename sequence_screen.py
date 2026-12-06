@@ -143,6 +143,7 @@ def train_one(kind, x, c, y, display, h, slug_arr, fold, epochs, batch_size,
         "x": torch.from_numpy(x).to(device),
         "c": torch.from_numpy(c).to(device),
         "y": torch.from_numpy(y).to(device),
+        "display": torch.from_numpy(display).to(device),
         "h": torch.from_numpy(h.astype(np.int64)).to(device),
     }
     w_t = torch.from_numpy(weights).to(device)
