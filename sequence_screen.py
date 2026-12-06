@@ -60,6 +60,24 @@ SCREEN_KINDS = (
     "cross_attn_leadlag", "family_moe", "ts2vec_contrastive",
     "rocket_ridge", "gbdt_flat",
 )
+
+# Research forks from the corrected 33% screen (2026-12-06): the 12 kinds
+# that beat the paired market Brier on BOTH folds, ranked by mean delta.
+# None met the 0.003 paper-fork gate, so these fork only as larger-capacity
+# screen variants with secondary context, never as paper accounts.
+FINALIST_KINDS = (
+    "longshot_bucket", "multiscale_gru", "lstm", "tsmixer",
+    "patch_transformer", "conv_gru", "multiscale_mixer",
+    "bidirectional_gru", "ts2vec_contrastive", "se_tcn",
+    "timesnet_period", "cfc",
+)
+# Retired from future screens: mean Brier delta >= 0 across both folds (or
+# fold-inconsistent at the bottom of the ranking). Kept in SCREEN_KINDS for
+# ledger reproducibility; excluded from finalist runs.
+RETIRED_KINDS = (
+    "fourier_mixer", "dlinear_residual", "gru", "skip_gru_4",
+    "tcn_gru", "patchtst_ci", "lowrank_mlp", "lag_gated_mlp",
+)
 TARGET_PARAMS = 200_000
 
 
@@ -216,13 +234,14 @@ def run(args):
     context_dim = int(manifest.get("context_dim", c.shape[1]))
     if c.shape[1] != context_dim:
         raise ValueError("dataset context width %s does not match manifest %s" % (c.shape[1], context_dim))
-    results_path = RESULTS / ("screen_steps%d_market_weighted.json" % args.steps)
+    ledger = "screen_steps%d_finalists_market_weighted.json" if args.finalists else "screen_steps%d_market_weighted.json"
+    results_path = RESULTS / (ledger % args.steps)
     results_path.parent.mkdir(parents=True, exist_ok=True)
     results = json.loads(results_path.read_text()) if results_path.exists() else {}
     for fold_id, fold in enumerate(manifest["fold_indices"][:args.folds]):
         label = "fold%d" % fold_id
         x_fold, c_fold, _ = standardize(x, c, fold["train_indices"])
-        for kind in SCREEN_KINDS:
+        for kind in (FINALIST_KINDS if args.finalists else SCREEN_KINDS):
             if kind == "gbdt_flat":
                 continue
             key = "%s:%s" % (label, kind)
@@ -261,6 +280,8 @@ def main():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--data", type=Path, default=None)
+    parser.add_argument("--finalists", action="store_true",
+                        help="Run only the 12 research-fork finalists from the corrected screen")
     run(parser.parse_args())
 
 
