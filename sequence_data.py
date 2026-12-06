@@ -35,6 +35,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+import families
 
 ROOT = Path(__file__).resolve().parent
 HOURS = ROOT / "data" / "backfill" / "hours"
@@ -165,7 +166,15 @@ def build(out_dir=None, steps=STEPS_DEFAULT, stride_15m=2, stride_1h=3,
             if settlement not in (0, 1):
                 stats["unsettled"] += 1
                 continue
-            start, end = int(market["start"]), int(market["ends"])
+            terms = ((market.get("metadata") or {}).get("market") or {}).get("assetPriceTerms") or {}
+            if market.get("start") is None or market.get("ends") is None:
+                try:
+                    start, end = families.terms_window(terms)
+                except (KeyError, TypeError, ValueError):
+                    stats["no_window"] += 1
+                    continue
+            else:
+                start, end = int(market["start"]), int(market["ends"])
             horizon = market.get("horizon")
             if horizon not in ("15m", "1h"):
                 stats["bad_horizon"] += 1
