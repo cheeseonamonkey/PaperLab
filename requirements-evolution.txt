@@ -1,0 +1,4 @@
+# Optional review-only evolutionary-search dependencies.
+# Do not install into production; use a local virtualenv.
+pymoo>=0.6.1.5
+numpy>=1.24

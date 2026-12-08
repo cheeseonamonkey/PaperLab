@@ -10,3 +10,4 @@ __pycache__/
 .DS_Store
 .omp/
 data/derived/v*/
+data/sequence_*/
