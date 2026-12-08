@@ -117,9 +117,10 @@ def quality(fitness: Fitness) -> float:
         - 0.40 * fitness.worst_horizon_brier_delta
         - 0.25 * fitness.log_loss_delta
         - 0.50 * fitness.calibration_error
-        + 0.10 * fitness.stability
-        + 0.02 * fitness.fold_wins
-        + 0.001 * min(fitness.validation_markets, 2000)
+        + 0.001 * fitness.stability
+        + 0.0005 * fitness.fold_wins
+        # Validation-market count is a coverage gate, not a reward: a 0.001
+        # per-market bonus would swamp the ~0.0005 Brier differences.
         - fitness.complexity_penalty
         - fitness.source_cost_penalty
         + fitness.diversity_bonus

@@ -95,6 +95,21 @@ class TestEvolutionPopulation(unittest.TestCase):
         worse = fitness(-0.0001)
         self.assertGreater(quality(better), quality(worse))
 
+    def test_sample_count_does_not_dominate_brier(self):
+        better = Fitness(
+            brier_delta=-0.001, log_loss_delta=-0.001, calibration_error=0.0,
+            validation_markets=20, fold_wins=0, fold_count=2,
+            worst_asset_brier_delta=-0.001, worst_horizon_brier_delta=-0.001,
+            stability=0.0,
+        )
+        worse = Fitness(
+            brier_delta=-0.0001, log_loss_delta=-0.0001, calibration_error=0.0,
+            validation_markets=2000, fold_wins=0, fold_count=2,
+            worst_asset_brier_delta=-0.0001, worst_horizon_brier_delta=-0.0001,
+            stability=0.0,
+        )
+        self.assertGreater(quality(better), quality(worse))
+
 
 if __name__ == "__main__":
     unittest.main()
