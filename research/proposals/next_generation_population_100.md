@@ -36,6 +36,12 @@ are collected; `backfill.ENABLED_ASSETS` remains `("btc",)`. No account may
 trade a new series until its collection, typed terms, settlement, timestamps,
 and per-series validation are implemented and tested.
 
+The review-only adapter `evolution_lab.assets` now normalizes any registered
+asset observation, rejects mismatched slug/asset fields, emits value and
+missingness flags plus asset/horizon one-hots, and checks that every genome
+supports all eight assets. It does not enable collection or trading on
+non-BTC series.
+
 ## Literature constraints
 
 - Co-evolution of neural architectures and features for stock market
