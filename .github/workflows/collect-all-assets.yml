@@ -1,0 +1,45 @@
+name: Collect all-asset history
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Newest due hours to collect this run (0 = all due to registry floor)"
+        type: number
+        default: 48
+        required: true
+      workers:
+        description: "Parallel hour workers"
+        type: number
+        default: 8
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-all-assets
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect backwards, newest first (resumable, merge-preserving)
+        run: python collect_all_assets.py --hours ${{ inputs.hours }} --workers ${{ inputs.workers }}
+      - name: Commit collected hours back to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/backfill/hours
+          if git diff --cached --quiet; then
+            echo "No new hours collected."
+          else
+            git commit -m "data: collect all-asset history backwards (CI ${{ github.run_id }})"
+            git push
+          fi
