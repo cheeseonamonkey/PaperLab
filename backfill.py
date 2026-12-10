@@ -120,7 +120,11 @@ def collect_hour(start, end, require_settlement=True, assets=ENABLED_ASSETS, hor
             if horizon not in series.horizons:
                 continue
             for t in range(start, end, period):
-                markets.append(market(t, horizon, period, require_settlement=require_settlement, asset=asset))
+                try:
+                    markets.append(market(t, horizon, period, require_settlement=require_settlement, asset=asset))
+                except Exception as error:  # one bad window must not lose the hour/run
+                    markets.append({"slug": slug(t, horizon, asset), "horizon": horizon,
+                                    "asset": asset, "status": "error", "error": str(error)})
     item = {"venue": "polymarket_us", "start": start, "end": end,
             "kind": "historical_display_not_order_book", "markets": markets,
             "exogenous_coinbase_1m": exogenous(start - 130 * 60, end)}
