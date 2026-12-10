@@ -11,8 +11,8 @@ currently listed; this table governs what may be ingested.
 Status: wired into the ingest gates. feeds.USFeed and backfill.market validate
 typed assetPriceTerms against this table; window slugs derive from it. All 20
 series were confirmed reachable by bounded live probes on 2026-11-29/30, with
-first verified starts in FIRST_VERIFIED. Non-BTC collection is still gated OFF
-(backfill.ENABLED_ASSETS = ("btc",)) pending P3 state lifecycle work.
+first verified starts in FIRST_VERIFIED. Collection is enabled for every
+registered primary asset series in this registry.
 Scope matches docs/MARKET_UNIVERSE.md (verified probes, 2026-11-29):
 
 - Crypto 5m/15m/1h observed for BTC/ETH/SOL/XRP (CF Benchmarks RTIs).

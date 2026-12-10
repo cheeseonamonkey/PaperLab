@@ -1,4 +1,4 @@
-"""Concrete frozen Snapshot over the checked-in BTC backfill archive.
+"""Concrete frozen Snapshot over the checked-in primary-asset backfill archive.
 
 Read-only adapter: source hour files are never rewritten. `iter_records`
 rechecks file hashes before serving anything, so a half-loaded snapshot fails
@@ -42,7 +42,7 @@ class ArchiveSnapshot(Snapshot):
     """Immutable view of data/backfill hours, identified by file hashes."""
 
     def __init__(self, root=None, cutoff=None, created_at=None,
-                 assets=("btc",), horizons=("15m", "1h")):
+                 assets=tuple(sorted(families.SERIES)), horizons=families.HORIZON_ORDER):
         self.root = Path(root or Path(__file__).resolve().parent.parent / "data")
         self.assets, self.horizons = tuple(assets), tuple(horizons)
         self._paths = sorted((self.root / "backfill" / "hours").glob("*/*.json.gz"))

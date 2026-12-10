@@ -1,6 +1,6 @@
 # Proposed market universe and research boundaries
 
-Status: research and design only, with the series registry wired into feeds/backfill as the validation boundary. The running system supports Polymarket US BTC 15-minute and 1-hour BRTI contracts; no non-BTC collection is enabled (`backfill.ENABLED_ASSETS`). Bounded live probes on 2026-11-29/30 confirmed all 20 target slugs reachable and recorded conservative first-reachable starts in `families.FIRST_VERIFIED`; these are not proof of complete or continuous history. Paper simulation only.
+Status: series registry wired into feeds/backfill as the validation boundary. Collection is enabled for all registered primary assets/series in `families.SERIES` (20 series); unknown prefixes or mismatched terms remain hard ingest failures. Bounded live probes on 2026-11-29/30 confirmed target slugs reachable and recorded conservative first-reachable starts in `families.FIRST_VERIFIED`; these are not proof of complete or continuous history. Paper simulation only.
 
 ## Proposed series
 

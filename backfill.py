@@ -22,13 +22,12 @@ from feeds import _momentum, get, value, window_slug
 ROOT = Path(__file__).resolve().parent / "data" / "backfill"
 STATE = ROOT / "state.json"
 HOUR = 3600
-HORIZONS = (("15m", 900), ("1h", HOUR))
+HORIZONS = tuple((h, families.HORIZON_SECONDS[h]) for h in families.HORIZON_ORDER)
 HOURS_PER_RUN = 120
 FIRST_HOUR = int(datetime(2026, 9, 22, 16, tzinfo=timezone.utc).timestamp())
-# Non-BTC series stay gated OFF until per-series first-hour boundaries and
-# session calendars are verified against live probes (owner decision).
-# Extending this tuple is the only switch needed.
-ENABLED_ASSETS = ("btc",)
+# All registered primary assets are enabled. Per-asset horizon subsets in
+# families.SERIES govern which (asset, horizon) pairs are collected.
+ENABLED_ASSETS = tuple(sorted(families.SERIES.keys()))
 
 
 def latest_closed_hour(now=None):
@@ -117,7 +116,7 @@ def collect_hour(start, end, require_settlement=True, assets=ENABLED_ASSETS, hor
         series = families.SERIES[asset]
         for horizon, period in horizons:
             if horizon not in series.horizons:
-                raise ValueError("Registry lists no %s series for %s" % (horizon, asset))
+                continue
             for t in range(start, end, period):
                 markets.append(market(t, horizon, period, require_settlement=require_settlement, asset=asset))
     item = {"venue": "polymarket_us", "start": start, "end": end,

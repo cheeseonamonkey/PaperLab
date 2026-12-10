@@ -53,8 +53,8 @@ class ArchiveSnapshotTests(unittest.TestCase):
         digest = hashlib.sha256(self.path.read_bytes()).hexdigest()
         self.assertEqual(snapshot.manifest.source_files,
                          (("backfill/hours/2026-11-28/20.json.gz", digest),))
-        self.assertEqual(snapshot.manifest.scope["assets"], ["btc"])
-        self.assertEqual(snapshot.manifest.scope["horizons"], ["15m", "1h"])
+        self.assertEqual(snapshot.manifest.scope["assets"], ["btc", "eth", "gold", "natgas", "silver", "sol", "wti", "xrp"])
+        self.assertEqual(snapshot.manifest.scope["horizons"], ["5m", "15m", "1h"])
         self.assertEqual(snapshot.manifest.coverage["btc:15m"],
                          {"expected": 4, "observed": 1, "gaps": 3, "unusable_terms": 0})
         self.assertEqual(snapshot.manifest.transform_version, "v3")
