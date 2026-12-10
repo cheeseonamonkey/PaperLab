@@ -15,7 +15,8 @@ import feature_store
 import families
 
 API = "https://gateway.polymarket.us"
-ASSETS = ("BTC", "ETH", "SOL", "XRP")
+ASSETS = tuple(a.upper() for a in sorted(families.SERIES)
+               if families.SERIES[a].api_asset_id.startswith("crypto:"))
 PERIOD = 900
 
 def get(path, params=None, missing_ok=False):

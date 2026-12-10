@@ -23,7 +23,8 @@ VECTOR_VERSION = "v2"     # Frozen model vector; checkpoints depend on this.
 DERIVED_VERSION = "v3"    # Shared derived-feature set; bump on registry changes.
 ROOT = Path(__file__).resolve().parent
 DERIVED = ROOT / "data" / "derived"
-ASSETS = ("btc", "eth", "sol", "xrp")
+ASSETS = tuple(a for a in sorted(families.SERIES)
+               if families.SERIES[a].api_asset_id.startswith("crypto:"))
 INPUT_LAG = 63  # close timestamp + 63s, shared by feeds.py and backfill.py.
 
 # v3 semantics: BTC_VOL15 is Coinbase-derived (matching live); BRTI volatility

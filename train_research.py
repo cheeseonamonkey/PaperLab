@@ -19,7 +19,8 @@ from feeds import value
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "data" / "training"
-ASSETS = ("BTC", "ETH", "SOL", "XRP")
+ASSETS = tuple(a.upper() for a in sorted(families.SERIES)
+               if families.SERIES[a].api_asset_id.startswith("crypto:"))
 
 
 def features(probability, horizon, returns):

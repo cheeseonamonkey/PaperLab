@@ -28,6 +28,8 @@ FIRST_HOUR = int(datetime(2026, 9, 22, 16, tzinfo=timezone.utc).timestamp())
 # All registered primary assets are enabled. Per-asset horizon subsets in
 # families.SERIES govern which (asset, horizon) pairs are collected.
 ENABLED_ASSETS = tuple(sorted(families.SERIES.keys()))
+CONTEXT_ASSETS = tuple(a.upper() for a in sorted(families.SERIES)
+                       if families.SERIES[a].api_asset_id.startswith("crypto:"))
 
 
 def latest_closed_hour(now=None):
@@ -85,7 +87,7 @@ def market(start, horizon, period, require_settlement=True, asset="btc"):
 def exogenous(start, end):
     """Minute OHLCV for context; candles become available only after closing."""
     candles = {}
-    for asset in ("BTC", "ETH", "SOL", "XRP"):
+    for asset in CONTEXT_ASSETS:
         params = urlencode({"granularity": 60,
                             "start": datetime.fromtimestamp(start, timezone.utc).isoformat(),
                             "end": datetime.fromtimestamp(end, timezone.utc).isoformat()})
