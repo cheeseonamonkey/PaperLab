@@ -31,10 +31,14 @@ class AssetObservation:
     def __post_init__(self) -> None:
         if self.asset not in ASSETS:
             raise ValueError("unregistered primary asset: " + str(self.asset))
-        if self.horizon not in HORIZONS:
-            raise ValueError("unregistered horizon: " + str(self.horizon))
+        if self.horizon not in families.SERIES[self.asset].horizons:
+            raise ValueError("horizon not registered for asset: %s %s"
+                             % (self.asset, self.horizon))
         if self.family_class != families.SERIES[self.asset].family_class:
             raise ValueError("family class does not match registry")
+        if self.label is not None:
+            if isinstance(self.label, bool) or self.label not in (0.0, 1.0):
+                raise ValueError("label must be 0, 1, or None")
 
 
 def _finite(value: object) -> float | None:
@@ -71,7 +75,13 @@ def from_record(record: Mapping[str, object]) -> AssetObservation:
         settlement = record.get("settlement")
         if isinstance(settlement, Mapping):
             raw_label = settlement.get("settlement")
-    label = _finite(raw_label)
+    if raw_label is None:
+        label = None
+    else:
+        numeric_label = _finite(raw_label)
+        if numeric_label not in (0.0, 1.0):
+            raise ValueError("label must be 0, 1, or None")
+        label = numeric_label
 
     return AssetObservation(
         slug=slug,

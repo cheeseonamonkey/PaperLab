@@ -37,6 +37,21 @@ class TestAssetAdapter(unittest.TestCase):
         with self.assertRaises(ValueError):
             from_record({"slug": _slug("gold"), "asset": "btc", "observed_at": 1})
 
+    def test_invalid_raw_label_is_hard_failure(self):
+        for invalid in (0.5, 2, -1, "1", "x", math.nan, math.inf, True, False):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    from_record({
+                        "slug": _slug("btc"),
+                        "observed_at": 1,
+                        "label": invalid,
+                    })
+
+    def test_unsupported_asset_horizon_is_hard_failure(self):
+        slug = _slug("gold").replace("-15m-", "-5m-")
+        with self.assertRaises(ValueError):
+            from_record({"slug": slug, "observed_at": 1})
+
     def test_tabular_input_has_value_missing_and_one_hot_blocks(self):
         observation = from_record({
             "slug": _slug("xrp"),
